@@ -1,0 +1,2 @@
+condition,ini_file,start_time,end_time,bias_skip_epochs,bias_average_start_epoch,bias_average_end_epoch,bias_average_epoch_count,block_enable,block_az_min_deg,block_az_max_deg,block_ele_max_deg,bias_X_m,bias_Y_m,bias_Z_m,bias_E_m_per_epoch,bias_N_m_per_epoch,bias_U_m_per_epoch
+uniform_az60_120_ele85_seed1,ini3_20260520_bias,2026/05/20/09/17/44,2026/05/20/09/19/44,10,11,120,110,1,60,120,85,0.0080194855679175,-0.0190606741280426,0.0132042099609594,0.00812820171192934,0.0217194148016469,-0.00801074057086462

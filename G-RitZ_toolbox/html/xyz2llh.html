@@ -1,0 +1,284 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>xyz2llh</title><meta name="generator" content="MATLAB 9.4"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2018-11-18"><meta name="DC.source" content="xyz2llh.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><pre class="codeinput"><span class="keyword">function</span> posllh = xyz2llh(posxyz, method)
+
+<span class="comment">% [Syntax]</span>
+<span class="comment">% posllh = xyz2llh(posxyz)</span>
+<span class="comment">% posllh = xyz2llh(posxyz, method)</span>
+<span class="comment">%</span>
+<span class="comment">% [Argin]</span>
+<span class="comment">% posxyz: [x; y; z] XYZ&#24231;&#27161;[m]</span>
+<span class="comment">% method: &#22793;&#25563;&#12450;&#12523;&#12468;&#12522;&#12474;&#12512;&#25351;&#23450;&#23376;(Bowring,Bowring2,Iteration,Heikkinen)</span>
+<span class="comment">%</span>
+<span class="comment">% [Argout]</span>
+<span class="comment">% posllh   : [lat; lon; h] lat: &#32239;&#24230;[rad], lon: &#32076;&#24230;[rad]&#65292;h: &#26965;&#20870;&#20307;&#39640;[m]</span>
+<span class="comment">%</span>
+<span class="comment">% [Description]</span>
+<span class="comment">% ECEF&#24231;&#27161;&#31995;&#65288;WGS-84&#24231;&#27161;&#31995;&#65289;&#12398;&#24231;&#27161;posxyz&#12434;&#28204;&#22320;&#24231;&#27161;&#65288;&#32239;&#24230;&#65292;&#32076;&#24230;&#65292;&#26965;&#20870;&#20307;&#39640;&#65289;&#12395;&#22793;&#25563;&#12375;&#12414;&#12377;&#65294;</span>
+<span class="comment">% &#22793;&#25563;&#12450;&#12523;&#12468;&#12522;&#12474;&#12512;&#12434;method&#12395;&#12424;&#12426;&#25351;&#23450;&#12377;&#12427;&#12371;&#12392;&#12364;&#12391;&#12365;&#12414;&#12377;&#65294;method&#12434;&#30465;&#30053;&#12375;&#12383;&#22580;&#21512;&#12399;Bowring&#12364;</span>
+<span class="comment">% &#20351;&#29992;&#12373;&#12428;&#12414;&#12377;&#65294;</span>
+
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+<span class="comment">% G-RitZ Ver. 0.1                                                               %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">% xyz2enu.m                                                                     %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+
+<span class="keyword">if</span> isempty(posxyz) || any(isnan(posxyz))
+    posllh = NaN(3,1);
+    <span class="keyword">return</span>;
+<span class="keyword">end</span>
+
+<span class="keyword">if</span> nargin == 1
+    method = <span class="string">'Bowring'</span>;
+<span class="keyword">end</span>
+x = posxyz(1);
+y = posxyz(2);
+z = posxyz(3);
+a = 6378137.0;
+f = 1/298.257223563;                                                        <span class="comment">%WGS-84&#26965;&#20870;</span>
+<span class="comment">% f = 1/298.257222101;                                                      %GRS80&#26965;&#20870;</span>
+b = a*(1-f);
+e2 = f*(2-f);
+m2 = 1/(1-e2) - 1;
+p = sqrt(x^2 + y^2);
+
+<span class="keyword">switch</span> method
+    <span class="keyword">case</span> <span class="string">'Bowring'</span>                                                          <span class="comment">%Bowring(default)</span>
+        theta = atan(z*a/(p*b));
+        phi = atan((z+m2*b*sin(theta)^3)/(p-e2*a*cos(theta)^3));
+        N = a/sqrt(1-e2*sin(phi)^2);
+        h = p/cos(phi)-N;
+        posllh(1,1) = phi;
+        posllh(2,1) = atan2(y,x);
+        posllh(3,1) = h;
+    <span class="keyword">case</span> <span class="string">'Iteration'</span>                                                        <span class="comment">%Iteration</span>
+        phi = atan(z/(p*(1-e2)));
+        delta = 1e6;
+        <span class="keyword">while</span>(delta&gt;1e-12)
+            N = a/sqrt(1-e2*sin(phi)*sin(phi));
+            h = p/cos(phi) - N;
+            phi_old = phi;
+            phi = atan(z/(p*(1-e2*N/(N+h))));
+            delta = abs(phi-phi_old);
+        <span class="keyword">end</span>
+        posllh(1,1) = phi;
+        posllh(2,1) = atan2(y,x);
+        posllh(3,1) = h;
+    <span class="keyword">case</span> <span class="string">'Bowring2'</span>                                                         <span class="comment">%Bowring2</span>
+        tantheta = z*a/(p*b);
+        delta = 1e6;
+        <span class="keyword">while</span>(delta&gt;1e-12)
+            theta = atan(tantheta);
+            tanphi = (z+m2*b*sin(theta)^3)/(p-e2*a*cos(theta)^3);
+            tantheta_old = tantheta;
+            tantheta = b*tanphi/a;
+            delta = abs(tantheta - tantheta_old);
+        <span class="keyword">end</span>
+        phi = atan(tanphi);
+        N = a/sqrt(1-e2*sin(phi)^2);
+        h = p/cos(phi) -N;
+        posllh(1,1) = phi;
+        posllh(2,1) = atan2(y,x);
+        posllh(3,1) = h;
+    <span class="keyword">case</span> <span class="string">'Heikkinen'</span>                                                        <span class="comment">%Heikkinen</span>
+        x2 = x^2;
+        y2 = y^2;
+        z2 = z^2;
+        a2 = a^2;
+        b2 = b^2;
+        r2 = x2+y2;
+        r = sqrt(r2);
+        E2 = a2-b2;
+        F = 54*b2*z2;
+        G = r2 + (1-e2)*z2 - e2*E2;
+        c = (e2^2*F*r2) / G^3;
+        s = (1+c+sqrt(c^2+2*c))^(1/3);
+        P = F / (3*(s+1/s+1)^2 * G^2);
+        Q = sqrt(1+2*e2^2*P);
+        r0 = -(P*e2*r)/(1+Q) + sqrt(0.5*a2*(1+1/Q)-P*(1-e2)*z^2/(Q*(1+Q)) - 0.5*P*r^2);
+        temp = (r-e2*r0)^2;
+        U = sqrt(temp + z2);
+        V = sqrt(temp + (1-e2)*z2);
+        z0 = b2*z/(a*V);
+        posllh(1,1) = atan((z+m2*z0)/r);
+        posllh(2,1) = atan2(y,x);
+        posllh(3,1) = U*(1-b^2/(a*V));
+<span class="keyword">end</span>
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2018a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+function posllh = xyz2llh(posxyz, method)
+
+% [Syntax]
+% posllh = xyz2llh(posxyz)
+% posllh = xyz2llh(posxyz, method)
+%
+% [Argin]
+% posxyz: [x; y; z] XYZ座標[m]
+% method: 変換アルゴリズム指定子(Bowring,Bowring2,Iteration,Heikkinen)
+% 
+% [Argout]
+% posllh   : [lat; lon; h] lat: 緯度[rad], lon: 経度[rad]，h: 楕円体高[m]
+%
+% [Description]
+% ECEF座標系（WGS-84座標系）の座標posxyzを測地座標（緯度，経度，楕円体高）に変換します．
+% 変換アルゴリズムをmethodにより指定することができます．methodを省略した場合はBowringが
+% 使用されます．
+
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+% G-RitZ Ver. 0.1                                                               %
+%                                                                               %
+% xyz2enu.m                                                                     %
+%                                                                               %
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+
+if isempty(posxyz) || any(isnan(posxyz))
+    posllh = NaN(3,1);
+    return;
+end
+
+if nargin == 1
+    method = 'Bowring';
+end
+x = posxyz(1);
+y = posxyz(2);
+z = posxyz(3);
+a = 6378137.0;
+f = 1/298.257223563;                                                        %WGS-84楕円
+% f = 1/298.257222101;                                                      %GRS80楕円
+b = a*(1-f);
+e2 = f*(2-f);
+m2 = 1/(1-e2) - 1;
+p = sqrt(x^2 + y^2);
+
+switch method
+    case 'Bowring'                                                          %Bowring(default)
+        theta = atan(z*a/(p*b));
+        phi = atan((z+m2*b*sin(theta)^3)/(p-e2*a*cos(theta)^3));
+        N = a/sqrt(1-e2*sin(phi)^2);
+        h = p/cos(phi)-N;
+        posllh(1,1) = phi;
+        posllh(2,1) = atan2(y,x);
+        posllh(3,1) = h;
+    case 'Iteration'                                                        %Iteration
+        phi = atan(z/(p*(1-e2)));
+        delta = 1e6;
+        while(delta>1e-12)
+            N = a/sqrt(1-e2*sin(phi)*sin(phi));
+            h = p/cos(phi) - N;
+            phi_old = phi;
+            phi = atan(z/(p*(1-e2*N/(N+h))));
+            delta = abs(phi-phi_old);
+        end
+        posllh(1,1) = phi;
+        posllh(2,1) = atan2(y,x);
+        posllh(3,1) = h;
+    case 'Bowring2'                                                         %Bowring2
+        tantheta = z*a/(p*b);
+        delta = 1e6;
+        while(delta>1e-12)
+            theta = atan(tantheta);
+            tanphi = (z+m2*b*sin(theta)^3)/(p-e2*a*cos(theta)^3);
+            tantheta_old = tantheta;
+            tantheta = b*tanphi/a;
+            delta = abs(tantheta - tantheta_old);
+        end
+        phi = atan(tanphi);
+        N = a/sqrt(1-e2*sin(phi)^2);
+        h = p/cos(phi) -N;
+        posllh(1,1) = phi;
+        posllh(2,1) = atan2(y,x);
+        posllh(3,1) = h;
+    case 'Heikkinen'                                                        %Heikkinen
+        x2 = x^2;
+        y2 = y^2;
+        z2 = z^2;
+        a2 = a^2;
+        b2 = b^2;
+        r2 = x2+y2;
+        r = sqrt(r2);
+        E2 = a2-b2;
+        F = 54*b2*z2;
+        G = r2 + (1-e2)*z2 - e2*E2;
+        c = (e2^2*F*r2) / G^3;
+        s = (1+c+sqrt(c^2+2*c))^(1/3);
+        P = F / (3*(s+1/s+1)^2 * G^2);
+        Q = sqrt(1+2*e2^2*P);
+        r0 = -(P*e2*r)/(1+Q) + sqrt(0.5*a2*(1+1/Q)-P*(1-e2)*z^2/(Q*(1+Q)) - 0.5*P*r^2);
+        temp = (r-e2*r0)^2;
+        U = sqrt(temp + z2);
+        V = sqrt(temp + (1-e2)*z2);
+        z0 = b2*z/(a*V);
+        posllh(1,1) = atan((z+m2*z0)/r);
+        posllh(2,1) = atan2(y,x);
+        posllh(3,1) = U*(1-b^2/(a*V));
+end
+##### SOURCE END #####
+--></body></html>

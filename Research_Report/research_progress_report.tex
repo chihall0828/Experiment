@@ -1,0 +1,543 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+\usepackage{luatexja}
+\usepackage{luatexja-fontspec}
+\usepackage[ipaex]{luatexja-preset}
+\usepackage[top=25mm,bottom=25mm,left=23mm,right=23mm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{caption}
+
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  urlcolor=blue!55!black
+}
+
+\setlist[itemize]{leftmargin=2em}
+\setlist[enumerate]{leftmargin=2em}
+\renewcommand{\arraystretch}{1.25}
+\sloppy
+
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codeframe}{RGB}{210,210,210}
+\definecolor{codecomment}{RGB}{60,120,70}
+\definecolor{codekw}{RGB}{30,80,160}
+
+\lstdefinestyle{matlabstyle}{
+  language=Matlab,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecomment},
+  stringstyle=\color{purple!70!black},
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeframe},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=2
+}
+
+\lstset{style=matlabstyle}
+
+\title{
+  \vspace{-8mm}
+  研究進捗報告\\
+  擬似遮蔽環境と満遍ない衛星除去条件の導入
+}
+\author{}
+\date{2026年6月11日}
+
+\begin{document}
+\maketitle
+
+\section{本報告の位置づけ}
+
+本報告では、GNSS 測位プログラムに対して、擬似的な遮蔽環境を作る処理をどのような経緯で導入したのかを整理する。
+対象コードは以下である。
+
+\begin{itemize}
+  \item \verb|D:\2025\strawberry_experiment\2019techno_イチゴ_Rchange\G-RitZ_toolbox\PPSSSD.m|
+  \item \verb|D:\2025\strawberry_experiment\2019techno_イチゴ_Rchange\INI\ini3_20260520.m|
+\end{itemize}
+
+本研究では、単独測位、カルマンフィルタ測位、バイアス補正後のカルマンフィルタ測位を比較し、相対測位または RTK 結果を基準として誤差を評価する。
+その中で、建物などによって特定方向の衛星が見えなくなる状況を再現し、遮蔽が測位結果に与える影響を調べる。
+
+\section{導入の背景}
+
+GNSS 測位では、受信機が利用できる衛星の数と配置が測位精度に大きく影響する。
+特に、建物や樹木などが周囲に存在する場合、ある方向の衛星がまとめて見えなくなる。
+このような環境では、単に衛星数が減るだけではなく、衛星配置が偏る。
+
+そこで、最初に導入したのが、方位角と仰角を用いて衛星を除去する擬似遮蔽である。
+たとえば、方位角 60 deg から 120 deg の方向に建物があると仮定し、その範囲にある衛星を観測から外す。
+
+\begin{lstlisting}[caption={方位角・仰角による擬似遮蔽設定}]
+est_prm.block.enable  = 1;
+est_prm.block.az_min  = 60;
+est_prm.block.az_max  = 120;
+est_prm.block.ele_max = 85;
+\end{lstlisting}
+
+この方法により、実際の建物遮蔽に近い状況を作れる。
+しかし、方位角遮蔽だけでは、測位誤差が増えたときに、原因が「衛星数が減ったこと」なのか「衛星配置が偏ったこと」なのかを分離しにくい。
+
+\section{追加した比較条件}
+
+上記の課題に対応するため、方位角遮蔽に加えて、満遍なく衛星を除去する条件を追加した。
+これは、空全体からできるだけ均等に衛星を減らす条件である。
+
+\begin{table}[h]
+\centering
+\caption{遮蔽条件の考え方}
+\begin{tabular}{p{32mm}p{70mm}p{55mm}}
+\toprule
+条件 & 表している状況 & 主に確認したい影響 \\
+\midrule
+方位角遮蔽 & 特定方向に建物があり、その方向の衛星が見えない状態 & 衛星数の減少と衛星配置の偏りを含む影響 \\
+満遍ない除去 & 空全体から同程度に衛星が減る状態 & 衛星数が減ること自体の影響 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+この 2 つを比較することで、建物遮蔽による測位誤差の増加を、より細かく解釈できる。
+たとえば、方位角遮蔽で誤差が大きくなり、満遍ない除去では大きくならない場合、単なる衛星数の減少よりも衛星配置の偏りが強く影響している可能性がある。
+
+\section{処理全体の流れ}
+
+擬似遮蔽処理の流れを図 \ref{fig:flow} に示す。
+まず暫定位置を求め、その位置を使って各衛星の方位角と仰角を計算する。
+その後、INI ファイルの設定に応じて、方位角遮蔽または満遍ない除去を行う。
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  node distance=8mm,
+  box/.style={rectangle, rounded corners=2pt, draw=black!55, fill=gray!8,
+              text width=42mm, align=center, minimum height=8mm},
+  decision/.style={diamond, draw=black!55, fill=blue!7,
+                   text width=28mm, align=center, inner sep=1pt},
+  arrow/.style={-{Latex[length=2mm]}, thick}
+]
+\node[box] (a) {観測データ};
+\node[box, below=of a] (b) {\texttt{ppls\_simple0}\\暫定位置を計算};
+\node[box, below=of b] (c) {\texttt{azel}\\方位角・仰角を計算};
+\node[box, below=of c] (d) {仰角マスクを満たす衛星を\\\texttt{candidate} とする};
+\node[decision, below=of d] (e) {\texttt{block.mode}};
+\node[box, below left=13mm and 7mm of e] (f) {\texttt{sector}\\指定方位角の衛星を除去};
+\node[box, below right=13mm and 7mm of e] (g) {\texttt{uniform}\\方位角順に満遍なく除去};
+\node[box, below=29mm of e] (h) {残った衛星だけを使用};
+\node[box, below=of h] (i) {衛星間一重差\\エポック間差分\\KF 処理};
+
+\draw[arrow] (a) -- (b);
+\draw[arrow] (b) -- (c);
+\draw[arrow] (c) -- (d);
+\draw[arrow] (d) -- (e);
+\draw[arrow] (e) -- node[left, font=\small] {sector} (f);
+\draw[arrow] (e) -- node[right, font=\small] {uniform} (g);
+\draw[arrow] (f) |- (h);
+\draw[arrow] (g) |- (h);
+\draw[arrow] (h) -- (i);
+\end{tikzpicture}
+\caption{擬似遮蔽処理の流れ}
+\label{fig:flow}
+\end{figure}
+
+\section{INI ファイルで設定する内容}
+
+遮蔽条件は、主に INI ファイル側で設定する。
+現在の設定例を以下に示す。
+
+\begin{lstlisting}[caption={満遍ない衛星除去を使う場合の設定例}]
+% ===== 擬似遮蔽設定 =====
+est_prm.block.enable  = 1;
+est_prm.block.az_min  = 60;
+est_prm.block.az_max  = 120;
+est_prm.block.ele_max = 85;
+
+% ==== 満遍なく衛星を除去する設定 ====
+est_prm.block.mode = 'uniform';
+
+est_prm.block.uniform.match_sector_count = 1;
+est_prm.block.uniform.min_keep = 5;
+est_prm.block.uniform.seed = 1;
+\end{lstlisting}
+
+\begin{longtable}{p{58mm}p{100mm}}
+\caption{主な設定値の意味}\\
+\toprule
+変数 & 意味 \\
+\midrule
+\endfirsthead
+\toprule
+変数 & 意味 \\
+\midrule
+\endhead
+\verb|est_prm.block.enable| & 擬似遮蔽を使うかどうかを決める。1 で有効、0 で無効。 \\
+\verb|est_prm.block.az_min| & 方位角遮蔽の下限。単位は deg。 \\
+\verb|est_prm.block.az_max| & 方位角遮蔽の上限。単位は deg。 \\
+\verb|est_prm.block.ele_max| & この仰角以下の衛星を遮蔽対象にする。単位は deg。 \\
+\verb|est_prm.block.mode| & \verb|sector| なら方位角遮蔽、\verb|uniform| なら満遍ない除去。 \\
+\verb|match_sector_count| & 方位角遮蔽なら何機落ちるかを数え、同じ数だけ uniform で除去する。 \\
+\verb|min_keep| & 除去しすぎを防ぐために、最低限残す衛星数。 \\
+\verb|seed| & uniform で除去する開始位置をずらす値。 \\
+\bottomrule
+\end{longtable}
+
+\section{PPSSSD.m での処理}
+
+\texttt{PPSSSD.m} では、まず暫定的な受信機位置を求め、その位置から各衛星の方位角と仰角を計算する。
+
+\begin{lstlisting}[caption={方位角・仰角の計算}]
+[x, b, res] = ppls_simple0(sat_xyz_a{1,1}, rho_a{1,1}, ...
+    dtsv_a{1,1}, x, b, [], [], []);
+
+[ele,azi,ee] = azel(x,sat_xyz_a{1,1});
+azi_deg = mod(azi*180/pi, 360);
+ele_deg = ele*180/pi;
+\end{lstlisting}
+
+次に、仰角マスクを満たす衛星を候補として扱う。
+
+\begin{lstlisting}[caption={候補衛星の作成}]
+candidate = ele_deg > est_prm.mask;
+\end{lstlisting}
+
+\texttt{candidate} は true/false の配列である。
+true の衛星は仰角マスクを満たし、false の衛星は仰角が低すぎるため使用しない。
+
+その後、実際に除去する衛星を \texttt{makeSatelliteRemovalMask} で決める。
+
+\begin{lstlisting}[caption={除去対象の決定と使用衛星の抽出}]
+ind_block = makeSatelliteRemovalMask( ...
+    prn_a{1,1}, azi_deg, ele_deg, candidate, est_prm);
+
+ii = find(candidate & ~ind_block);
+
+prn_u{1,1} = prn_a{1,1}(ii);
+rho_u{1,1} = rho_a{1,1}(ii);
+sat_xyz_u{1,1} = sat_xyz_a{1,1}(:,ii);
+\end{lstlisting}
+
+ここで、\texttt{ind\_block} は除去する衛星が true になる配列である。
+したがって、\texttt{candidate \& \textasciitilde ind\_block} は「仰角マスクを満たし、かつ遮蔽対象ではない衛星」を意味する。
+
+\section{衛星除去関数を分けた理由}
+
+衛星を除去する処理は、\texttt{makeSatelliteRemovalMask} という関数にまとめた。
+これは、今後、遮蔽なし、方位角 60--120 deg、方位角 120--240 deg、満遍ない除去など、複数の条件を扱うためである。
+
+条件ごとの処理を \texttt{PPSSSD.m} の本体に直接書くと、条件を増やすたびに本体が読みにくくなり、設定ミスも起きやすくなる。
+そこで、衛星除去の判断だけを関数に分けた。
+
+\begin{lstlisting}[caption={衛星除去関数の入口}]
+function ind_remove = makeSatelliteRemovalMask( ...
+    prn_list, azi_deg, ele_deg, candidate, est_prm)
+
+    ind_remove = false(size(ele_deg));
+
+    if ~isfield(est_prm, 'block') || ~est_prm.block.enable
+        return
+    end
+\end{lstlisting}
+
+この関数は、衛星番号、方位角、仰角、仰角マスクの結果、INI の設定を受け取り、どの衛星を除去するかを true/false 配列で返す。
+
+\section{方位角遮蔽モード}
+
+\texttt{sector} モードでは、指定した方位角範囲に入る衛星を除去する。
+
+\begin{lstlisting}[caption={sector モード}]
+ind_remove = candidate & ...
+    azi_deg >= est_prm.block.az_min & ...
+    azi_deg <= est_prm.block.az_max & ...
+    ele_deg <= est_prm.block.ele_max;
+\end{lstlisting}
+
+この条件は、次のすべてを満たす衛星を除去するという意味である。
+
+\begin{itemize}
+  \item 仰角マスクを満たしている。
+  \item 方位角が \texttt{az\_min} 以上である。
+  \item 方位角が \texttt{az\_max} 以下である。
+  \item 仰角が \texttt{ele\_max} 以下である。
+\end{itemize}
+
+\section{満遍ない衛星除去モード}
+
+\texttt{uniform} モードでは、まず候補衛星を取り出す。
+
+\begin{lstlisting}[caption={候補衛星数の計算}]
+candidate_idx = find(candidate);
+n_candidate = numel(candidate_idx);
+\end{lstlisting}
+
+次に、除去する衛星数を決める。
+\texttt{match\_sector\_count = 1} の場合、方位角遮蔽なら何機落ちるかを先に数える。
+
+\begin{lstlisting}[caption={方位角遮蔽時の除去数を数える}]
+sector_remove = candidate & ...
+    azi_deg >= est_prm.block.az_min & ...
+    azi_deg <= est_prm.block.az_max & ...
+    ele_deg <= est_prm.block.ele_max;
+
+n_remove = sum(sector_remove);
+\end{lstlisting}
+
+これにより、方位角遮蔽条件と uniform 条件で、除去する衛星数をそろえられる。
+
+その後、候補衛星を方位角順に並べる。
+
+\begin{lstlisting}[caption={方位角順の並べ替え}]
+[~, sort_idx] = sort(azi_deg(candidate_idx));
+candidate_sorted = candidate_idx(sort_idx);
+\end{lstlisting}
+
+最後に、方位角順のリストから等間隔に近い位置を選ぶ。
+
+\begin{lstlisting}[caption={満遍なく除去する位置の決定}]
+remove_pos = floor((0:n_remove-1) * n_candidate / n_remove) + 1;
+
+seed = 1;
+if isfield(est_prm.block, 'uniform') && ...
+        isfield(est_prm.block.uniform, 'seed')
+    seed = est_prm.block.uniform.seed;
+end
+
+shift = mod(seed - 1, n_candidate);
+remove_pos = mod(remove_pos + shift - 1, n_candidate) + 1;
+
+remove_idx = candidate_sorted(remove_pos);
+ind_remove(remove_idx) = true;
+\end{lstlisting}
+
+この処理により、特定方向だけでなく、空全体からできるだけ離れた位置の衛星を除去できる。
+
+\section{数値例}
+
+8 機の衛星が見えていると仮定する。
+
+\begin{table}[h]
+\centering
+\caption{例として用いる衛星配置}
+\begin{tabular}{rrrr}
+\toprule
+PRN & 方位角 [deg] & 仰角 [deg] & 候補衛星 \\
+\midrule
+10 & 20  & 50 & true \\
+12 & 70  & 45 & true \\
+15 & 110 & 60 & true \\
+18 & 160 & 40 & true \\
+20 & 210 & 30 & true \\
+23 & 260 & 55 & true \\
+24 & 310 & 35 & true \\
+25 & 350 & 25 & true \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+方位角遮蔽を 60--120 deg とすると、PRN 12 と PRN 15 が除去される。
+したがって、除去数は 2 機である。
+
+uniform モードで \texttt{match\_sector\_count = 1} とした場合、この 2 機という数だけを使い、方位角順に満遍なく衛星を選ぶ。
+
+\begin{lstlisting}[caption={8 機から 2 機を満遍なく選ぶ例}]
+remove_pos = floor((0:2-1) * 8 / 2) + 1
+% remove_pos = [1 5]
+\end{lstlisting}
+
+方位角順の 1 番目と 5 番目を選ぶため、この例では PRN 10 と PRN 20 が除去される。
+
+\begin{table}[h]
+\centering
+\caption{方位角遮蔽と満遍ない除去の比較}
+\begin{tabular}{rrrrr}
+\toprule
+PRN & 方位角 [deg] & 仰角 [deg] & 方位角遮蔽 & uniform \\
+\midrule
+10 & 20  & 50 & false & true  \\
+12 & 70  & 45 & true  & false \\
+15 & 110 & 60 & true  & false \\
+18 & 160 & 40 & false & false \\
+20 & 210 & 30 & false & true  \\
+23 & 260 & 55 & false & false \\
+24 & 310 & 35 & false & false \\
+25 & 350 & 25 & false & false \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{使用した MATLAB 関数の意味}
+
+今回の実装で重要な MATLAB 関数を整理する。
+
+\subsection{\texttt{isfield}}
+
+構造体の中に指定した項目が存在するかを確認する関数である。
+存在しない項目をいきなり読むとエラーになるため、先に確認する。
+
+\begin{lstlisting}
+a.name = 'GNSS';
+isfield(a, 'name')   % true
+isfield(a, 'block')  % false
+\end{lstlisting}
+
+\subsection{\texttt{find}}
+
+true になっている場所の番号を取り出す関数である。
+
+\begin{lstlisting}
+candidate = [true false true false];
+idx = find(candidate);
+% idx = [1 3]
+\end{lstlisting}
+
+\subsection{\texttt{numel}}
+
+配列に含まれる要素数を数える関数である。
+
+\begin{lstlisting}
+candidate_idx = [1 3 5 7];
+n_candidate = numel(candidate_idx);
+% n_candidate = 4
+\end{lstlisting}
+
+\subsection{\texttt{sum}}
+
+数値の合計を求める関数である。
+true/false 配列に使うと、true の個数を数えられる。
+
+\begin{lstlisting}
+sector_remove = [false true true false];
+n_remove = sum(sector_remove);
+% n_remove = 2
+\end{lstlisting}
+
+\subsection{\texttt{sort}}
+
+値を小さい順に並べる関数である。
+\texttt{sort\_idx} を使うことで、衛星番号も同じ順番に並べ替えられる。
+
+\begin{lstlisting}
+azi = [160 20 110 70];
+[azi_sorted, sort_idx] = sort(azi);
+% azi_sorted = [20 70 110 160]
+% sort_idx   = [2 4 3 1]
+\end{lstlisting}
+
+\subsection{\texttt{floor}}
+
+小数点以下を切り捨てる関数である。
+今回の処理では、等間隔に近い位置を整数の番号にするために使う。
+
+\begin{lstlisting}
+floor(3.8)  % 3
+floor(5.1)  % 5
+\end{lstlisting}
+
+\subsection{\texttt{mod}}
+
+割り算の余りを求める関数である。
+今回の処理では、方位角 360 deg の円を一周するように、番号を循環させるために使う。
+
+\begin{lstlisting}
+mod(9, 8)
+% ans = 1
+\end{lstlisting}
+
+\subsection{\texttt{logical}}
+
+0 や 1 の数値を true/false に変換する関数である。
+INI 側では 0/1 で設定することが多いため、条件分岐で使いやすい形に変換している。
+
+\begin{lstlisting}
+logical(1)  % true
+logical(0)  % false
+\end{lstlisting}
+
+\section{この導入によって可能になる考察}
+
+方位角遮蔽と uniform 条件を比較することで、次のような考察ができる。
+
+\begin{table}[h]
+\centering
+\caption{比較から読み取れること}
+\begin{tabular}{p{45mm}p{105mm}}
+\toprule
+比較 & 読み取れること \\
+\midrule
+normal vs sector & 建物遮蔽を模擬したときの全体的な悪化。 \\
+normal vs uniform & 衛星数が減ること自体の影響。 \\
+sector vs uniform & 衛星配置の偏りによる影響。 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+たとえば、sector 条件でのみ KF 補正後の誤差が大きくなり、uniform 条件では大きくならない場合、衛星配置の偏りが補正結果に影響している可能性がある。
+逆に、sector でも uniform でも同程度に悪化する場合、衛星配置の偏りよりも、衛星数の減少や観測量不足の影響が大きい可能性がある。
+
+\section{注意点}
+
+現在の uniform 除去は、C1 側と C2 側でそれぞれ候補衛星を見て除去している。
+そのため、観測種別をまたいで完全に同じ PRN を除去する設計ではない。
+
+今後、C1、C2、L1、L2 で必ず同じ PRN を除去したい場合は、次のような設計に変更する必要がある。
+
+\begin{enumerate}
+  \item 共通して使える PRN の集合を先に作る。
+  \item その PRN 集合から除去する PRN を決める。
+  \item 各観測量では \texttt{ismember} を使って同じ PRN を除去する。
+\end{enumerate}
+
+また、\texttt{min\_keep} は除去しすぎを防ぐための設定である。
+ただし、その後に C1-L1 や C2-L2 の共通衛星を取る処理がある場合、最終的な測位で使う衛星数は \texttt{min\_keep} より少なくなる可能性がある。
+
+\section{現時点の確認}
+
+2026年6月11日時点で、以下を確認した。
+
+\begin{lstlisting}[caption={確認結果}]
+nargin('PPSSSD')   % 10
+nargout('PPSSSD')  % 8
+\end{lstlisting}
+
+また、\texttt{checkcode} による確認では、既存コード由来の警告は残っているが、確認した範囲では構文エラーとして停止する状態ではなかった。
+
+\begin{itemize}
+  \item \texttt{PPSSSD.m}: checkcode issues 36
+  \item \texttt{ini3\_20260520.m}: checkcode issues 12
+\end{itemize}
+
+\section{今後の進め方}
+
+今後は、以下の順で結果を整理すると、研究として説明しやすい。
+
+\begin{enumerate}
+  \item normal 条件で測位結果を出す。
+  \item sector 条件で測位結果を出す。
+  \item uniform 条件で測位結果を出す。
+  \item 各条件で衛星数、基準衛星、測位誤差を比較する。
+  \item sector と uniform の違いから、衛星配置の偏りによる影響を考察する。
+  \item バイアス補正前後で、誤差が改善する条件と悪化する条件を整理する。
+\end{enumerate}
+
+\section{まとめ}
+
+今回の進捗では、従来の方位角遮蔽に加えて、満遍なく衛星を除去する比較条件を導入した。
+この導入の意義は、建物遮蔽による影響を、単なる衛星数の減少と衛星配置の偏りに分けて考察できるようにした点にある。
+
+また、衛星除去の処理を \texttt{makeSatelliteRemovalMask} にまとめることで、今後さらに条件を増やす場合にも、INI 側の設定変更を中心に運用しやすくした。
+これにより、バイアス補正がどのような遮蔽条件で有効か、またどの条件では補正がかえって悪化するかを、より定量的に説明できる。
+
+\end{document}

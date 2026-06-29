@@ -1,0 +1,323 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage{luatexja}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{xcolor}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\definecolor{mainblue}{RGB}{33,86,140}
+\definecolor{accent}{RGB}{190,92,34}
+\setbeamercolor{structure}{fg=mainblue}
+\setbeamercolor{frametitle}{fg=white,bg=mainblue}
+\setbeamercolor{title}{fg=white,bg=mainblue}
+
+\graphicspath{{figures/}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\tight}{\vspace{-0.5em}}
+\newcommand{\figcaption}[1]{{\scriptsize #1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title[2026/05/25 測位比較]{擬似遮蔽環境における\\バイアス補正KF測位の進捗報告}
+\subtitle{2026/05/25 実験データ: 原点合わせ比較}
+\author{}
+\date{2026/05/26}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \vspace{-1.5em}
+  \begin{center}
+    \small
+    使用データ:
+    \code{relative\_study\_20260525} / \code{20260525\_1} / \code{20260525\_2}
+  \end{center}
+\end{frame}
+
+\begin{frame}{今回確認したいこと}
+  \begin{block}{研究上の問い}
+    建物遮蔽を模擬した衛星除去条件で、静止区間から推定したバイアスを差し引くことで、KF測位の軌跡ドリフトを抑えられるか。
+  \end{block}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\linewidth}
+      \begin{itemize}
+        \item 相対測位結果を基準軌跡として扱う。
+        \item \code{KF\_corrected}, \code{KF\_no\_bias}, \code{Single} を比較する。
+        \item 原点差の影響を避けるため、各軌跡の1エポック目を0に揃える。
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\linewidth}
+      \begin{alertblock}{評価の見方}
+        \begin{itemize}
+          \item RMS\_EN: 全期間の水平誤差
+          \item Final\_EN: 最終時刻の水平誤差
+          \item EN平面図: 軌跡形状とドリフト方向
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{データ構成と処理の流れ}
+  \begin{columns}[T]
+    \begin{column}{0.56\linewidth}
+      \begin{table}
+      \scriptsize
+      \begin{tabularx}{\linewidth}{lrrr}
+      \toprule
+      データ & 相対測位行数 & 比較epoch & Fix率 \\
+      \midrule
+      \code{20260525\_1} & 441 & 440 & 100\% \\
+      \code{20260525\_2} & 491 & 490 & 100\% \\
+      \bottomrule
+      \end{tabularx}
+      \end{table}
+
+      \begin{table}
+      \scriptsize
+      \begin{tabularx}{\linewidth}{lY}
+      \toprule
+      入力 & 用途 \\
+      \midrule
+      Relative ENU CSV & 基準軌跡、Fix確認 \\
+      \code{plots/origin\_aligned} & 発表用の比較図 \\
+      Comparison summary CSV & RMS/Final誤差の数値要約 \\
+      Bias CSV & 補正値と推定区間の確認 \\
+      \bottomrule
+      \end{tabularx}
+      \end{table}
+    \end{column}
+    \begin{column}{0.40\linewidth}
+      \begin{block}{処理の流れ}
+      \scriptsize
+      静止区間でバイアス推定\\
+      $\downarrow$\\
+      測位区間でKFに補正適用\\
+      $\downarrow$\\
+      各軌跡の初期点を0に揃える\\
+      $\downarrow$\\
+      Relativeとの差分RMSを算出
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{相対測位基準の確認}
+  \begin{columns}[T]
+    \begin{column}{0.49\linewidth}
+      \centering
+      \includegraphics[width=0.49\linewidth]{rel1_enu.png}
+      \includegraphics[width=0.49\linewidth]{rel1_skyplot.png}\\
+      \figcaption{20260525\_1: Relative ENU / Skyplot}
+    \end{column}
+    \begin{column}{0.49\linewidth}
+      \centering
+      \includegraphics[width=0.49\linewidth]{rel2_enu.png}
+      \includegraphics[width=0.49\linewidth]{rel2_skyplot.png}\\
+      \figcaption{20260525\_2: Relative ENU / Skyplot}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.6em}
+  \begin{itemize}
+    \item 両データとも相対測位のFix行が全行に存在し、比較基準として扱える。
+    \item Skyplotは、方位角で衛星を除去する疑似遮蔽条件の根拠になる。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{実験条件とバイアス推定}
+  \begin{columns}[T]
+    \begin{column}{0.53\linewidth}
+      \scriptsize
+      \begin{table}
+      \begin{tabularx}{\linewidth}{lccc}
+      \toprule
+      データ & 条件 & 方位角 & 平均衛星数 \\
+      \midrule
+      1 & normal & なし & 8 \\
+      1 & az0--60 & 0--60 deg & 7 \\
+      1 & az60--120 & 60--120 deg & 6 \\
+      1 & az0--160 & 0--160 deg & 4 \\
+      2 & normal & なし & 7 \\
+      2 & az0--60 & 0--60 deg & 6 \\
+      2 & az60--150 & 60--150 deg & 5 \\
+      \bottomrule
+      \end{tabularx}
+      \end{table}
+    \end{column}
+    \begin{column}{0.43\linewidth}
+      \begin{block}{バイアス推定区間}
+      \scriptsize
+      \begin{itemize}
+        \item 20260525\_1: 11:36:49--11:39:49
+        \item 20260525\_2: 12:06:25--12:09:25
+        \item 先頭60エポックを除外
+        \item 平均対象: 120エポック
+      \end{itemize}
+      \end{block}
+      \begin{alertblock}{ポイント}
+      \scriptsize
+      衛星数が減るほど幾何配置の偏りが強くなるため、補正が効く条件と効きにくい条件を分けて見る。
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{全体結果: 原点合わせRMS\_EN}
+  \begin{columns}[T]
+    \begin{column}{0.49\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{exp1_summary_rms.png}
+      \figcaption{20260525\_1}
+    \end{column}
+    \begin{column}{0.49\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{exp2_summary_rms.png}
+      \figcaption{20260525\_2}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.15em}
+  \tiny
+  \begin{tabularx}{\linewidth}{lYccc}
+    \toprule
+    データ & 条件 & KF補正あり & KF補正なし & 単独 \\
+    \midrule
+    1 & normal / az0--60 / az60--120 / az0--160 & 0.183 / 0.142 / 0.326 / 0.138 & 0.949 / 0.802 / 0.674 / 2.695 & 0.334 / 0.287 / 0.316 / 2.894 \\
+    2 & normal / az0--60 / az60--150 & 0.135 / 0.119 / 0.327 & 1.612 / 1.430 / 1.580 & 0.411 / 0.651 / 0.256 \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{20260525\_1: 軌跡形状の比較}
+  \begin{columns}[T]
+    \begin{column}{0.49\linewidth}
+      \centering
+      \includegraphics[width=0.49\linewidth]{exp1_normal_en_plane.png}
+      \includegraphics[width=0.49\linewidth]{exp1_block0_60_en_plane.png}\\
+      \figcaption{normal / az0--60}
+    \end{column}
+    \begin{column}{0.49\linewidth}
+      \centering
+      \includegraphics[width=0.49\linewidth]{exp1_block60_120_en_plane.png}
+      \includegraphics[width=0.49\linewidth]{exp1_block0_160_en_plane.png}\\
+      \figcaption{az60--120 / az0--160}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5em}
+  \begin{itemize}
+    \item az0--160では衛星数4まで減るが、KF補正ありのRMS\_ENは0.138 mまで抑えられた。
+    \item az60--120では単独測位が0.316 m、KF補正ありが0.326 mで近く、手法差が小さい。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{20260525\_1: 誤差時系列で見た補正効果}
+  \begin{columns}[T]
+    \begin{column}{0.49\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{exp1_block0_60_en_error.png}\\
+      \figcaption{az0--60: KF補正あり 0.142 m, 補正なし 0.802 m}
+    \end{column}
+    \begin{column}{0.49\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{exp1_block0_160_en_error.png}\\
+      \figcaption{az0--160: KF補正あり 0.138 m, 補正なし 2.695 m}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5em}
+  \begin{itemize}
+    \item 補正なしKFは時間とともに誤差が増える傾向がある。
+    \item 静止区間平均バイアスを差し引くことで、特に強い遮蔽条件のドリフトが抑制される。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{20260525\_2: 軌跡形状の比較}
+  \begin{columns}[T]
+    \begin{column}{0.32\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{exp2_normal_en_plane.png}\\
+      \figcaption{normal}
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{exp2_block0_60_en_plane.png}\\
+      \figcaption{az0--60}
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{exp2_block60_150_en_plane.png}\\
+      \figcaption{az60--150}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5em}
+  \begin{itemize}
+    \item normalとaz0--60ではKF補正ありが最小RMS\_EN。
+    \item az60--150では単独測位が0.256 m、KF補正ありが0.327 mで、単独測位の方が小さい。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{20260525\_2: 誤差時系列で見た補正効果}
+  \begin{columns}[T]
+    \begin{column}{0.49\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{exp2_block0_60_en_error.png}\\
+      \figcaption{az0--60: KF補正あり 0.119 m, 補正なし 1.430 m}
+    \end{column}
+    \begin{column}{0.49\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{exp2_block60_150_en_error.png}\\
+      \figcaption{az60--150: KF補正あり 0.327 m, 単独 0.256 m}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5em}
+  \begin{itemize}
+    \item 補正ありKFは補正なしKFより大幅に安定する。
+    \item ただし遮蔽方向によっては、単独測位の水平軌跡が相対測位に近く見えるケースがある。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{現時点の解釈と次の確認}
+  \begin{columns}[T]
+    \begin{column}{0.50\linewidth}
+      \begin{block}{言えること}
+      \small
+      \begin{itemize}
+        \item バイアス補正は、KF補正なしの累積ドリフトを大きく低減した。
+        \item 効果は方位角遮蔽の範囲に依存する。
+        \item 強い遮蔽でも、推定バイアスが条件と合えばRMS\_ENを0.1--0.3 m程度に抑えられる。
+      \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.46\linewidth}
+      \begin{alertblock}{次に確認したいこと}
+      \small
+      \begin{itemize}
+        \item 単独測位が勝つ条件の衛星配置と誤差方向。
+        \item バイアス推定区間と測位区間で基準衛星・衛星組合せがどの程度変わるか。
+        \item 方位角条件を細かく振ったときのRMS\_ENの連続的な変化。
+      \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5em}
+  \centering
+  \large
+  結論: 擬似遮蔽環境に対するバイアス補正KFの有効性は確認できたが、\\
+  遮蔽方向ごとの補正適合性を整理する必要がある。
+\end{frame}
+
+\end{document}

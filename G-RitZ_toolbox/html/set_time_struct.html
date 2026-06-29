@@ -1,0 +1,218 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>set_time_struct</title><meta name="generator" content="MATLAB 9.6"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2019-07-18"><meta name="DC.source" content="set_time_struct.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><pre class="codeinput"><span class="keyword">function</span> time = set_time_struct(vec)
+
+<span class="comment">% [Syntax]</span>
+<span class="comment">% time = set_time_struct(vec)</span>
+<span class="comment">%</span>
+<span class="comment">% [Argin]</span>
+<span class="comment">% vec  : &#26178;&#21051;</span>
+<span class="comment">%        vec = [2010 09 24 12 34 56.001]</span>
+<span class="comment">%        vec = '2010/9/24/12/34/56.001'</span>
+<span class="comment">%        vec = [1602 477296]</span>
+<span class="comment">%</span>
+<span class="comment">% [Argout]</span>
+<span class="comment">% time : &#26178;&#21051;&#27083;&#36896;&#20307;</span>
+<span class="comment">%</span>
+<span class="comment">% [Description]</span>
+<span class="comment">% vec&#12391;&#25351;&#23450;&#12373;&#12428;&#12383;&#26178;&#21051;&#12398;&#65292;</span>
+<span class="comment">%  a) &#24180;&#26376;&#26085;&#26178;&#20998;&#31186;(ymdhms: year,month,day,hour,minute,second)</span>
+<span class="comment">%  b) GPS&#36913;&#30058;&#21495;(week)</span>
+<span class="comment">%  c) &#36913;&#20869;&#12398;&#31186;&#12459;&#12454;&#12531;&#12488;(sow: second of week)</span>
+<span class="comment">%  d) &#26085;&#20869;&#12398;&#31186;&#12459;&#12454;&#12531;&#12488;(sod: second of day)</span>
+<span class="comment">%  e) &#12518;&#12522;&#12454;&#12473;&#26085;(jd: Julian day)</span>
+<span class="comment">%  f) &#24180;&#20869;&#12398;&#26085;&#12459;&#12454;&#12531;&#12488;(doy: day of year)</span>
+<span class="comment">%  g) &#36913;&#20869;&#12398;&#26085;&#12459;&#12454;&#12531;&#12488;(dow: day of week)</span>
+<span class="comment">% &#12434;&#27714;&#12417;&#65292;&#27083;&#36896;&#20307;time&#12395;&#26684;&#32013;&#12375;&#12390;&#36820;&#12375;&#12414;&#12377;&#65294;week&#12399;&#36890;&#31639;(&#12525;&#12540;&#12523;&#12458;&#12540;&#12496;&#12540;&#28961;&#12375;)&#65292;sow&#12399;&#26085;&#26332;&#26085;0&#26178;0&#20998;0&#31186;&#12434;0&#65292;</span>
+<span class="comment">% sod&#12399;0&#26178;0&#20998;0&#31186;&#12434;0&#65292;jd&#12399;&#25972;&#25968;&#37096;&#20998;&#12398;&#12415;&#65292;doy&#12399;1&#26376;1&#26085;&#12434;1&#65292;dow&#12399;&#26085;&#26332;&#26085;&#12434;0&#12392;&#12375;&#12383;&#20516;&#12391;&#12377;&#65294;</span>
+
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+<span class="comment">% G-RitZ Ver. 0.1                                                               %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">% set_time_struct.m                                                             %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+time = struct(<span class="string">'ymdhms'</span>, [], <span class="string">'week'</span>, [], <span class="string">'sow'</span>, [], <span class="string">'sod'</span>, [], <span class="keyword">...</span>
+              <span class="string">'mjd'</span>,[], <span class="string">'jd'</span>, [], <span class="string">'doy'</span>, [], <span class="string">'dow'</span>, []);
+
+<span class="keyword">if</span> ischar(vec)                                                  <span class="comment">% '2010/09/24/12/34/56'&#24418;&#24335;&#12398;&#22580;&#21512;</span>
+    vec = strrep(vec,<span class="string">'/'</span>,<span class="string">' '</span>);                                  <span class="comment">% '/'&#12434;&#31354;&#30333;&#12395;&#32622;&#25563;</span>
+    vec = str2num(vec);
+<span class="keyword">end</span>
+
+<span class="keyword">if</span> size(vec, 2) == 6                                            <span class="comment">% &#24180;&#26376;&#26085;&#26178;&#20998;&#31186;&#24418;&#24335;&#12434;&#21028;&#23450;</span>
+    type = <span class="string">'ymdhms'</span>;
+<span class="keyword">elseif</span> size(vec, 2) == 2                                        <span class="comment">% &#36913;&#30058;&#21495;&#65292;&#36913;&#31186;&#24418;&#24335;&#12434;&#21028;&#23450;</span>
+    type = <span class="string">'weeksow'</span>;
+<span class="keyword">else</span>
+    type = <span class="string">'NONE'</span>;
+<span class="keyword">end</span>
+
+<span class="keyword">switch</span> type
+    <span class="keyword">case</span> <span class="string">'ymdhms'</span>
+        time.ymdhms = vec;
+        weeksow = ymdhms2weeksow(time.ymdhms);
+        time.week = weeksow(1);
+        time.sow = weeksow(2);
+    <span class="keyword">case</span> <span class="string">'weeksow'</span>
+        <span class="keyword">if</span> vec(2) &gt;= 604800 || vec(2) &lt; 0
+            w = floor(vec(2)/604800);                           <span class="comment">% sow&#12364;&#36913;&#12434;&#12414;&#12383;&#12356;&#12384;&#22580;&#21512;&#12398;&#20966;&#29702;&#65294;</span>
+            time.week = vec(1) + w;
+            time.sow = vec(2) - 604800 * w;
+        <span class="keyword">else</span>
+            time.week = vec(1);
+            time.sow = vec(2);
+        <span class="keyword">end</span>
+        time.ymdhms = weeksow2ymdhms([time.week time.sow]);
+    <span class="keyword">otherwise</span>
+        disp(<span class="string">'&#26178;&#21051;&#25351;&#23450;&#12364;&#19981;&#27491;&#12391;&#12377;&#65294;'</span>)
+        <span class="keyword">return</span>;
+<span class="keyword">end</span>
+time.sod = time.ymdhms(4:6) * [3600; 60; 1];
+time.mjd = ymd2juliday(time.ymdhms, <span class="string">'mjd'</span>);
+time.jd = ymd2juliday(time.ymdhms(1:3));                        <span class="comment">% jd&#12399;&#26085;&#20184;&#37096;&#20998;&#12398;&#12415;&#12434;&#20986;&#21147;&#65288;ymd2julidai&#12398;&#20181;&#27096;&#65289;</span>
+time.doy = time.jd - ymd2juliday([time.ymdhms(1),1,1]) + 1;     <span class="comment">% doy&#35336;&#31639;&#65288;1&#26376;1&#26085;&#12364;1&#65289;</span>
+time.dow = mod(time.jd+1,7);                                    <span class="comment">% &#26332;&#26085;&#35336;&#31639;&#65288;&#26085;&#26332;&#26085;&#12364;0&#65289;</span>
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2019a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+function time = set_time_struct(vec)
+
+% [Syntax]
+% time = set_time_struct(vec)
+%
+% [Argin]
+% vec  : 時刻
+%        vec = [2010 09 24 12 34 56.001]
+%        vec = '2010/9/24/12/34/56.001'
+%        vec = [1602 477296]
+% 
+% [Argout]
+% time : 時刻構造体
+%
+% [Description]
+% vecで指定された時刻の，
+%  a) 年月日時分秒(ymdhms: year,month,day,hour,minute,second)
+%  b) GPS週番号(week)
+%  c) 週内の秒カウント(sow: second of week)
+%  d) 日内の秒カウント(sod: second of day)
+%  e) ユリウス日(jd: Julian day)
+%  f) 年内の日カウント(doy: day of year)
+%  g) 週内の日カウント(dow: day of week)
+% を求め，構造体timeに格納して返します．weekは通算(ロールオーバー無し)，sowは日曜日0時0分0秒を0，
+% sodは0時0分0秒を0，jdは整数部分のみ，doyは1月1日を1，dowは日曜日を0とした値です．
+
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+% G-RitZ Ver. 0.1                                                               %
+%                                                                               %
+% set_time_struct.m                                                             %
+%                                                                               %
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+time = struct('ymdhms', [], 'week', [], 'sow', [], 'sod', [], ...
+              'mjd',[], 'jd', [], 'doy', [], 'dow', []);
+          
+if ischar(vec)                                                  % '2010/09/24/12/34/56'形式の場合
+    vec = strrep(vec,'/',' ');                                  % '/'を空白に置換
+    vec = str2num(vec);
+end
+
+if size(vec, 2) == 6                                            % 年月日時分秒形式を判定
+    type = 'ymdhms';
+elseif size(vec, 2) == 2                                        % 週番号，週秒形式を判定
+    type = 'weeksow';
+else
+    type = 'NONE';
+end    
+
+switch type
+    case 'ymdhms'
+        time.ymdhms = vec;
+        weeksow = ymdhms2weeksow(time.ymdhms);
+        time.week = weeksow(1);
+        time.sow = weeksow(2);
+    case 'weeksow'
+        if vec(2) >= 604800 || vec(2) < 0
+            w = floor(vec(2)/604800);                           % sowが週をまたいだ場合の処理．
+            time.week = vec(1) + w;
+            time.sow = vec(2) - 604800 * w;
+        else
+            time.week = vec(1);
+            time.sow = vec(2);
+        end
+        time.ymdhms = weeksow2ymdhms([time.week time.sow]);
+    otherwise
+        disp('時刻指定が不正です．')
+        return;
+end
+time.sod = time.ymdhms(4:6) * [3600; 60; 1];
+time.mjd = ymd2juliday(time.ymdhms, 'mjd');
+time.jd = ymd2juliday(time.ymdhms(1:3));                        % jdは日付部分のみを出力（ymd2julidaiの仕様）
+time.doy = time.jd - ymd2juliday([time.ymdhms(1),1,1]) + 1;     % doy計算（1月1日が1）
+time.dow = mod(time.jd+1,7);                                    % 曜日計算（日曜日が0）
+##### SOURCE END #####
+--></body></html>

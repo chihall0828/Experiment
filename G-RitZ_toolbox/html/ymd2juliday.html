@@ -1,0 +1,154 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>ymd2juliday</title><meta name="generator" content="MATLAB 9.4"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2018-11-18"><meta name="DC.source" content="ymd2juliday.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><pre class="codeinput"><span class="keyword">function</span> jd = ymd2juliday(ymd, type)
+
+<span class="comment">% [Syntax]</span>
+<span class="comment">% jd = ymd2juliday(ymd)</span>
+<span class="comment">% jd = ymd2juliday(ymd, type)</span>
+<span class="comment">%</span>
+<span class="comment">% [Argin]</span>
+<span class="comment">% ymd  : &#24180;&#26376;&#26085;&#12398;&#12505;&#12463;&#12488;&#12523;(ex. [2016 12 26])</span>
+<span class="comment">% type : 'jd'&#12414;&#12383;&#12399;'mjd'(&#30465;&#30053;&#12375;&#12383;&#22580;&#21512;&#12399;'jd')</span>
+<span class="comment">%</span>
+<span class="comment">% [Argout]</span>
+<span class="comment">% jd : &#12518;&#12522;&#12454;&#12473;&#26085;(type='jd')&#65292;&#12414;&#12383;&#12399;&#20462;&#27491;&#12518;&#12522;&#12454;&#12473;&#26085;(type='mjd')</span>
+<span class="comment">%</span>
+<span class="comment">% [Description]</span>
+<span class="comment">% ymd&#12391;&#25351;&#23450;&#12373;&#12428;&#12383;&#26085;&#12398;&#65292;&#12518;&#12522;&#12454;&#12473;&#26085;&#12414;&#12383;&#12399;&#20462;&#27491;&#12518;&#12522;&#12454;&#12473;&#26085;&#12434;&#35336;&#31639;&#12375;&#12414;&#12377;&#65294;</span>
+<span class="comment">% &#26412;&#38306;&#25968;&#12399;&#26085;&#25968;&#37096;&#20998;&#12398;&#12415;&#12434;&#35336;&#31639;&#12375;&#12414;&#12377;&#65294;&#26178;&#65292;&#20998;&#65292;&#31186;&#12434;&#21547;&#12417;&#12383;(&#20462;&#27491;)&#12518;&#12522;&#12454;&#12473;&#26085;&#12434;&#35336;&#31639;&#12377;&#12427;&#12371;&#12392;&#12399;</span>
+<span class="comment">% &#12391;&#12365;&#12414;&#12379;&#12435;&#65294;&#12505;&#12463;&#12488;&#12523;ymd&#12395;&#12388;&#12356;&#12390;&#65292;ymd(1)&#12434;&#24180;&#65292;ymd(2)&#12434;&#26376;&#65292;ymd(3)&#12434;&#26085;&#12392;&#12375;&#12390;&#25201;&#12356;&#12414;&#12377;&#65294;</span>
+<span class="comment">% &#31532;4&#35201;&#32032;&#20197;&#38477;&#12398;&#12487;&#12540;&#12479;&#12399;(&#23384;&#22312;&#12375;&#12390;&#12356;&#12390;&#12418;)&#28961;&#35222;&#12373;&#12428;&#12414;&#12377;&#65294;</span>
+
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+<span class="comment">% G-RitZ Toolbox                                                                %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">% ymd2juliday.m                                                                 %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+<span class="keyword">if</span> nargin == 1                                      <span class="comment">% &#12487;&#12501;&#12457;&#12523;&#12488;&#20986;&#21147;&#12399;JD</span>
+    type = <span class="string">'jd'</span>;
+<span class="keyword">end</span>
+
+Y  = ymd(1);
+M  = ymd(2);
+D  = ymd(3);
+
+ jd = fix(30.6001*(M+1+12*(M&lt;3))) <span class="keyword">...</span>
+     + fix(365.25*(Y-(M&lt;3))) <span class="keyword">...</span>
+     + D <span class="keyword">...</span>
+     + 1720982;
+
+<span class="keyword">if</span> strcmp(type, <span class="string">'mjd'</span>)                              <span class="comment">% mJD&#35336;&#31639;</span>
+    jd = jd - 2400000.5;
+<span class="keyword">end</span>
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2018a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+function jd = ymd2juliday(ymd, type)
+
+% [Syntax]
+% jd = ymd2juliday(ymd)
+% jd = ymd2juliday(ymd, type)
+%
+% [Argin]
+% ymd  : 年月日のベクトル(ex. [2016 12 26])
+% type : 'jd'または'mjd'(省略した場合は'jd')
+% 
+% [Argout]
+% jd : ユリウス日(type='jd')，または修正ユリウス日(type='mjd')
+%
+% [Description]
+% ymdで指定された日の，ユリウス日または修正ユリウス日を計算します．
+% 本関数は日数部分のみを計算します．時，分，秒を含めた(修正)ユリウス日を計算することは
+% できません．ベクトルymdについて，ymd(1)を年，ymd(2)を月，ymd(3)を日として扱います．
+% 第4要素以降のデータは(存在していても)無視されます．
+
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+% G-RitZ Toolbox                                                                %
+%                                                                               %
+% ymd2juliday.m                                                                 %
+%                                                                               %
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+if nargin == 1                                      % デフォルト出力はJD
+    type = 'jd';
+end
+
+Y  = ymd(1);
+M  = ymd(2);
+D  = ymd(3);
+
+ jd = fix(30.6001*(M+1+12*(M<3))) ...
+     + fix(365.25*(Y-(M<3))) ...
+     + D ...
+     + 1720982;
+
+if strcmp(type, 'mjd')                              % mJD計算
+    jd = jd - 2400000.5;
+end
+##### SOURCE END #####
+--></body></html>

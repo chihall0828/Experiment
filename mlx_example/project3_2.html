@@ -1,0 +1,136 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta name="generator" content="MATLAB R2016a"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><title>Project3.2</title><style type="text/css">
+* {margin: 0; padding: 0;}
+body {text-align: start; line-height: 17.2339992523193px; min-height: 0px; white-space: normal; color: rgb(0, 0, 0); font-family: Consolas, Inconsolata, Menlo, monospace; font-style: normal; font-size: 14px; font-weight: normal; text-decoration: none; white-space: normal; }
+h1, h2 {font-weight: normal;}
+.content { padding: 30px; }
+
+.S0 { margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 0px;  }
+.S1 { line-height: 26.3999996185303px; min-height: 24px; white-space: pre-wrap; color: rgb(213, 80, 0); font-family: Helvetica, Arial, sans-serif; font-size: 22px; white-space: pre-wrap; margin-left: 4px; margin-top: 3px; margin-bottom: 15px; margin-right: 10px;  }
+.S2 { min-height: 0px; font-weight: bold; text-decoration: underline; margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 0px;  }
+.S3 { line-height: 21px; min-height: 17px; white-space: pre-wrap; font-family: Helvetica, Arial, sans-serif; white-space: pre-wrap; margin-left: 4px; margin-top: 2px; margin-bottom: 9px; margin-right: 10px;  }
+.S4 { min-height: 0px; margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 0px;  }
+.S5 { margin-left: 3px; margin-top: 10px; margin-bottom: 10px; margin-right: 3px;  }
+.S6 { line-height: 15.5926666259766px; min-height: 18px; white-space: nowrap; font-size: 12.6666669845581px; white-space: nowrap; margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 0px;  }
+.S7 { line-height: 15.5926675796509px; min-height: 0px; white-space: pre; font-size: 12.6666679382324px; white-space: pre; margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 45px;  }
+.S8 { line-height: 21px; min-height: 17px; white-space: pre-wrap; font-family: Helvetica, Arial, sans-serif; white-space: pre-wrap; margin-left: 4px; margin-top: 10px; margin-bottom: 9px; margin-right: 10px;  }
+.S9 { color: rgb(64, 64, 64); margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 0px;  }
+.S10 { line-height: 20.576000213623px; min-height: 20px; white-space: pre-wrap; color: rgb(60, 60, 60); font-family: Helvetica, Arial, sans-serif; font-size: 16px; font-weight: bold; white-space: pre-wrap; margin-left: 4px; margin-top: 15px; margin-bottom: 9px; margin-right: 10px;  }
+
+.LineNodeBlock {margin: 10px 0 10px 0; background-color: #F7F7F7;}
+.LineNodeBlock+.paragraphNode {margin-top: 10px;}
+.lineNode {padding-left: 10px; border-left: 1px solid #E9E9E9; border-right: 1px solid #E9E9E9;}
+.inlineWrapper:first-child .lineNode,.inlineWrapper.outputs+.inlineWrapper .lineNode {padding-top: 5px; border-top: 1px solid #E9E9E9;}
+.inlineWrapper:last-child .lineNode,.inlineWrapper.outputs .lineNode {padding-bottom: 5px; border-bottom: 1px solid #E9E9E9;}
+.lineNode .textBox {white-space: pre;}
+.outputGroup {margin: 2px 0 2px 0; padding: 2px 2px 2px 4px;}
+.outputRegion {}
+.outputParagraph {color: rgba(64, 64, 64, 1); padding: 10px 0 6px 17px; background: white; overflow-x: hidden;}
+.inlineWrapper:last-child .outputParagraph {border-bottom-left-radius: 4px; border-bottom-right-radius: 4px;}
+.outputParagraph:empty {margin: 0;}
+.inlineElement .symbolicElement {margin-top: 1px; margin-bottom: 1px;}
+.embeddedOutputsSymbolicElement .MathEquation {margin-top: 4px; margin-bottom: 4px;}
+.embeddedOutputsSymbolicElement .MathEquation.displaySymbolicElement {margin-left: 15px;}
+.embeddedOutputsSymbolicElement .MathEquation.inlineSymbolicElement {}
+.embeddedOutputsSymbolicElement {overflow-x: auto; overflow-y: hidden;}
+.embeddedOutputsSymbolicElement { overflow: initial !important;}
+.embeddedOutputsTextElement,.embeddedOutputsVariableStringElement {font-family: Consolas, Inconsolata, Menlo, monospace; font-size: 12px; white-space: pre; word-wrap: initial; min-height: 18px; max-height: 250px; overflow: auto;}
+.textElement,.rtcDataTipElement .textElement {padding-top: 3px;}
+.embeddedOutputsTextElement.inlineElement,.embeddedOutputsVariableStringElement.inlineElement {}
+.inlineElement .textElement {}
+.embeddedOutputsTextElement,.embeddedOutputsVariableStringElement { max-height: none !important; overflow: initial !important;}
+.veSpecifier {}
+.veContainer {}
+.veSpecifierBox {height: 400px; width: 500px;}
+.veSpecifier .veTable {padding-top: 3px; padding-bottom: 4px;}
+.veSpecifierBox .veSpecifier .veContainer {position: relative; width: 100%; height: 370px;}
+.veSpecifierBox .dijitDialogPaneContent {width: 97% !important; height: 88% !important;}
+.veSpecifier .veTable .rowHeadersWrapper {padding-bottom: 0;}
+.veSpecifier .veTable .scroller .variableEditorRenderers {padding-right: 3px; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none;}
+.veSpecifier .veTable .topHeaderWrapper,.veSpecifier .veTable .bottomRowHeaderWrapper {visibility: hidden; z-index: 0;}
+.veMetaSummary {font-style: italic;}
+.veSpecifier .veTable .scroller {overflow: hidden;}
+.veSpecifier .veTable:hover .scroller {overflow: auto;}
+.veSpecifier .veVariableName,.veSpecifier .veDimensionFont {font-family: Consolas, Inconsolata, Menlo, monospace; font-size: 12px;}
+.veSpecifier .veVariableName {padding-top: 2px;}
+.veSpecifier .veDimensionFont {font-style: italic; color: #9A9A9A;}
+.veSpecifier .scroller::-webkit-scrollbar-track {background-color: white;}
+.veSpecifier .scroller::-webkit-scrollbar-corner {background-color: white;}
+.veSpecifier .veTable .topRowHeaderWrapper {border: none; background-color: #F8F9FA;}
+.veSpecifier .mw_type_ListBase.showCellBorders,.veSpecifier .veTable .topHeaderWrapper,.veSpecifier .veTable .bottomRowHeaderWrapper,.veSpecifier .veTable .verticalScrollSpacer,.veSpecifier .veTable .horizontalScrollSpacer {border: none;}
+.veSpecifier .veTable .dataScrollerNode {border: 1px solid #BFBFBF;}
+.veSpecifier .veTable .columnHeaderNode,.veSpecifier .veTable .rowHeaderNode,.veSpecifier .veTable .dataBody {font-family: Arial; font-size: 13px;}
+.veSpecifier .veTable .columnHeaderNode,.veSpecifier .veTable .rowHeaderNode {color: #7F7F7F;}
+.veSpecifier .veTable .dataBody {color: #000000;}
+.veSpecifier .veTable .columnHeaderNode .cell .drag,.veSpecifier .veTable .columnHeaderNode .cell .header,.veSpecifier .veTable .topHeaderWrapper,.veSpecifier .veTable .bottomRowHeaderWrapper {background-color: #F8F9FA;}
+.veSpecifier .veTable .columnHeaderNode .cell .dragBorder {border-right: 1px solid #F8F9FA;}
+.veSpecifier .veTable .rowHeaderNode .cell {padding-top: 3px; text-align: center; border-bottom: 1px solid #F8F9FA;}
+.veSpecifier .veTable .dataBody .cell .plainText {text-align: right;}
+.veSpecifier .veTable .dataBody .row .cell {border-bottom: 1px solid #E9E9E9; border-right: 1px solid #E9E9E9;}
+.embeddedOutputsVariableElement {font-family: Consolas, Inconsolata, Menlo, monospace; font-size: 12px; white-space: pre-wrap; word-wrap: break-word; min-height: 18px; max-height: 250px; overflow: auto;}
+.variableElement {}
+.embeddedOutputsVariableElement.inlineElement {}
+.inlineElement .variableElement {}
+.variableNameElement {margin-bottom: 3px; display: inline-block;}
+.variableValue { width: 100% !important; }
+.embeddedOutputsMatrixElement {min-height: 18px; box-sizing: border-box; font-family: Consolas, Inconsolata, Menlo, monospace; font-size: 12px;}
+.embeddedOutputsMatrixElement .matrixElement,.rtcDataTipElement .matrixElement {position: relative;}
+.matrixElement .variableValue,.rtcDataTipElement .matrixElement .variableValue {white-space: pre; display: inline-block; vertical-align: top; overflow: hidden;}
+.embeddedOutputsMatrixElement.inlineElement {}
+.embeddedOutputsMatrixElement.inlineElement .topHeaderWrapper {display: none;}
+.embeddedOutputsMatrixElement.inlineElement .veTable .body {padding-top: 0 !important; max-height: 100px;}
+.inlineElement .matrixElement {max-height: 300px;}
+.embeddedOutputsMatrixElement .matrixElement .valueContainer,.rtcDataTipElement .matrixElement .valueContainer {white-space: nowrap; margin-bottom: 3px;}
+.embeddedOutputsMatrixElement .matrixElement .valueContainer .horizontalEllipsis.hide,.embeddedOutputsMatrixElement .matrixElement .verticalEllipsis.hide,.rtcDataTipElement .matrixElement .valueContainer .horizontalEllipsis.hide,.rtcDataTipElement .matrixElement .verticalEllipsis.hide {display: none;}
+.embeddedOutputsMatrixElement .matrixElement .valueContainer .horizontalEllipsis {margin-bottom: -3px;}
+.matrixElement { max-height: none !important; }
+.dijitTooltipDialog .dijitTooltipContainer .dijitTooltipContents .alertPlugin-alertMessage {min-width: 12px; max-width: 400px; max-height: 300px; overflow: auto;}
+.dijitTooltipDialog .alertPlugin-alertMessage::-webkit-scrollbar {width: 11px; height: 11px;}
+.dijitTooltipDialog .alertPlugin-alertMessage::-webkit-scrollbar-track {background-color: rgba(0, 0, 0, 0);}
+.dijitTooltipDialog .alertPlugin-alertMessage::-webkit-scrollbar-corner {background-color: rgba(0, 0, 0, 0);}
+.dijitTooltipDialog .alertPlugin-alertMessage::-webkit-scrollbar-thumb {border-radius: 7px; background-color: rgba(0, 0, 0, 0.1); border: 2px solid rgba(0, 0, 0, 0); background-clip: padding-box;}
+.dijitTooltipDialog .alertPlugin-alertMessage::-webkit-scrollbar-thumb:hover {background-color: rgba(0, 0, 0, 0.2);}
+.dijitTooltipDialog .alertPlugin-alertMessage::-webkit-scrollbar-thumb {background-color: rgba(0, 0, 0, 0);}
+.dijitTooltipDialog .alertPlugin-alertMessage:hover::-webkit-scrollbar-thumb {background-color: rgba(0, 0, 0, 0.1);}
+.dijitTooltipDialog .alertPlugin-alertMessage:hover::-webkit-scrollbar-thumb:hover {background-color: rgba(0, 0, 0, 0.2);}
+.alertPlugin-alertLine {position: absolute; display: initial; width: 40px; text-align: right; cursor: text;}
+.alertPlugin-onTextLine {visibility: hidden;}
+.alertPlugin-hasTooltip .alertPlugin-warningImg,.alertPlugin-hasTooltip .alertPlugin-errorImg {cursor: pointer;}
+.alertPlugin-alertLine .alertPlugin-warningElement,.alertPlugin-alertLine .alertPlugin-errorElement {display: inline-block; margin-right: 4px;}
+.alertPlugin-isStale {-webkit-filter: opacity(0.4) grayscale(80%); filter: opacity(0.4) grayscale(80%);}
+.diagnosticMessage-wrapper {font-family: Consolas, Inconsolata, Menlo, monospace; font-size: 12px;}
+.diagnosticMessage-wrapper.diagnosticMessage-warningType {color: rgb(255,100,0);}
+.diagnosticMessage-wrapper.diagnosticMessage-warningType a {color: rgb(255,100,0); text-decoration: underline;}
+.diagnosticMessage-wrapper.diagnosticMessage-errorType {color: rgb(230,0,0);}
+.diagnosticMessage-wrapper.diagnosticMessage-errorType a {color: rgb(230,0,0); text-decoration: underline;}
+.diagnosticMessage-wrapper .diagnosticMessage-messagePart {white-space: pre-wrap;}
+.diagnosticMessage-wrapper .diagnosticMessage-stackPart {white-space: pre;}
+.embeddedOutputsWarningElement{min-height: 18px; max-height: 250px; overflow: auto;}
+.embeddedOutputsWarningElement.inlineElement {}
+.embeddedOutputsErrorElement {min-height: 18px; max-height: 250px; overflow: auto;}
+.embeddedOutputsErrorElement.inlineElement {}
+.variableNameElement .headerElement {color: rgb(179, 179, 179); font-style: italic;}
+.variableNameElement .headerElement .headerDataType {color: rgb(147, 176, 230);}
+</style></head><body><div class = "content"><div class = 'SectionBlock containment active'><h1 class = "S1"><span class = "S2">Project3.2</span></h1></div><div class = "S0"></div><div class = 'SectionBlock containment'><div class = "S3"><span class = "S4">受信機座標</span><span style="vertical-align:-7px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEEAAAAoCAYAAAChDJfXAAADfklEQVRoQ+2ZWaiNURiGn4MyhQyllNyIC+VGUSgzV8g8c6NcmSUyT4kyR8hcxgwhF4ZwQZSUoUQu3MgFIZll6rW/dVrW+fe/f9s+J1vrr1OnNfx7fe96v/d7v70riA8VEQMiCCJBZEIEIScGkQkRhMiEysIY0yGmQ0yHmA6+U46aEDUhakKqJtQHNgBTvLxZDSwCvnljDYBNwGSbWwX8KMeuNJ8m1AHGA3stqNHA0SDAVsBBoCcwGDhTjgAU6h26AdeAx8Bw4F4QZCfgLPAuz3zZYJJWHQYBp4FzwATgdRDVRGB/ynzZgyBwlthfkh7UBlYA800/5gFfyibq4KD5mNAE2GU0T8p3f34ScKBcAUjThPYmhKoASXrQFjgCtAP6Azf/RxCcHhy3EvgmCHIocAK4CowDXll6zCkARnfgurdGTOwITAX6Am2AR8ANY6LWNgV2ACNS3n0XGGV7h9jeZinrfztHUjpobIEFlaQHjYEtgIRRKTMd+ADUBdYCYpGAeWmHqAX0trUadyBofKztWQgcBj4DnYGNJrjSHT0CYjfwHJgJfLRxlXK9Y5p9pgDU4y7JD1Zx9QL22NrKy0gCoRGw1SpCmO9aPwbYDmjdLBNGB7oMlUqrD4LmHEDHPBC0Tj5DxmxzYLQURAe7CO13Bk7/+yA4gNYBa4wJGnPlPWSeBF2Cf95nZBIIze1wA8ww6aDu6WHgvAVmmB5c9ObzgRAy04HSxUB9UiCN0kBI2poPhMSPKQSC6LgM+A50BeYCK70cHgjcLgIE5f4h4IGXTmk41DgI7paUZ7rxO3a695Z76g9UGeQYZaclkF9tTcgE5exs4KmxywXq3OZOA7lQz5EEQkPTE4Hpi21SOuiy+5i910U6Tfl1nnw+obUdTuXxGbAP0IFVBfoBF7xr22aBfrJGannClaoP8dPK0XWxl/dZmOA3dW59mPc+COE7VWVCTSn57w5ZmVAsCL4wVjsTCuhU3umswujMmExWlZtJeHuNa0KxAGhfVhCc7W5h5VQplyUdfCakrf/r6lAdIIQ+QVok4ZUpGgacDD60unxC5hJZLAh/6hhbmvNU/yHFvmyluJSOMQngKvGV6tvmehl6h/vASOChdwqJm+y3nKmMkx7pxBXgFHArY+9wyezzC8DvHVTilwLr0262VCAUy55/Yl8EIf7ukCNiZEIEIceEn5Ph7Sm1yBN3AAAAAElFTkSuQmCC" width="32.5" height="20" /></span><span class = "S4">をorgxyzに，測位結果</span><span style="vertical-align:-7px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEEAAAAqCAYAAADsxDbcAAAD6ElEQVRoQ+2ZWchNURiGnx9lChlKKbkRGXKjKJSZK2SeuVFIZonMU6LMkXkqY4aQMmUooqQMJXLhRjKEZJapt/9bf8uyzz6b//x0jr3r1GmvtfdZ613v937v950i0ouiFANSEESClAkpCMVikDIhBSFlQkliTBoOTYAdQFNgDLAP+F4o6TUJCHWBTUAn4IN9RgKX/hcQKgPLgR7AWOARsAV4AowGnhYCEHFM0NhgYD4wEThlIdAc2ArcAKYD7/IdiDgQKgDjgPvA6UADBIQAWgG8LGQQ8n1videfRBgTvyxfJ6YgpI4xs2NUWlxlKdAxfCkwB/jqUb4KsAYYZWNL8tVAZQoHZYZh5hK170HAgSDm6wF7gA5AL+B4IWpCW+Ay8ADoB9wONtkSOAG8zTCeN5jECWNP4BhwEhgOvAp2NQLYFTOe9yAInHn2idKD8sAiYKbpxwzgc97sOlhoJibUMGusMIiKd39cxdTufAUgrrPU2IRQGSBKDxoC+4FGQDfgWiGC4PTgkKXA18Em+wCHgYvAUKsfFB7TsoDRDrjizRETWwDjgS5AA6tVrhoTNbemlfL9Y959Cxhoz/a2Z2vFzP9pHVHhoHuzLOaj9KA6sA6QMKqaVIX5HqhoZbdYJGBe2CLKWS9Cc3XfgaD7Q+yZ2dao+QS0Alab4ApYXQJiG/AMmGw9Dd1XKtc7Jti7Vezpcofkb1b76ghsD9YR2WitBqy3jBDGuyuvNwKaN8WE0YEuQ6XU6oOgMQfQQQ8EzZPPkDFbGxgtbaKZHYSedwZO330QHECqZpcZE3TPpfeQeRJ0Cb6q4hJGRjGhti2uuxkmLdRd7Q2cN8Ak04Oz3ngmEEJmOlBaW0n+MEsYxYEQ9WgmECJ/JhsIouMC4BvQxpooi70YVsdJzZVsTAh/XLG/F7jrhVMcDn8dBHdKijOd+E1bnTpIuqcGqzKDHKPstATyi80JmaCYnWptOZ9Rzm1uNpCzNW2jQKhqeiIwfbGNCgcddmdL9+qGqVdacmXyCfVtcUqPj4GdgBasLlJX4Iz3jg220Y9WSC2MOFLVIT4Ijq5zvbhPwgT1NcMrjHsfhHCuGsahpuT8H6ikTPhTELQpt4kyZ0IWnco4nFQYnRmTyfrlZCLe/tc14U8B0HNJQXC2u46lU4VcknDwmRA3v9TZoSxACH2CtEgiK1PUFzgS/GhZ+YTIveWyx/i7jlH/bMl5qv6QYp+3VJxLxxgF8C9A5AqESqbycbXDHWAAcM9bhcRN9lvOVMZJl3TiAnAUuJ6wdjhn9vk54NcOSvH682hlHL1zBUJpQuifP5uCkLbci0mYMiEFoZgJPwDALgQ6RO+J2QAAAABJRU5ErkJggg==" width="32.5" height="21" /></span><span class = "S4">をposxyzにセットします．</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">orgxyz = [-3761137.647; 3636645.776; 3636348.141];</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">posxyz = [-3761136.647; 3636646.776; 3636349.141];</span></div></div></div><div class = "S8"><span class = "S4">測位結果が各軸1mの誤差をもっている状況を想定しています．</span></div><div class = "S3"><span class = "S4">次に，uを原点とするENU座標系でhuを表現します．</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper outputs'><div class = "S6 lineNode"><span class = "S7">enu = xyz2enu(posxyz, orgxyz)</span></div><div class="outputParagraph" style="white-space: normal; font-style: normal; color: rgb(64, 64, 64); font-size: 14px;"><div class="inlineElement embeddedOutputsVariableStringElement" uid="0A211A47" data-width="1156" data-testid="output_0" style="width: 1186px; opacity: 1; white-space: pre; font-style: normal; color: rgb(64, 64, 64); font-size: 12px;"><div class="textElement" style="white-space: pre; font-style: normal; color: rgb(64, 64, 64); font-size: 12px;"><div style="white-space: pre; font-style: normal; color: rgb(64, 64, 64); font-size: 12px;"><span class="variableNameElement" style="white-space: pre; font-style: normal; color: rgb(64, 64, 64); font-size: 12px;">enu = </span></div><div style="white-space: pre; font-style: normal; color: rgb(64, 64, 64); font-size: 12px;">         -1.41401335893305
+         0.832975749692179
+         0.553820928806066</div></div></div></div></div></div><div class = "S8"><span class = "S4">これより，orgxyzから見てposxyzは西に約1.4m，北に約0.8m，鉛直上向きに約0.6mの位置にあることがわかります．</span></div><div class = "S3"><span class = "S4">orgxyzが真の受信機座標とすると，測位結果はENU座標系でこれだけの測位誤差をもっていることがわかります．</span></div><h2 class = "S10"><span class = "S4"></span></h2></div></div>
+<!-- 
+##### SOURCE BEGIN #####
+%% *Project3.2*
+% 受信機座標$u_{\rm ECEF}$をorgxyzに，測位結果$\hat{u}_{\rm ECEF}$をposxyzにセットします．
+%%
+orgxyz = [-3761137.647; 3636645.776; 3636348.141];
+posxyz = [-3761136.647; 3636646.776; 3636349.141];
+%% 
+% 測位結果が各軸1mの誤差をもっている状況を想定しています．
+% 
+% 次に，uを原点とするENU座標系でhuを表現します．
+
+enu = xyz2enu(posxyz, orgxyz)
+%% 
+% これより，orgxyzから見てposxyzは西に約1.4m，北に約0.8m，鉛直上向きに約0.6mの位置にあることがわかります．
+% 
+% orgxyzが真の受信機座標とすると，測位結果はENU座標系でこれだけの測位誤差をもっていることがわかります．
+%%
+##### SOURCE END #####
+--></body></html>

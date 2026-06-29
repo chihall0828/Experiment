@@ -1,0 +1,368 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>output_kml</title><meta name="generator" content="MATLAB 9.6"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2019-07-17"><meta name="DC.source" content="output_kml.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><pre class="codeinput"><span class="keyword">function</span> output_kml(file, data, track_color, point_color)
+
+<span class="comment">% [Syntax]</span>
+<span class="comment">% output_kml(file, data)</span>
+<span class="comment">% output_kml(file, data, track_color, point_color)</span>
+<span class="comment">%</span>
+<span class="comment">% [Argin]</span>
+<span class="comment">% file   : KML&#12501;&#12449;&#12452;&#12523;&#21517;</span>
+<span class="comment">% data   : (nx9&#37197;&#21015;) Y, M, D, H, M, S, Lat, Lon, Height(ellipsoid)</span>
+<span class="comment">% track_color : &#12488;&#12521;&#12483;&#12463;&#12459;&#12521;&#12540;(&#25991;&#23383;&#21015;: 'Y','M','C','R','G','B','W','K') default:Y</span>
+<span class="comment">% point_color : &#12509;&#12452;&#12531;&#12488;&#12459;&#12521;&#12540;(&#25991;&#23383;&#21015;: 'Y','M','C','R','G','B','W','K') default:R</span>
+<span class="comment">%</span>
+<span class="comment">% [Argout]</span>
+<span class="comment">%</span>
+<span class="comment">% [Description]</span>
+<span class="comment">% &#26178;&#21051;&#65292;&#32239;&#24230;&#65292;&#32076;&#24230;&#65292;&#39640;&#24230;&#24773;&#22577;&#12434;&#21463;&#12369;&#21462;&#12426;&#65292;KML&#12501;&#12449;&#12452;&#12523;&#12392;&#12375;&#12390;&#20986;&#21147;&#12375;&#12414;&#12377;</span>
+<span class="comment">% &#65288;&#27880;&#65289;&#12472;&#12458;&#12452;&#12489;&#39640;&#26410;&#23550;&#24540;&#12398;&#12383;&#12417;&#39640;&#24230;&#12395;&#12399;&#26965;&#20870;&#20307;&#39640;&#12364;&#12381;&#12398;&#12414;&#12414;&#20986;&#21147;&#12373;&#12428;&#12414;&#12377;&#65294;</span>
+
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+<span class="comment">% G-RitZ Ver. 0.1                                                               %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">% output_kml.m                                                                  %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+
+
+<span class="comment">% (B G R)</span>
+<span class="comment">%--------------------------------------------</span>
+RGB_color={<span class="string">'00FFFF'</span>,<span class="keyword">...</span><span class="comment">	% Yellow</span>
+           <span class="string">'FF00FF'</span>,<span class="keyword">...</span><span class="comment">	% Magenta</span>
+           <span class="string">'FFFF00'</span>,<span class="keyword">...</span><span class="comment">	% Cyan</span>
+           <span class="string">'0000FF'</span>,<span class="keyword">...</span><span class="comment">	% Red</span>
+           <span class="string">'00FF00'</span>,<span class="keyword">...</span><span class="comment">	% Green</span>
+           <span class="string">'FF0000'</span>,<span class="keyword">...</span><span class="comment">	% Blue</span>
+           <span class="string">'FFFFFF'</span>,<span class="keyword">...</span><span class="comment">	% White</span>
+           <span class="string">'000000'</span>};	<span class="comment">% Black</span>
+
+RGB={<span class="string">'Y'</span>,<span class="string">'M'</span>,<span class="string">'C'</span>,<span class="string">'R'</span>,<span class="string">'G'</span>,<span class="string">'B'</span>,<span class="string">'W'</span>,<span class="string">'K'</span>};
+
+<span class="comment">% &#12459;&#12521;&#12540;&#35373;&#23450;</span>
+<span class="comment">%--------------------------------------------</span>
+<span class="keyword">if</span> nargin &lt; 4
+	track_color=RGB_color{1};
+	point_color=RGB_color{4};
+<span class="keyword">else</span>
+	i = strcmp(track_color,RGB);
+	j = strcmp(point_color,RGB);
+	<span class="keyword">if</span> any(i) &amp;&amp; any(j)
+		track_color=RGB_color{i};
+		point_color=RGB_color{j};
+	<span class="keyword">else</span>
+		track_color=RGB_color{1};
+		point_color=RGB_color{4};
+	<span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="comment">% NaN&#12434;&#38500;&#22806;</span>
+<span class="comment">%--------------------------------------------</span>
+iii = isnan(data(:,7));
+data(iii,:) = [];
+
+<span class="comment">% TIME</span>
+<span class="comment">%--------------------------------------------</span>
+time=data(:,1:6);
+
+<span class="comment">% POSITION</span>
+<span class="comment">%--------------------------------------------</span>
+pos=data(:,7:9);
+h=0;    <span class="comment">% &#12472;&#12458;&#12452;&#12489;&#39640;&#12398;&#25201;&#12356;&#12364;&#24517;&#35201;&#65294;&#20170;&#12496;&#12540;&#12472;&#12519;&#12531;&#12391;&#12399;&#12476;&#12525;&#12392;&#12375;&#12390;&#25201;&#12358;&#65294;</span>
+
+<span class="comment">% &#12501;&#12449;&#12452;&#12523;&#12458;&#12540;&#12503;&#12531;</span>
+<span class="comment">%--------------------------------------------</span>
+fp=fopen(file,<span class="string">'w'</span>);
+
+<span class="comment">% XML&#12504;&#12483;&#12480;(&#22793;&#26356;&#19981;&#21487;)</span>
+<span class="comment">%--------------------------------------------</span>
+fprintf(fp,<span class="string">'&lt;?xml version="1.0" encoding="UTF-8"?&gt;\n'</span>);
+
+<span class="comment">% KML version2.0&#12398;&#12493;&#12540;&#12512;&#12473;&#12506;&#12540;&#12473;&#23459;&#35328;(&#22793;&#26356;&#19981;&#21487;)</span>
+<span class="comment">%--------------------------------------------</span>
+fprintf(fp,<span class="string">'&lt;kml xmlns="http://earth.google.com/kml/2.0"&gt;\n'</span>);
+
+
+<span class="comment">% &#26412;&#25991;&#38283;&#22987;</span>
+<span class="comment">%--------------------------------------------</span>
+fprintf(fp,<span class="string">'&lt;Document&gt;\n'</span>);
+
+<span class="comment">% &#12488;&#12521;&#12483;&#12463;</span>
+<span class="comment">%--------------------------------------------</span>
+fprintf(fp,<span class="string">'&lt;Placemark&gt;\n'</span>);
+fprintf(fp,<span class="string">'  &lt;name&gt;Rover d&lt;/name&gt;\n'</span>);
+fprintf(fp,<span class="string">'  &lt;Style&gt;\n'</span>);
+fprintf(fp,<span class="string">'    &lt;LineStyle&gt;\n'</span>);
+fprintf(fp,<span class="string">'      &lt;color&gt;aa%s&lt;/color&gt;\n'</span>,track_color);
+fprintf(fp,<span class="string">'    &lt;/LineStyle&gt;\n'</span>);
+fprintf(fp,<span class="string">'  &lt;/Style&gt;\n'</span>);
+fprintf(fp,<span class="string">'  &lt;LineString&gt;\n'</span>);
+fprintf(fp,<span class="string">'    &lt;coordinates&gt;\n'</span>);
+<span class="keyword">for</span> n=1:size(pos,1)
+<span class="comment">%for n=1:10</span>
+	fprintf(fp,<span class="string">'       %015.10f,%015.10f,%015.10f\n'</span>,pos(n,2),pos(n,1),pos(n,3)-h);
+<span class="keyword">end</span>
+fprintf(fp,<span class="string">'    &lt;/coordinates&gt;\n'</span>);
+fprintf(fp,<span class="string">'  &lt;/LineString&gt;\n'</span>);
+fprintf(fp,<span class="string">'&lt;/Placemark&gt;\n'</span>);
+
+<span class="comment">% &#12509;&#12452;&#12531;&#12488;(&#12501;&#12457;&#12523;&#12480;&#12395;&#26684;&#32013;)</span>
+<span class="comment">%--------------------------------------------</span>
+fprintf(fp,<span class="string">'&lt;Folder&gt;\n'</span>);
+<span class="keyword">for</span> n=1:size(pos,1)
+<span class="comment">%for n=1:10</span>
+<span class="comment">%	fprintf(fp,'  &lt;name&gt;Rover Position&lt;/name&gt;\n');</span>
+	fprintf(fp,<span class="string">'&lt;Placemark&gt;\n'</span>);
+	fprintf(fp,<span class="string">'  &lt;name&gt;%4d-%02d-%02dT%02d:%02d:%04.2fZ&lt;/name&gt;\n'</span>,time(n,1:6));
+	fprintf(fp,<span class="string">'  &lt;description&gt;%4d-%02d-%02dT%02d:%02d:%04.2fZ&lt;/description&gt;\n'</span>,time(n,1:6));
+	fprintf(fp,<span class="string">'  &lt;Snippet maxLines="2" &gt;&lt;/Snippet&gt;\n'</span>);
+    fprintf(fp,<span class="string">'  &lt;TimeStamp&gt;&lt;when&gt;%4d-%02d-%02dT%02d:%02d:%04.2fZ&lt;/when&gt;&lt;/TimeStamp&gt;\n'</span>,time(n,1:6));
+	fprintf(fp,<span class="string">'  &lt;Style&gt;\n'</span>);
+	fprintf(fp,<span class="string">'    &lt;BalloonStyle&gt;&lt;text&gt;&lt;![CDATA[$[description]]]&gt;&lt;/text&gt;&lt;/BalloonStyle&gt;\n'</span>);
+	fprintf(fp,<span class="string">'    &lt;LabelStyle&gt;&lt;scale&gt;0&lt;/scale&gt;&lt;/LabelStyle&gt;\n'</span>);
+<span class="comment">% 	fprintf(fp,'    &lt;LabelStyle&gt;\n');</span>
+<span class="comment">% 	fprintf(fp,'      &lt;scale&gt;0&lt;/scale&gt;\n');</span>
+<span class="comment">% 	fprintf(fp,'    &lt;/LabelStyle&gt;\n');</span>
+	fprintf(fp,<span class="string">'    &lt;IconStyle&gt;\n'</span>);
+	fprintf(fp,<span class="string">'      &lt;scale&gt;0.3&lt;/scale&gt;\n'</span>);
+	fprintf(fp,<span class="string">'      &lt;color&gt;ff%s&lt;/color&gt;\n'</span>,point_color);
+	fprintf(fp,<span class="string">'      &lt;Icon&gt;&lt;href&gt;http://maps.google.com/mapfiles/kml/pal2/icon26.png&lt;/href&gt;&lt;/Icon&gt;\n'</span>);
+	fprintf(fp,<span class="string">'    &lt;/IconStyle&gt;\n'</span>);
+	fprintf(fp,<span class="string">'  &lt;/Style&gt;\n'</span>);
+	fprintf(fp,<span class="string">'  &lt;Point&gt;\n'</span>);
+<span class="comment">%	fprintf(fp,'    &lt;extrude&gt;1&lt;/extrude&gt;\n');</span>
+<span class="comment">%	fprintf(fp,'    &lt;altitudeMode&gt;absolute&lt;/altitudeMode&gt;\n');</span>
+	fprintf(fp,<span class="string">'    &lt;coordinates&gt;%15.9f,%15.9f,%15.9f&lt;/coordinates&gt;\n'</span>,pos(n,2),pos(n,1),pos(n,3)-h);
+	fprintf(fp,<span class="string">'  &lt;/Point&gt;\n'</span>);
+	fprintf(fp,<span class="string">'&lt;/Placemark&gt;\n'</span>);
+<span class="keyword">end</span>
+fprintf(fp,<span class="string">'&lt;/Folder&gt;\n'</span>);
+
+<span class="comment">% &#26412;&#25991;&#32066;&#20102;</span>
+<span class="comment">%--------------------------------------------</span>
+fprintf(fp,<span class="string">'&lt;/Document&gt;\n'</span>);
+
+<span class="comment">% &#12501;&#12449;&#12452;&#12523;&#32066;&#31471;</span>
+<span class="comment">%--------------------------------------------</span>
+fprintf(fp,<span class="string">'&lt;/kml&gt;\n'</span>);
+
+fclose(<span class="string">'all'</span>);
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2019a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+function output_kml(file, data, track_color, point_color)
+
+% [Syntax]
+% output_kml(file, data)
+% output_kml(file, data, track_color, point_color)
+%
+% [Argin]
+% file   : KMLファイル名
+% data   : (nx9配列) Y, M, D, H, M, S, Lat, Lon, Height(ellipsoid)
+% track_color : トラックカラー(文字列: 'Y','M','C','R','G','B','W','K') default:Y
+% point_color : ポイントカラー(文字列: 'Y','M','C','R','G','B','W','K') default:R
+%
+% [Argout]
+%
+% [Description]
+% 時刻，緯度，経度，高度情報を受け取り，KMLファイルとして出力します
+% （注）ジオイド高未対応のため高度には楕円体高がそのまま出力されます．
+
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+% G-RitZ Ver. 0.1                                                               %
+%                                                                               %
+% output_kml.m                                                                  %
+%                                                                               %
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+
+
+% (B G R)
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+RGB_color={'00FFFF',...	% Yellow
+           'FF00FF',...	% Magenta
+           'FFFF00',...	% Cyan
+           '0000FF',...	% Red
+           '00FF00',...	% Green
+           'FF0000',...	% Blue
+           'FFFFFF',...	% White
+           '000000'};	% Black
+
+RGB={'Y','M','C','R','G','B','W','K'};
+
+% カラー設定
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+if nargin < 4
+	track_color=RGB_color{1};
+	point_color=RGB_color{4};
+else
+	i = strcmp(track_color,RGB);
+	j = strcmp(point_color,RGB);
+	if any(i) && any(j)
+		track_color=RGB_color{i};
+		point_color=RGB_color{j};
+	else
+		track_color=RGB_color{1};
+		point_color=RGB_color{4};
+	end
+end
+
+% NaNを除外
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+iii = isnan(data(:,7));
+data(iii,:) = [];
+
+% TIME
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+time=data(:,1:6);
+
+% POSITION
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+pos=data(:,7:9);
+h=0;    % ジオイド高の扱いが必要．今バージョンではゼロとして扱う．
+
+% ファイルオープン
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+fp=fopen(file,'w');
+
+% XMLヘッダ(変更不可)
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+fprintf(fp,'<?xml version="1.0" encoding="UTF-8"?>\n');
+
+% KML version2.0のネームスペース宣言(変更不可)
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+fprintf(fp,'<kml xmlns="http://earth.google.com/kml/2.0">\n');
+
+
+% 本文開始
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+fprintf(fp,'<Document>\n');
+
+% トラック
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+fprintf(fp,'<Placemark>\n');
+fprintf(fp,'  <name>Rover d</name>\n');
+fprintf(fp,'  <Style>\n');
+fprintf(fp,'    <LineStyle>\n');
+fprintf(fp,'      <color>aa%s</color>\n',track_color);
+fprintf(fp,'    </LineStyle>\n');
+fprintf(fp,'  </Style>\n');
+fprintf(fp,'  <LineString>\n');
+fprintf(fp,'    <coordinates>\n');
+for n=1:size(pos,1)
+%for n=1:10
+	fprintf(fp,'       %015.10f,%015.10f,%015.10f\n',pos(n,2),pos(n,1),pos(n,3)-h);
+end
+fprintf(fp,'    </coordinates>\n');
+fprintf(fp,'  </LineString>\n');
+fprintf(fp,'</Placemark>\n');
+
+% ポイント(フォルダに格納)
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+fprintf(fp,'<Folder>\n');
+for n=1:size(pos,1)
+%for n=1:10
+%	fprintf(fp,'  <name>Rover Position</name>\n');
+	fprintf(fp,'<Placemark>\n');
+	fprintf(fp,'  <name>%4d-%02d-%02dT%02d:%02d:%04.2fZ</name>\n',time(n,1:6));
+	fprintf(fp,'  <description>%4d-%02d-%02dT%02d:%02d:%04.2fZ</description>\n',time(n,1:6));
+	fprintf(fp,'  <Snippet maxLines="2" ></Snippet>\n');
+    fprintf(fp,'  <TimeStamp><when>%4d-%02d-%02dT%02d:%02d:%04.2fZ</when></TimeStamp>\n',time(n,1:6));
+	fprintf(fp,'  <Style>\n');
+	fprintf(fp,'    <BalloonStyle><text><![CDATA[$[description]]]></text></BalloonStyle>\n');
+	fprintf(fp,'    <LabelStyle><scale>0</scale></LabelStyle>\n');
+% 	fprintf(fp,'    <LabelStyle>\n');
+% 	fprintf(fp,'      <scale>0</scale>\n');
+% 	fprintf(fp,'    </LabelStyle>\n');
+	fprintf(fp,'    <IconStyle>\n');
+	fprintf(fp,'      <scale>0.3</scale>\n');
+	fprintf(fp,'      <color>ff%s</color>\n',point_color);
+	fprintf(fp,'      <Icon><href>http://maps.google.com/mapfiles/kml/pal2/icon26.png</href></Icon>\n');
+	fprintf(fp,'    </IconStyle>\n');
+	fprintf(fp,'  </Style>\n');
+	fprintf(fp,'  <Point>\n');
+%	fprintf(fp,'    <extrude>1</extrude>\n');
+%	fprintf(fp,'    <altitudeMode>absolute</altitudeMode>\n');
+	fprintf(fp,'    <coordinates>%15.9f,%15.9f,%15.9f</coordinates>\n',pos(n,2),pos(n,1),pos(n,3)-h);
+	fprintf(fp,'  </Point>\n');
+	fprintf(fp,'</Placemark>\n');
+end
+fprintf(fp,'</Folder>\n');
+
+% 本文終了
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+fprintf(fp,'</Document>\n');
+
+% ファイル終端
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+fprintf(fp,'</kml>\n');
+
+fclose('all');
+
+
+##### SOURCE END #####
+--></body></html>

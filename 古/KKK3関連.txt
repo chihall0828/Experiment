@@ -1,0 +1,48 @@
+ppls_simple_DD_carrier_3
+
+★L1に必要な要素を疑似距離の要素抽出
+元	A=[prn_u H(:,1:4) tr dtsv sat_xyz'];
+
+新	L1:A1=[prn_u H1(:,1:4) tr1 dtsv sat_xyz'];
+	L2:A2=[prn_u H2(:,1:4) tr2 dtsv sat_xyz'];
+
+
+★コード★SDの計算準備（要素をまとめたもの）元がSD_A=[1:仰角　2:衛星座標x 3:y座標 4:z座標 5:コード　6:衛星時計誤差 7:衛星と受信機のノルム 8:衛星番号 ]
+仰角の高いものを基準衛星とする（コード擬似距離での基準衛星を搬送波でも選ぶ）
+元	SD_A_rho=horzcat(ele, sat_xyz', rho, dtsv, tr ,prn_u);   
+	SD_A1=sortrows(SD_A_rho,1,'descend');
+
+新	SD_A_rho1=horzcat(ele, sat_xyz', rho, dtsv, tr1 ,prn_u);  
+	SD_A_rho2=horzcat(ele, sat_xyz', rho2, dtsv, tr2 ,prn_u);
+	SD_A1_1=sortrows(SD_A_rho1,1,'descend');
+	SD_A1_2=sortrows(SD_A_rho2,1,'descend');
+
+
+★搬送波★SDの計算準備(要素をまとめたもの) SD_A_L1=[1:仰角　2:衛星座標x　3:y 4:z 5:L1 6:衛星時計誤差 7:衛星と受信機のノルム 8:衛星番号 9:整数値バイアス]
+元	SD_A_L1=horzcat(ele_L1, sat_xyz_L1', L1, dtsv_L1, tr_L1, prn_v_L1, N );
+    	SD_A1_L1=sortrows(SD_A_L1,1,'descend');
+
+新	SD_A_L1=horzcat(ele_L1, sat_xyz_L1', L1, dtsv_L1, tr_L1, prn_v_L1, N );
+	SD_A1_L1=sortrows(SD_A_L1,1,'descend');    
+	SD_A_L2=horzcat(ele_L2, sat_xyz_L2', L2, dtsv_L2, tr_L2, prn_v_L2, N );
+	SD_A1_L2=sortrows(SD_A_L2,1,'descend'); 
+
+
+★SD_all_rho=[1:コード衛星間差rho　2:衛星時計誤差 3:衛星と受信機のノルム 4:基準衛星以外の衛星番号]
+☆SD_all_rho=[1:コード衛星間差rho　2:コード衛星間差rho2　3:衛星時計誤差 4:衛星と受信機のノルム(rho1) 5:衛星と受信機のノルム(rho2) 6:基準衛星以外の衛星番号(rho1) 7:基準衛星以外の衛星番号(rho2)]
+SD_all_rho=horzcat(rho_SD, dtsv_SD, tr_SD, prn_nonref);
+元	SD_all_rho=horzcat(rho_SD, dtsv_SD, tr_SD, prn_nonref);
+
+新	SD_all_rho=horzcat(rho1_SD, rho2_SD, dtsv1_SD, tr1_SD, tr2_SD, SD_A1_1(2:end,8), SD_A1_2(2:end,8));
+
+
+★SD_all_L1=[1:搬送波位相L1　2:衛星時計誤差 3:衛星と受信機のノルム 4:基準衛星以外の衛星番号]
+☆SD_all_L=[1:搬送波位相L1　2:搬送波位相L2　3:衛星時計誤差 4:衛星と受信機のノルム(L1) 5:衛星と受信機のノルム(L2) 6:基準衛星以外の衛星番号 7:基準衛星以外の衛星番号]
+元	SD_all_L1=horzcat(L1_SD, dtsv_SD_L1, tr_SD_L1, SD_A1_L1(2:end,8));
+
+新	SD_all_L=horzcat(L1_SD, L2_SD, dtsv_SD_L1, tr_SD_L1, tr_SD_L2, SD_A1_L1(2:end,8), SD_A1_L2(2:end,8));
+
+
+
+後のほうに各行列の名前の後にAとついた行列が出てくる．これはプログラムを1回動かし，求めた一重差の値を再度プログラムに格納するためだけの行列である．
+ppls_simple_DD_carrier_4で，2重差の計算で固定する1エポック目のSDの値(xA)とその受信機時計誤差(B)の値を格納する(やってることはppls_simple_DD_carrier_3と同じ)

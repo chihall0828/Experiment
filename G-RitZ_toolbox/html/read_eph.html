@@ -1,0 +1,1092 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>read_eph</title><meta name="generator" content="MATLAB 9.4"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2018-11-18"><meta name="DC.source" content="read_eph.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><pre class="codeinput"><span class="keyword">function</span> [Eph, Ion, put, freq] = read_eph(est_prm)
+
+<span class="comment">% [Syntax]</span>
+<span class="comment">% [Eph, Ion, put, freq] = read_eph(est_prm)</span>
+<span class="comment">%</span>
+<span class="comment">% [Argin]</span>
+<span class="comment">% est_prm:  &#12487;&#12540;&#12479;&#12501;&#12449;&#12452;&#12523;&#21517;&#65292;&#35501;&#12415;&#21462;&#12426;&#23550;&#35937;&#12471;&#12473;&#12486;&#12512;&#12364;&#25351;&#23450;&#12373;&#12428;&#12383;&#27083;&#36896;&#20307;</span>
+<span class="comment">%</span>
+<span class="comment">% [Argout]</span>
+<span class="comment">% Eph:  &#35501;&#12415;&#21462;&#12425;&#12428;&#12383;&#33322;&#27861;&#12487;&#12540;&#12479;&#37197;&#21015;</span>
+<span class="comment">% Ion:  &#38651;&#38626;&#22287;&#35036;&#27491;&#12497;&#12521;&#12513;&#12540;&#12479;</span>
+<span class="comment">% put:  &#26178;&#21051;&#22793;&#25563;&#38306;&#36899;&#12497;&#12521;&#12513;&#12540;&#12479;</span>
+<span class="comment">% freq: &#12473;&#12525;&#12483;&#12488;&#30058;&#21495;&#12395;&#23550;&#24540;&#12375;&#12383;L1&#65292;L2&#24111;&#20013;&#24515;&#21608;&#27874;&#25968;</span>
+<span class="comment">%</span>
+<span class="comment">% [Description]</span>
+<span class="comment">% &#12539; RINEX &#33322;&#27861;&#12487;&#12540;&#12479;&#12501;&#12449;&#12452;&#12523;&#21517;&#65292;&#35501;&#12415;&#21462;&#12426;&#23550;&#35937;&#12392;&#12377;&#12427;&#34907;&#26143;&#12471;&#12473;&#12486;&#12512;&#12364;&#25351;&#23450;&#12373;&#12428;&#12383;&#27083;&#36896;&#20307;</span>
+<span class="comment">% &#12288;&#65288; est prm &#65289;&#12434;&#21463;&#12369;&#21462;&#12426;&#65292;&#24403;&#35442;&#12501;&#12449;&#12452;&#12523;&#12363;&#12425;&#12487;&#12540;&#12479;&#12434;&#35501;&#12415;&#21462;&#12387;&#12390;&#36820;&#12375;&#12414;&#12377;&#65294;</span>
+
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+<span class="comment">% G-RitZ Ver. 0.1                                                               %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">% read_eph.m                                                                    %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+
+    eph_file = est_prm.file.rovnav;                                         <span class="comment">% nav&#12501;&#12449;&#12452;&#12523;&#21517;&#12398;&#12475;&#12523;&#37197;&#21015;</span>
+    nfiles = length(eph_file);                                              <span class="comment">% &#12501;&#12449;&#12452;&#12523;&#25968;</span>
+    Ephtmp = cell(1, nfiles);                                               <span class="comment">% nav&#12501;&#12449;&#12452;&#12523;&#27598;&#12395;&#35501;&#12415;&#21462;&#12426;&#20516;&#12434;&#19968;&#26178;&#20445;&#23384;&#12377;&#12427;&#12475;&#12523;&#37197;&#21015;&#12434;&#20316;&#25104;</span>
+
+    use = struct(<span class="string">'G'</span>, true, <span class="string">'R'</span>, true, <span class="string">'J'</span>, true, <span class="string">'E'</span>, true, <span class="keyword">...</span><span class="comment">            % &#35501;&#12415;&#21462;&#12426;&#26377;&#28961;&#12434;&#25351;&#23450;&#65294;&#26082;&#23450;&#20516;&#65306;&#12300;&#35501;&#12415;&#21462;&#12426;&#12301;</span>
+                 <span class="string">'C'</span>, true, <span class="string">'I'</span>, true, <span class="string">'S'</span>, true);
+    <span class="keyword">if</span> isfield(est_prm, <span class="string">'gps'</span>); use.G = est_prm.gps; <span class="keyword">end</span>
+    <span class="keyword">if</span> isfield(est_prm, <span class="string">'glo'</span>); use.R = est_prm.glo; <span class="keyword">end</span>
+    <span class="keyword">if</span> isfield(est_prm, <span class="string">'qzs'</span>); use.J = est_prm.qzs; <span class="keyword">end</span>
+    <span class="keyword">if</span> isfield(est_prm, <span class="string">'gal'</span>); use.E = est_prm.gal; <span class="keyword">end</span>
+    <span class="keyword">if</span> isfield(est_prm, <span class="string">'bds'</span>); use.C = est_prm.bds; <span class="keyword">end</span>
+    <span class="keyword">if</span> isfield(est_prm, <span class="string">'irn'</span>); use.I = est_prm.irn; <span class="keyword">end</span>
+    <span class="keyword">if</span> isfield(est_prm, <span class="string">'sbs'</span>); use.S = est_prm.sbs; <span class="keyword">end</span>
+
+    <span class="comment">% &#22793;&#25968;&#21021;&#26399;&#21270;</span>
+    Ion.gps = struct(<span class="string">'a'</span>, [], <span class="string">'b'</span>, []);
+    Ion.qzs = struct(<span class="string">'a'</span>, [], <span class="string">'b'</span>, []);
+    Ion.gal = struct(<span class="string">'a'</span>, []);
+    Ion.bds = struct(<span class="string">'a'</span>, [], <span class="string">'b'</span>, []);
+    Ion.irn = struct(<span class="string">'a'</span>, [], <span class="string">'b'</span>, []);
+    put = struct(<span class="string">'utc'</span>, [], <span class="string">'dtsys'</span>, [], <span class="string">'leap'</span>, [], <span class="keyword">...</span>
+                 <span class="string">'gal2utc'</span>, [], <span class="string">'gps2utc'</span>, [], <span class="string">'sbs2utc'</span>, [], <span class="keyword">...</span>
+                 <span class="string">'glo2utc'</span>, [], <span class="string">'gps2gal'</span>, [], <span class="string">'glo2gps'</span>, [], <span class="keyword">...</span>
+                 <span class="string">'qzs2gps'</span>, [], <span class="string">'qzs2utc'</span>, [], <span class="string">'bds2utc'</span>, [], <span class="keyword">...</span>
+                 <span class="string">'irn2utc'</span>, [], <span class="string">'irn2gps'</span>, []);
+
+    freq = NaN(2,30);
+
+    <span class="keyword">for</span> j = 1 : nfiles
+        <span class="keyword">if</span> ~isempty(eph_file{j})
+            fide = fopen(eph_file{j},<span class="string">'rt'</span>);
+        <span class="keyword">else</span>
+            <span class="keyword">continue</span>;
+        <span class="keyword">end</span>
+        <span class="keyword">if</span> fide == -1
+            warning(<span class="string">'NAV file (%s) &#12434;&#12458;&#12540;&#12503;&#12531;&#12391;&#12365;&#12414;&#12379;&#12435;.'</span>, eph_file{j});
+            <span class="keyword">return</span>;
+        <span class="keyword">end</span>
+
+        eph_f = textscan(fide,<span class="string">'%s'</span>,<span class="string">'Delimiter'</span>, <span class="string">'\n'</span>, <span class="string">'whitespace'</span>, <span class="string">''</span>);    <span class="comment">% &#12501;&#12449;&#12452;&#12523;&#12434;&#19968;&#27671;&#12395;&#35501;&#12415;&#36796;&#12415;</span>
+        <span class="keyword">if</span> length(eph_f) == 1
+            eph_f = eph_f{1};
+        <span class="keyword">end</span>
+        fclose(fide);
+
+        <span class="comment">%%%----------- &#12504;&#12483;&#12480;&#37096;&#20998;&#35501;&#12415;&#36796;&#12415; --------------------</span>
+        [Navhead, Ion, put, n_h] = rinexn_head(eph_f, Ion, put);            <span class="comment">% n_h: &#12504;&#12483;&#12480;&#12398;&#34892;&#25968;, Ion&#12392;put&#12399;&#26360;&#12365;&#36275;&#12375;&#12390;&#12356;&#12367;</span>
+
+        <span class="comment">%%----------- &#12487;&#12540;&#12479;&#37096;&#20998;&#35501;&#12415;&#36796;&#12415; --------------------</span>
+        <span class="keyword">if</span> strcmp(Navhead.type,<span class="string">'N'</span>) &amp;&amp; ( <span class="keyword">...</span><span class="comment">                                % GPS, GALILLEO, QZS, BEIDOU, IRNSS</span>
+               (strcmp(Navhead.obs_type, <span class="string">' '</span>) &amp;&amp; use.G) || <span class="keyword">...</span><span class="comment">              % ver2-GPS</span>
+               (strcmp(Navhead.obs_type, <span class="string">'G'</span>) &amp;&amp; use.G) || <span class="keyword">...</span><span class="comment">              % ver3-GPS</span>
+               (strcmp(Navhead.obs_type, <span class="string">'E'</span>) &amp;&amp; use.E) || <span class="keyword">...</span><span class="comment">              % ver3(ver2 QZS Ext)-GALILEO</span>
+               (strcmp(Navhead.obs_type, <span class="string">'J'</span>) &amp;&amp; use.J) || <span class="keyword">...</span><span class="comment">              % ver3(ver2 QZS Ext)-QZS</span>
+               (strcmp(Navhead.obs_type, <span class="string">'C'</span>) &amp;&amp; use.C) || <span class="keyword">...</span><span class="comment">              % ver3-BeiDou</span>
+               (strcmp(Navhead.obs_type, <span class="string">'I'</span>) &amp;&amp; use.I) )                   <span class="comment">% ver3-IRNSS</span>
+            Ephtmp{j} = read_GEJCI(eph_f, n_h, Navhead);
+        <span class="keyword">elseif</span> (strcmp(Navhead.type,    <span class="string">'G'</span>) &amp;&amp; use.R) || <span class="keyword">...</span><span class="comment">               % ver2-GLONASS</span>
+               (strcmp(Navhead.type,    <span class="string">'H'</span>) &amp;&amp; use.S) || <span class="keyword">...</span><span class="comment">               % ver2-SBAS</span>
+               (strcmp(Navhead.obs_type,<span class="string">'R'</span>) &amp;&amp; use.R) || <span class="keyword">...</span><span class="comment">               % ver3-GLONASS</span>
+               (strcmp(Navhead.obs_type,<span class="string">'S'</span>) &amp;&amp; use.S)                      <span class="comment">% ver3-SBAS</span>
+            [Ephtmp{j}, freq] = read_RS(eph_f, n_h, Navhead, put, freq);
+        <span class="keyword">elseif</span> strcmp(Navhead.obs_type,<span class="string">'M'</span>)                                 <span class="comment">% ver3-Mixed</span>
+            [Ephtmp{j}, freq] = read_Mixed(eph_f, n_h, put, freq, use);
+        <span class="keyword">end</span>
+    <span class="keyword">end</span>
+    Eph = [Ephtmp{:}];                                                      <span class="comment">% &#12475;&#12523;&#37197;&#21015;&#12434;&#34892;&#21015;&#12395;&#32080;&#21512;</span>
+
+<span class="keyword">end</span> <span class="comment">% end of function [read_eph]</span>
+
+
+<span class="comment">%%%----------- &#12504;&#12483;&#12480;&#37096;&#20998;&#35501;&#12415;&#36796;&#12415; --------------------</span>
+<span class="keyword">function</span> [Navhead, Ion, put, i] = rinexn_head(eph_f, Ion, put)
+    Navhead = struct(<span class="string">'Version'</span>,[],<span class="string">'type'</span>,[],<span class="string">'obs_type'</span>,[]);
+
+    i = 0;                                                                  <span class="comment">% &#12504;&#12483;&#12480;&#34892;&#12459;&#12454;&#12531;&#12479;</span>
+    flen = length(eph_f);                                                   <span class="comment">% &#20840;&#34892;&#25968;</span>
+    <span class="keyword">while</span> 1
+        i = i + 1;
+        <span class="keyword">if</span> i &gt; flen
+            <span class="keyword">break</span>;
+        <span class="keyword">end</span>
+        temp = eph_f{i};
+
+        <span class="keyword">if</span> contains(temp, <span class="string">'END OF HEADER'</span>)
+            <span class="keyword">break</span>;
+        <span class="keyword">elseif</span> contains(temp,<span class="string">'RINEX VERSION / TYPE'</span>)                        <span class="comment">% Version &#35501;&#12415;&#36796;&#12415;</span>
+            Navhead.Version = sscanf(temp(1:9),<span class="string">'%f'</span>);
+            Navhead.ver = fix(Navhead.Version);                             <span class="comment">% 2or3&#12395;&#20024;&#12417;&#36796;&#12415;</span>
+            Navhead.type = temp(21);                                        <span class="comment">% N,G,H</span>
+            Navhead.obs_type = temp(41);                                    <span class="comment">% G,R,E,J,C,I,S</span>
+        <span class="keyword">elseif</span> contains(temp,<span class="string">'ION ALPHA'</span>)
+            Ion.gps.a = formattedread_D(temp,[2,12,12,12,12]);              <span class="comment">% Ver 2.10&#20197;&#21069;&#12399;&#34907;&#26143;&#27598;&#12398;&#12497;&#12521;&#12513;&#12540;&#12479;&#21306;&#21029;&#12364;&#28961;&#12356;&#12398;&#12391;</span>
+        <span class="keyword">elseif</span> contains(temp,<span class="string">'ION BETA'</span>)                                    <span class="comment">% gps&#12395;&#12414;&#12392;&#12417;&#12390;&#26684;&#32013;&#12377;&#12427;</span>
+            Ion.gps.b = formattedread_D(temp,[2,12,12,12,12]);
+        <span class="keyword">elseif</span> contains(temp,<span class="string">'IONOSPHERIC CORR'</span>)                            <span class="comment">% Ion &#12497;&#12521;&#12513;&#12540;&#12479;&#12434;&#35501;&#12415;&#36796;&#12415; (&#21508;&#31278;&#34907;&#26143;&#12391;&#22580;&#21512;&#20998;&#12369;)</span>
+            <span class="keyword">if</span> strcmp(temp(1:4),<span class="string">'GPSA'</span>)                                     <span class="comment">% GPS ION.Alpha</span>
+                Ion.gps.a = formattedread_D(temp,[5,12,12,12,12]);
+            <span class="keyword">elseif</span> strcmp(temp(1:4),<span class="string">'GPSB'</span>)                                 <span class="comment">% GPS ION.Beta</span>
+                Ion.gps.b = formattedread_D(temp,[5,12,12,12,12]);
+            <span class="keyword">elseif</span> strcmp(temp(1:4),<span class="string">'QZSA'</span>)                                 <span class="comment">% QZS ION.Alpha</span>
+                Ion.qzs.a = formattedread_D(temp,[5,12,12,12,12]);
+            <span class="keyword">elseif</span> strcmp(temp(1:4),<span class="string">'QZSB'</span>)                                 <span class="comment">% QZS ION.Beta</span>
+                Ion.qzs.b = formattedread_D(temp,[5,12,12,12,12]);
+            <span class="keyword">elseif</span> strcmp(temp(1:3),<span class="string">'GAL'</span>)                                  <span class="comment">% GALLILEO ION.Alpha</span>
+                Ion.gal.a = formattedread_D(temp,[5,12,12,12,12]);
+            <span class="keyword">elseif</span> strcmp(temp(1:4),<span class="string">'BDSA'</span>)                                 <span class="comment">% Beidou ION.Alpha</span>
+                Ion.bds.a = formattedread_D(temp,[5,12,12,12,12]);
+            <span class="keyword">elseif</span> strcmp(temp(1:4),<span class="string">'BDSB'</span>)                                 <span class="comment">% Beidou ION.Beta</span>
+                Ion.bds.b = formattedread_D(temp,[5,12,12,12,12]);
+            <span class="keyword">elseif</span> strcmp(temp(1:4),<span class="string">'IRNA'</span>)                                 <span class="comment">% IRNSS ION.Alpha</span>
+                Ion.irn.a = formattedread_D(temp,[5,12,12,12,12]);
+            <span class="keyword">elseif</span> strcmp(temp(1:4),<span class="string">'IRNB'</span>)                                 <span class="comment">% IRNSS ION.Beta</span>
+                Ion.irn.b = formattedread_D(temp,[5,12,12,12,12]);
+            <span class="keyword">end</span>
+        <span class="keyword">elseif</span> contains(temp,<span class="string">'CORR TO SYSTEM TIME'</span>)
+            put.dtsys = formattedread_D(temp,[0,6,6,6,22]);
+        <span class="keyword">elseif</span> contains(temp,<span class="string">'DELTA-UTC'</span>)                                   <span class="comment">% utc (ver2)</span>
+            put.utc = formattedread_D(temp,[3,19,19,9,9]);
+        <span class="keyword">elseif</span> contains(temp,<span class="string">'TIME SYSTEM CORR'</span>)                            <span class="comment">% utc&#35501;&#12415;&#36796;&#12415;(&#21508;&#31278;&#34907;&#26143;&#12391;&#22580;&#21512;&#20998;&#12369;)</span>
+            <span class="keyword">if</span> strcmp(temp(1:4), <span class="string">'GPUT'</span>)                                    <span class="comment">% GPS to utc</span>
+                put.gps2utc = formattedread_D(temp,[5,17,16,7,5]);
+            <span class="keyword">elseif</span> strcmp(temp(1:4), <span class="string">'GPGA'</span>)                                <span class="comment">% GPS to GAL</span>
+                put.gps2gal = formattedread_D(temp,[5,17,16,7,5]);
+            <span class="keyword">elseif</span> strcmp(temp(1:4), <span class="string">'GAUT'</span>)                                <span class="comment">% GAL to utc</span>
+                put.gal2utc = formattedread_D(temp,[5,17,16,7,5]);
+            <span class="keyword">elseif</span> strcmp(temp(1:4), <span class="string">'SBUT'</span>)                                <span class="comment">% SBS to utc</span>
+                put.sbs2utc = formattedread_D(temp,[5,17,16,7,5]);
+            <span class="keyword">elseif</span> strcmp(temp(1:4), <span class="string">'GLUT'</span>)                                <span class="comment">% GLO to utc</span>
+                put.glo2utc = formattedread_D(temp,[5,17,16,7,5]);
+            <span class="keyword">elseif</span> strcmp(temp(1:4), <span class="string">'GLGP'</span>)                                <span class="comment">% GLO to gps</span>
+                put.glo2gps = formattedread_D(temp,[5,17,16,7,5]);
+            <span class="keyword">elseif</span> strcmp(temp(1:4), <span class="string">'QZUT'</span>)                                <span class="comment">% QZS to utc</span>
+                put.qzs2utc = formattedread_D(temp,[5,17,16,7,5]);
+            <span class="keyword">elseif</span> strcmp(temp(1:4), <span class="string">'QZGP'</span>)                                <span class="comment">% QZS to gps</span>
+                put.qzs2gps = formattedread_D(temp,[5,17,16,7,5]);
+            <span class="keyword">elseif</span> strcmp(temp(1:4), <span class="string">'BDUT'</span>)                                <span class="comment">% BDS to utc</span>
+                put.bds2utc = formattedread_D(temp,[5,17,16,7,5]);
+            <span class="keyword">elseif</span> strcmp(temp(1:4), <span class="string">'IRUT'</span>)                                <span class="comment">% IRN to utc</span>
+                put.irn2utc = formattedread_D(temp,[5,17,16,7,5]);
+            <span class="keyword">elseif</span> strcmp(temp(1:4), <span class="string">'IRGP'</span>)                                <span class="comment">% IRN to gps</span>
+                put.irn2gps = formattedread_D(temp,[5,17,16,7,5]);
+            <span class="keyword">end</span>
+        <span class="keyword">elseif</span> contains(temp,<span class="string">'LEAP SECONDS'</span>)
+            put.leap = formattedread_D(temp,[0,6,6,6,6]);
+        <span class="keyword">end</span>
+    <span class="keyword">end</span> <span class="comment">% end of while 1</span>
+<span class="keyword">end</span> <span class="comment">% end of function [rinexn_head]</span>
+
+
+<span class="comment">%%%----------- &#12487;&#12540;&#12479;&#37096;&#20998;&#35501;&#12415;&#36796;&#12415;&#65288;GEJCI&#65289; --------------------</span>
+<span class="keyword">function</span> [Eph] = read_GEJCI(eph_f, i, Navhead)
+    prn_offset = struct(<span class="string">'G'</span>,0,  <span class="string">'R'</span>,100,<span class="string">'E'</span>,200,<span class="string">'J'</span>,300,<span class="keyword">...</span>
+                        <span class="string">'C'</span>,400,<span class="string">'I'</span>,500,<span class="string">'S'</span>,600);
+    Eph_mat = zeros(38,60000);
+    prn_time = zeros(7,60000);
+    k = 0;
+    flen = length(eph_f);                                                   <span class="comment">% &#20840;&#34892;&#25968;</span>
+    <span class="keyword">while</span> 2
+        i = i + 1;
+        <span class="keyword">if</span> i &gt; flen                                                         <span class="comment">% &#26368;&#32066;&#34892;&#12434;&#36229;&#12360;&#12383;&#12425;&#32066;&#20102;</span>
+            <span class="keyword">break</span>;
+        <span class="keyword">end</span>
+        temp = eph_f{i};
+        k = k + 1;                                                          <span class="comment">% &#12487;&#12540;&#12479;(&#12502;&#12525;&#12483;&#12463;)&#25968;&#12459;&#12454;&#12531;&#12488;</span>
+        <span class="keyword">if</span> Navhead.ver == 2                                                 <span class="comment">% Ver2&#31995;</span>
+            sys = <span class="string">'G'</span>;
+            r1 = formattedread_D(temp,[0,3,3,3,3,3,2,5,19,19,19]);          <span class="comment">% &#12487;&#12540;&#12479;1&#34892;&#30446;&#35501;&#12415;&#36796;&#12415;</span>
+            <span class="comment">% ver2&#12398;(type:N)&#12399;GPS&#12394;&#12398;&#12391;PRN&#12399;&#26360;&#12365;&#25563;&#12360;&#28961;&#12375;</span>
+            <span class="keyword">if</span> r1(2) &lt; 80                                                   <span class="comment">% &#35199;&#26278;&#12434;4&#26689;&#12395;&#22793;&#25563;</span>
+                r1(2) = r1(2) + 2000;
+            <span class="keyword">elseif</span> r1(2) &gt;= 80
+                r1(2) = r1(2) + 1900;
+            <span class="keyword">end</span>
+            i = i + 1;
+            temp = eph_f{i};
+            r2 = formattedread_D(temp,[3,19,19,19,19]);                     <span class="comment">% &#12487;&#12540;&#12479;2-8&#34892;&#30446;&#35501;&#12415;&#36796;&#12415;</span>
+            i = i + 1;
+            temp = eph_f{i};
+            r3 = formattedread_D(temp,[3,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r4 = formattedread_D(temp,[3,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r5 = formattedread_D(temp,[3,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r6 = formattedread_D(temp,[3,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r7 = formattedread_D(temp,[3,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r8 = formattedread_D(temp,[3,19,19]);
+        <span class="keyword">elseif</span> Navhead.ver == 3                                             <span class="comment">% ver3&#31995;</span>
+            sys = temp(1);                                                  <span class="comment">% &#34907;&#26143;&#12471;&#12473;&#12486;&#12512;GEJCI</span>
+            r1 = formattedread_D(temp,[1,3,5,3,3,3,3,2,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r2 = formattedread_D(temp,[4,19,19,19,19]);                     <span class="comment">% &#12487;&#12540;&#12479;2-8&#34892;&#30446;&#35501;&#36796;</span>
+            i = i + 1;
+            temp = eph_f{i};
+            r3 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r4 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r5 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r6 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r7 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r8 = formattedread_D(temp,[4,19,19]);
+
+            r1(1) = r1(1) + prn_offset.(sys);                               <span class="comment">% PRN&#12395;&#12458;&#12501;&#12475;&#12483;&#12488;&#12434;&#12363;&#12369;&#12427;</span>
+        <span class="keyword">end</span>
+
+        rdat = [r1 r2 r3 r4 r5 r6 r7 r8 NaN NaN]';
+        <span class="comment">%&#24517;&#35201;&#12394;&#12487;&#12540;&#12479;&#12364;&#27424;&#12369;&#12390;&#12356;&#12427;&#22580;&#21512;&#12399;&#35501;&#12415;&#36796;&#12415;&#12434;&#20013;&#27490;&#12375;&#12390;&#27425;&#12398;&#12487;&#12540;&#12479;&#12395;&#31227;&#12427;&#65294;1&#65374;35&#12364;&#24517;&#38920;&#65294; GPS&#12398;&#12415;</span>
+        <span class="keyword">if</span> any(isnan(rdat(1:35))) &amp;&amp; strcmp(sys,<span class="string">'G'</span>)
+            k = k-1;
+            <span class="keyword">continue</span>;
+        <span class="keyword">end</span>
+
+        <span class="comment">% &#21516;&#12376;toc, &#21516;&#12376;&#34907;&#26143;&#30058;&#21495;&#12398;&#26178;&#35501;&#12415;&#36796;&#12414;&#12394;&#12356;</span>
+        check_prn = find(prn_time(1,:) == rdat(1) &amp; prn_time(2,:) == rdat(2) <span class="keyword">...</span>
+            &amp; prn_time(3,:) == rdat(3)  &amp; prn_time(4,:) == rdat(4) <span class="keyword">...</span>
+            &amp; prn_time(5,:) == rdat(5)  &amp; prn_time(6,:) == rdat(6) <span class="keyword">...</span>
+            &amp; prn_time(7,:) == rdat(7), 1);
+        <span class="keyword">if</span> ~isempty(check_prn)
+            k = k - 1;
+            <span class="keyword">continue</span>;
+        <span class="keyword">end</span>
+        prn_time(:,k) = rdat(1:7);
+
+        Eph_mat(:,k) = rdat;
+
+    <span class="keyword">end</span> <span class="comment">% end of while 2</span>
+    Eph = Eph_mat(:,1:k);                                                   <span class="comment">% &#12487;&#12540;&#12479;&#12398;&#12394;&#12356;&#37096;&#20998;&#12434;&#21066;&#38500;</span>
+<span class="keyword">end</span> <span class="comment">% end of function [read_GEJCI]</span>
+
+
+<span class="comment">%%%----------- &#12487;&#12540;&#12479;&#37096;&#20998;&#35501;&#12415;&#36796;&#12415;&#65288;RS&#65289; --------------------</span>
+<span class="keyword">function</span> [Eph, freq] = read_RS(eph_f, i, Navhead, put, freq)
+    prn_offset = struct(<span class="string">'G'</span>,0,  <span class="string">'R'</span>,100,<span class="string">'E'</span>,200,<span class="string">'J'</span>,300,<span class="keyword">...</span>
+                        <span class="string">'C'</span>,400,<span class="string">'I'</span>,500,<span class="string">'S'</span>,600);
+    Eph_mat = zeros(38,2000);
+    prn_time = zeros(7,60000);
+
+    <span class="keyword">if</span> (Navhead.type == <span class="string">'G'</span>); sys = <span class="string">'R'</span>; <span class="keyword">end</span>                                <span class="comment">% &#12471;&#12473;&#12486;&#12512;&#35672;&#21029;&#12434;ver3&#12395;&#21512;&#12431;&#12379;&#12427;</span>
+    <span class="keyword">if</span> (Navhead.type == <span class="string">'H'</span>); sys = <span class="string">'S'</span>; <span class="keyword">end</span>
+
+    k = 0;
+    flen = length(eph_f);                                                   <span class="comment">% &#20840;&#34892;&#25968;</span>
+    <span class="keyword">while</span> 3
+        i = i + 1;
+        <span class="keyword">if</span> i &gt; flen
+            <span class="keyword">break</span>;
+        <span class="keyword">end</span>
+        temp = eph_f{i};
+        k = k + 1;                                                          <span class="comment">% &#12487;&#12540;&#12479;(&#12502;&#12525;&#12483;&#12463;)&#25968;&#12459;&#12454;&#12531;&#12488;</span>
+        <span class="keyword">if</span> Navhead.ver == 2                                                 <span class="comment">% ver2&#31995;</span>
+            r1 = formattedread_D(temp,[0,3,3,3,3,3,2,5,19,19,19]);          <span class="comment">% &#12487;&#12540;&#12479;1&#34892;&#30446;&#35501;&#12415;&#36796;&#12415;</span>
+            <span class="keyword">if</span> r1(2) &lt; 80                                                   <span class="comment">%&#35199;&#26278;&#12434;4&#26689;&#12395;&#22793;&#25563;</span>
+                r1(2) = r1(2) + 2000;
+            <span class="keyword">elseif</span> r1(2) &gt;= 80
+                r1(2) = r1(2) + 1900;
+            <span class="keyword">end</span>
+            i = i + 1;
+            temp = eph_f{i};
+            r2 = formattedread_D(temp,[3,19,19,19,19]);                     <span class="comment">% &#12487;&#12540;&#12479;2-8&#34892;&#30446;&#35501;&#12415;&#36796;&#12415;</span>
+            i = i + 1;
+            temp = eph_f{i};
+            r3 = formattedread_D(temp,[3,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r4 = formattedread_D(temp,[3,19,19,19,19]);
+        <span class="keyword">elseif</span> Navhead.ver == 3
+            sys = temp(1);                                                  <span class="comment">% &#34907;&#26143;&#12471;&#12473;&#12486;&#12512;</span>
+            r1 = formattedread_D(temp,[1,3,5,3,3,3,3,2,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r2 = formattedread_D(temp,[4,19,19,19,19]);                     <span class="comment">% &#12487;&#12540;&#12479;2-4&#34892;&#30446;&#35501;&#12415;&#36796;&#12415;</span>
+            i = i + 1;
+            temp = eph_f{i};
+            r3 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r4 = formattedread_D(temp,[4,19,19,19,19]);
+        <span class="keyword">end</span>
+
+        r5 = NaN(1,4);
+        <span class="keyword">if</span> strcmp(sys,<span class="string">'R'</span>)
+            <span class="keyword">if</span> isempty(put.leap)
+                put.leap = leap_find(r1(2:7));
+            <span class="keyword">end</span>
+            Rgpst = datevec(datenum(r1(2:7)) + (put.leap(1)/86400));        <span class="comment">% UTC&#8594;GPS Time</span>
+            Rtime = set_time_struct(Rgpst);
+            r5(1) = Rtime.sow;
+            r5(2) = Rtime.week;
+            r5(3) = r3(4) * 0.5625e6 + 1.602e9;
+            r5(4) = r3(4) * 0.4375e6 + 1.246e9;
+            <span class="keyword">if</span> isnan(freq(1,r1(1)))
+                freq(1,r1(1)) = r5(3);
+                freq(2,r1(1)) = r5(4);
+            <span class="keyword">end</span>
+        <span class="keyword">elseif</span> strcmp(sys,<span class="string">'S'</span>)
+            Rtime = set_time_struct(r1(2:7));
+            r5(1) = Rtime.sow;
+            r5(2) = Rtime.week;
+        <span class="keyword">end</span>
+
+        r6 = NaN(1,4);
+        r7 = NaN(1,4);
+        r8 = NaN(1,2);
+
+        r1(1) = r1(1) + prn_offset.(sys);                                   <span class="comment">% PRN&#12395;&#12458;&#12501;&#12475;&#12483;&#12488;&#12434;&#12363;&#12369;&#12427;</span>
+
+        rdat = [r1 r2 r3 r4 r5 r6 r7 r8 NaN NaN]';
+
+        <span class="comment">%&#24517;&#35201;&#12394;&#12487;&#12540;&#12479;&#12364;&#27424;&#12369;&#12390;&#12356;&#12427;&#22580;&#21512;&#12399;&#35501;&#12415;&#36796;&#12415;&#12434;&#20013;&#27490;&#12375;&#12390;&#27425;&#12398;&#12487;&#12540;&#12479;&#12395;&#31227;&#12427;&#65294;1&#65374;22&#12364;&#24517;&#38920;&#65294;</span>
+        <span class="keyword">if</span> any(isnan(rdat(1:22))) &amp;&amp; strcmp(sys,<span class="string">'R'</span>)
+            k = k-1;
+            <span class="keyword">continue</span>;
+        <span class="keyword">end</span>
+
+        <span class="comment">% &#21516;&#12376;toc, &#21516;&#12376;&#34907;&#26143;&#30058;&#21495;&#12398;&#26178;&#35501;&#12415;&#36796;&#12414;&#12394;&#12356;</span>
+        check_prn = find(prn_time(1,:) == rdat(1) &amp; prn_time(2,:) == rdat(2) <span class="keyword">...</span>
+            &amp; prn_time(3,:) == rdat(3)  &amp; prn_time(4,:) == rdat(4) <span class="keyword">...</span>
+            &amp; prn_time(5,:) == rdat(5)  &amp; prn_time(6,:) == rdat(6) <span class="keyword">...</span>
+            &amp; prn_time(7,:) == rdat(7), 1);
+        <span class="keyword">if</span> ~isempty(check_prn)
+            k = k - 1;
+            <span class="keyword">continue</span>;
+        <span class="keyword">end</span>
+        prn_time(:,k) = rdat(1:7);
+
+        Eph_mat(:, k) = rdat;
+
+    <span class="keyword">end</span> <span class="comment">% end of while 3</span>
+    Eph = Eph_mat(:,1:k);                                                   <span class="comment">% &#12487;&#12540;&#12479;&#12398;&#12394;&#12356;&#37096;&#20998;&#12434;&#21066;&#38500;</span>
+<span class="keyword">end</span> <span class="comment">% end of function [read_RS]</span>
+
+
+<span class="comment">%%%----------- &#12487;&#12540;&#12479;&#37096;&#20998;&#35501;&#12415;&#36796;&#12415;&#65288;Mixed&#65289; --------------------</span>
+<span class="keyword">function</span> [Eph, freq] = read_Mixed(eph_f, i, put, freq, use)
+    prn_offset = struct(<span class="string">'G'</span>,0,  <span class="string">'R'</span>,100,<span class="string">'E'</span>,200,<span class="string">'J'</span>,300,<span class="keyword">...</span>
+                        <span class="string">'C'</span>,400,<span class="string">'I'</span>,500,<span class="string">'S'</span>,600);
+    Eph_mat = zeros(38,60000);
+    prn_time = zeros(7,60000);
+    k = 0;
+    flen = length(eph_f);                                                   <span class="comment">% &#20840;&#34892;&#25968;</span>
+    <span class="keyword">while</span> 2
+        i = i + 1;
+        <span class="keyword">if</span> i &gt; flen
+            <span class="keyword">break</span>;
+        <span class="keyword">end</span>
+        temp = eph_f{i};
+        k = k + 1;                                                          <span class="comment">% &#12487;&#12540;&#12479;(&#12502;&#12525;&#12483;&#12463;)&#25968;&#12459;&#12454;&#12531;&#12488;</span>
+
+        sys = temp(1);
+        <span class="keyword">if</span> strcmp(sys,<span class="string">'G'</span>) || strcmp(sys,<span class="string">'E'</span>) || strcmp(sys,<span class="string">'J'</span>) || <span class="keyword">...</span><span class="comment">     % GEJCI(8&#34892;&#12501;&#12457;&#12540;&#12510;&#12483;&#12488;)&#12398;&#20966;&#29702;</span>
+                strcmp(sys,<span class="string">'C'</span>) || strcmp(sys,<span class="string">'I'</span>)
+            <span class="keyword">if</span> use.(sys) == false                                           <span class="comment">% &#20351;&#12431;&#12394;&#12356;&#12471;&#12473;&#12486;&#12512;&#12398;&#22580;&#21512;&#12399;&#35501;&#12415;&#39131;&#12400;&#12377;</span>
+                    rdat = [];
+                    i = i + 7;
+                    k = k - 1;
+                    <span class="keyword">continue</span>
+            <span class="keyword">end</span>
+            r1 = formattedread_D(temp,[1,3,5,3,3,3,3,2,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r2 = formattedread_D(temp,[4,19,19,19,19]);                     <span class="comment">% &#12487;&#12540;&#12479;2-8&#34892;&#30446;&#35501;&#12415;&#36796;&#12415;</span>
+            i = i + 1;
+            temp = eph_f{i};
+            r3 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r4 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r5 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r6 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r7 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r8 = formattedread_D(temp,[4,19,19]);
+            <span class="keyword">if</span> length(r8) &lt;= 1
+                r8(2) = 0;
+            <span class="keyword">end</span>
+
+            r1(1) = r1(1) + prn_offset.(sys);                               <span class="comment">% PRN&#12395;&#12458;&#12501;&#12475;&#12483;&#12488;&#12434;&#12363;&#12369;&#12427;</span>
+
+            rdat = [r1 r2 r3 r4 r5 r6 r7 r8 NaN NaN]';
+
+            <span class="comment">%&#24517;&#35201;&#12394;&#12487;&#12540;&#12479;&#12364;&#27424;&#12369;&#12390;&#12356;&#12427;&#22580;&#21512;&#12399;&#35501;&#12415;&#36796;&#12415;&#12434;&#20013;&#27490;&#12375;&#12390;&#27425;&#12398;&#12487;&#12540;&#12479;&#12395;&#31227;&#12427;&#65294;1&#65374;35&#12364;&#24517;&#38920;&#65294;GPS&#12398;&#12415;</span>
+            <span class="keyword">if</span> any(isnan(rdat(1:35))) &amp;&amp; strcmp(sys,<span class="string">'G'</span>)
+                k = k-1;
+                <span class="keyword">continue</span>;
+            <span class="keyword">end</span>
+
+        <span class="keyword">elseif</span> strcmp(sys,<span class="string">'R'</span>) || strcmp(sys,<span class="string">'S'</span>)                           <span class="comment">% GS(4&#34892;&#12501;&#12457;&#12540;&#12510;&#12483;&#12488;)&#12398;&#20966;&#29702;</span>
+            <span class="keyword">if</span> use.(sys) == false
+                    rdat = [];
+                    i = i + 3;
+                    k = k - 1;
+                    <span class="keyword">continue</span>
+            <span class="keyword">end</span>
+            r1 = formattedread_D(temp,[1,3,5,3,3,3,3,2,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r2 = formattedread_D(temp,[4,19,19,19,19]);                     <span class="comment">%&#12487;&#12540;&#12479;&#12398;2-8&#34892;&#30446;&#12434;&#35501;&#12415;&#36796;&#12415;</span>
+            i = i + 1;
+            temp = eph_f{i};
+            r3 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r4 = formattedread_D(temp,[4,19,19,19,19]);
+
+            r5 = NaN(1,4);
+
+            <span class="keyword">if</span> strcmp(sys,<span class="string">'R'</span>)
+                <span class="keyword">if</span> isempty(put.leap)
+                    put.leap = leap_find(r1(2:7));
+                <span class="keyword">end</span>                                                         <span class="comment">% UTC&#8594;GPS Time</span>
+                Rgpst = datevec(datenum(r1(2:7)) + (put.leap(1)/86400));
+                Rtime = set_time_struct(Rgpst);
+                r5(1) = Rtime.sow;
+                r5(2) = Rtime.week;
+                r5(3) = r3(4) * 0.5625e6 + 1.602e9;
+                r5(4) = r3(4) * 0.4375e6 + 1.246e9;
+                <span class="keyword">if</span> isnan(freq(1,r1(1)))
+                    freq(1,r1(1)) = r5(3);
+                    freq(2,r1(1)) = r5(4);
+                <span class="keyword">end</span>
+            <span class="keyword">elseif</span> strcmp(sys,<span class="string">'S'</span>)
+                Rtime = set_time_struct(r1(2:7));
+                r5(1) = Rtime.sow;
+                r5(2) = Rtime.week;
+            <span class="keyword">end</span>
+
+            r6 = NaN(1,4);
+            r7 = NaN(1,4);
+            r8 = NaN(1,2);
+
+            r1(1) = r1(1) + prn_offset.(sys);                               <span class="comment">% PRN&#12395;&#12458;&#12501;&#12475;&#12483;&#12488;&#12434;&#12363;&#12369;&#12427;</span>
+
+            rdat = [r1 r2 r3 r4 r5 r6 r7 r8 NaN NaN]';
+            <span class="comment">%&#24517;&#35201;&#12394;&#12487;&#12540;&#12479;&#12364;&#27424;&#12369;&#12390;&#12356;&#12427;&#22580;&#21512;&#12399;&#35501;&#12415;&#36796;&#12415;&#12434;&#20013;&#27490;&#12375;&#12390;&#27425;&#12398;&#12487;&#12540;&#12479;&#12395;&#31227;&#12427;&#65294;1&#65374;22&#12364;&#24517;&#38920;&#65294;</span>
+            <span class="keyword">if</span> any(isnan(rdat(1:22))) &amp;&amp; strcmp(sys,<span class="string">'R'</span>)
+                k = k-1;
+                <span class="keyword">continue</span>;
+            <span class="keyword">end</span>
+        <span class="keyword">end</span>
+
+        <span class="keyword">if</span> isempty(rdat)
+            <span class="keyword">continue</span>
+        <span class="keyword">end</span>
+
+        <span class="comment">% &#21516;&#12376;toc, &#21516;&#12376;&#34907;&#26143;&#30058;&#21495;&#12398;&#26178;&#35501;&#12415;&#36796;&#12414;&#12394;&#12356;</span>
+        check_prn = find(prn_time(1,:) == rdat(1) &amp; prn_time(2,:) == rdat(2) <span class="keyword">...</span>
+            &amp; prn_time(3,:) == rdat(3)  &amp; prn_time(4,:) == rdat(4) <span class="keyword">...</span>
+            &amp; prn_time(5,:) == rdat(5)  &amp; prn_time(6,:) == rdat(6) <span class="keyword">...</span>
+            &amp; prn_time(7,:) == rdat(7), 1);
+        <span class="keyword">if</span> ~isempty(check_prn)
+            k = k - 1;
+            <span class="keyword">continue</span>;
+        <span class="keyword">end</span>
+        prn_time(:,k) = rdat(1:7);
+        Eph_mat(:,k) = rdat;
+
+    <span class="keyword">end</span>
+    Eph = Eph_mat(:,1:k);
+<span class="keyword">end</span> <span class="comment">% end of function [read_Mixed]</span>
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2018a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+function [Eph, Ion, put, freq] = read_eph(est_prm)
+
+% [Syntax]
+% [Eph, Ion, put, freq] = read_eph(est_prm)
+%
+% [Argin]
+% est_prm:  データファイル名，読み取り対象システムが指定された構造体
+% 
+% [Argout]
+% Eph:  読み取られた航法データ配列
+% Ion:  電離圏補正パラメータ
+% put:  時刻変換関連パラメータ
+% freq: スロット番号に対応したL1，L2帯中心周波数
+%
+% [Description]
+% ・ RINEX 航法データファイル名，読み取り対象とする衛星システムが指定された構造体
+% 　（ est prm ）を受け取り，当該ファイルからデータを読み取って返します．
+
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+% G-RitZ Ver. 0.1                                                               %
+%                                                                               %
+% read_eph.m                                                                    %
+%                                                                               %
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+             
+    eph_file = est_prm.file.rovnav;                                         % navファイル名のセル配列
+    nfiles = length(eph_file);                                              % ファイル数
+    Ephtmp = cell(1, nfiles);                                               % navファイル毎に読み取り値を一時保存するセル配列を作成
+    
+    use = struct('G', true, 'R', true, 'J', true, 'E', true, ...            % 読み取り有無を指定．既定値：「読み取り」
+                 'C', true, 'I', true, 'S', true);
+    if isfield(est_prm, 'gps'); use.G = est_prm.gps; end
+    if isfield(est_prm, 'glo'); use.R = est_prm.glo; end
+    if isfield(est_prm, 'qzs'); use.J = est_prm.qzs; end
+    if isfield(est_prm, 'gal'); use.E = est_prm.gal; end
+    if isfield(est_prm, 'bds'); use.C = est_prm.bds; end
+    if isfield(est_prm, 'irn'); use.I = est_prm.irn; end
+    if isfield(est_prm, 'sbs'); use.S = est_prm.sbs; end
+
+    % 変数初期化
+    Ion.gps = struct('a', [], 'b', []);
+    Ion.qzs = struct('a', [], 'b', []);
+    Ion.gal = struct('a', []);
+    Ion.bds = struct('a', [], 'b', []);
+    Ion.irn = struct('a', [], 'b', []);
+    put = struct('utc', [], 'dtsys', [], 'leap', [], ...
+                 'gal2utc', [], 'gps2utc', [], 'sbs2utc', [], ...
+                 'glo2utc', [], 'gps2gal', [], 'glo2gps', [], ...
+                 'qzs2gps', [], 'qzs2utc', [], 'bds2utc', [], ...
+                 'irn2utc', [], 'irn2gps', []);
+    
+    freq = NaN(2,30);
+    
+    for j = 1 : nfiles
+        if ~isempty(eph_file{j})
+            fide = fopen(eph_file{j},'rt');
+        else
+            continue;
+        end
+        if fide == -1
+            warning('NAV file (%s) をオープンできません.', eph_file{j});
+            return;
+        end
+
+        eph_f = textscan(fide,'%s','Delimiter', '\n', 'whitespace', '');    % ファイルを一気に読み込み
+        if length(eph_f) == 1
+            eph_f = eph_f{1};
+        end
+        fclose(fide);
+
+        %%%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH- ヘッダ部分読み込み REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+        [Navhead, Ion, put, n_h] = rinexn_head(eph_f, Ion, put);            % n_h: ヘッダの行数, Ionとputは書き足していく
+
+        %%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH- データ部分読み込み REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+        if strcmp(Navhead.type,'N') && ( ...                                % GPS, GALILLEO, QZS, BEIDOU, IRNSS
+               (strcmp(Navhead.obs_type, ' ') && use.G) || ...              % ver2-GPS
+               (strcmp(Navhead.obs_type, 'G') && use.G) || ...              % ver3-GPS
+               (strcmp(Navhead.obs_type, 'E') && use.E) || ...              % ver3(ver2 QZS Ext)-GALILEO
+               (strcmp(Navhead.obs_type, 'J') && use.J) || ...              % ver3(ver2 QZS Ext)-QZS
+               (strcmp(Navhead.obs_type, 'C') && use.C) || ...              % ver3-BeiDou
+               (strcmp(Navhead.obs_type, 'I') && use.I) )                   % ver3-IRNSS
+            Ephtmp{j} = read_GEJCI(eph_f, n_h, Navhead);
+        elseif (strcmp(Navhead.type,    'G') && use.R) || ...               % ver2-GLONASS
+               (strcmp(Navhead.type,    'H') && use.S) || ...               % ver2-SBAS
+               (strcmp(Navhead.obs_type,'R') && use.R) || ...               % ver3-GLONASS
+               (strcmp(Navhead.obs_type,'S') && use.S)                      % ver3-SBAS
+            [Ephtmp{j}, freq] = read_RS(eph_f, n_h, Navhead, put, freq);
+        elseif strcmp(Navhead.obs_type,'M')                                 % ver3-Mixed
+            [Ephtmp{j}, freq] = read_Mixed(eph_f, n_h, put, freq, use);
+        end
+    end
+    Eph = [Ephtmp{:}];                                                      % セル配列を行列に結合
+
+end % end of function [read_eph]
+
+
+%%%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH- ヘッダ部分読み込み REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+function [Navhead, Ion, put, i] = rinexn_head(eph_f, Ion, put)
+    Navhead = struct('Version',[],'type',[],'obs_type',[]);
+
+    i = 0;                                                                  % ヘッダ行カウンタ
+    flen = length(eph_f);                                                   % 全行数
+    while 1
+        i = i + 1;
+        if i > flen
+            break;
+        end
+        temp = eph_f{i};
+
+        if contains(temp, 'END OF HEADER')
+            break;
+        elseif contains(temp,'RINEX VERSION / TYPE')                        % Version 読み込み
+            Navhead.Version = sscanf(temp(1:9),'%f');
+            Navhead.ver = fix(Navhead.Version);                             % 2or3に丸め込み
+            Navhead.type = temp(21);                                        % N,G,H
+            Navhead.obs_type = temp(41);                                    % G,R,E,J,C,I,S
+        elseif contains(temp,'ION ALPHA')
+            Ion.gps.a = formattedread_D(temp,[2,12,12,12,12]);              % Ver 2.10以前は衛星毎のパラメータ区別が無いので
+        elseif contains(temp,'ION BETA')                                    % gpsにまとめて格納する
+            Ion.gps.b = formattedread_D(temp,[2,12,12,12,12]);
+        elseif contains(temp,'IONOSPHERIC CORR')                            % Ion パラメータを読み込み (各種衛星で場合分け)
+            if strcmp(temp(1:4),'GPSA')                                     % GPS ION.Alpha
+                Ion.gps.a = formattedread_D(temp,[5,12,12,12,12]);
+            elseif strcmp(temp(1:4),'GPSB')                                 % GPS ION.Beta
+                Ion.gps.b = formattedread_D(temp,[5,12,12,12,12]);
+            elseif strcmp(temp(1:4),'QZSA')                                 % QZS ION.Alpha
+                Ion.qzs.a = formattedread_D(temp,[5,12,12,12,12]);
+            elseif strcmp(temp(1:4),'QZSB')                                 % QZS ION.Beta
+                Ion.qzs.b = formattedread_D(temp,[5,12,12,12,12]);
+            elseif strcmp(temp(1:3),'GAL')                                  % GALLILEO ION.Alpha
+                Ion.gal.a = formattedread_D(temp,[5,12,12,12,12]);
+            elseif strcmp(temp(1:4),'BDSA')                                 % Beidou ION.Alpha
+                Ion.bds.a = formattedread_D(temp,[5,12,12,12,12]);
+            elseif strcmp(temp(1:4),'BDSB')                                 % Beidou ION.Beta
+                Ion.bds.b = formattedread_D(temp,[5,12,12,12,12]);
+            elseif strcmp(temp(1:4),'IRNA')                                 % IRNSS ION.Alpha
+                Ion.irn.a = formattedread_D(temp,[5,12,12,12,12]);
+            elseif strcmp(temp(1:4),'IRNB')                                 % IRNSS ION.Beta
+                Ion.irn.b = formattedread_D(temp,[5,12,12,12,12]);
+            end
+        elseif contains(temp,'CORR TO SYSTEM TIME')
+            put.dtsys = formattedread_D(temp,[0,6,6,6,22]);
+        elseif contains(temp,'DELTA-UTC')                                   % utc (ver2)
+            put.utc = formattedread_D(temp,[3,19,19,9,9]);
+        elseif contains(temp,'TIME SYSTEM CORR')                            % utc読み込み(各種衛星で場合分け)
+            if strcmp(temp(1:4), 'GPUT')                                    % GPS to utc
+                put.gps2utc = formattedread_D(temp,[5,17,16,7,5]);
+            elseif strcmp(temp(1:4), 'GPGA')                                % GPS to GAL
+                put.gps2gal = formattedread_D(temp,[5,17,16,7,5]);
+            elseif strcmp(temp(1:4), 'GAUT')                                % GAL to utc
+                put.gal2utc = formattedread_D(temp,[5,17,16,7,5]);
+            elseif strcmp(temp(1:4), 'SBUT')                                % SBS to utc
+                put.sbs2utc = formattedread_D(temp,[5,17,16,7,5]);
+            elseif strcmp(temp(1:4), 'GLUT')                                % GLO to utc
+                put.glo2utc = formattedread_D(temp,[5,17,16,7,5]);
+            elseif strcmp(temp(1:4), 'GLGP')                                % GLO to gps
+                put.glo2gps = formattedread_D(temp,[5,17,16,7,5]);
+            elseif strcmp(temp(1:4), 'QZUT')                                % QZS to utc
+                put.qzs2utc = formattedread_D(temp,[5,17,16,7,5]);
+            elseif strcmp(temp(1:4), 'QZGP')                                % QZS to gps
+                put.qzs2gps = formattedread_D(temp,[5,17,16,7,5]);
+            elseif strcmp(temp(1:4), 'BDUT')                                % BDS to utc
+                put.bds2utc = formattedread_D(temp,[5,17,16,7,5]);
+            elseif strcmp(temp(1:4), 'IRUT')                                % IRN to utc
+                put.irn2utc = formattedread_D(temp,[5,17,16,7,5]);
+            elseif strcmp(temp(1:4), 'IRGP')                                % IRN to gps
+                put.irn2gps = formattedread_D(temp,[5,17,16,7,5]);
+            end
+        elseif contains(temp,'LEAP SECONDS')
+            put.leap = formattedread_D(temp,[0,6,6,6,6]);
+        end
+    end % end of while 1
+end % end of function [rinexn_head]
+
+
+%%%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH- データ部分読み込み（GEJCI） REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+function [Eph] = read_GEJCI(eph_f, i, Navhead)
+    prn_offset = struct('G',0,  'R',100,'E',200,'J',300,...
+                        'C',400,'I',500,'S',600);
+    Eph_mat = zeros(38,60000);
+    prn_time = zeros(7,60000);
+    k = 0;
+    flen = length(eph_f);                                                   % 全行数
+    while 2
+        i = i + 1;
+        if i > flen                                                         % 最終行を超えたら終了
+            break;
+        end
+        temp = eph_f{i};
+        k = k + 1;                                                          % データ(ブロック)数カウント
+        if Navhead.ver == 2                                                 % Ver2系
+            sys = 'G';
+            r1 = formattedread_D(temp,[0,3,3,3,3,3,2,5,19,19,19]);          % データ1行目読み込み
+            % ver2の(type:N)はGPSなのでPRNは書き換え無し
+            if r1(2) < 80                                                   % 西暦を4桁に変換
+                r1(2) = r1(2) + 2000;
+            elseif r1(2) >= 80
+                r1(2) = r1(2) + 1900;
+            end
+            i = i + 1;
+            temp = eph_f{i};
+            r2 = formattedread_D(temp,[3,19,19,19,19]);                     % データ2-8行目読み込み
+            i = i + 1;
+            temp = eph_f{i};
+            r3 = formattedread_D(temp,[3,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r4 = formattedread_D(temp,[3,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r5 = formattedread_D(temp,[3,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r6 = formattedread_D(temp,[3,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r7 = formattedread_D(temp,[3,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r8 = formattedread_D(temp,[3,19,19]);
+        elseif Navhead.ver == 3                                             % ver3系
+            sys = temp(1);                                                  % 衛星システムGEJCI
+            r1 = formattedread_D(temp,[1,3,5,3,3,3,3,2,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r2 = formattedread_D(temp,[4,19,19,19,19]);                     % データ2-8行目読込
+            i = i + 1;
+            temp = eph_f{i};
+            r3 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r4 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r5 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r6 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r7 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r8 = formattedread_D(temp,[4,19,19]);
+
+            r1(1) = r1(1) + prn_offset.(sys);                               % PRNにオフセットをかける
+        end
+        
+        rdat = [r1 r2 r3 r4 r5 r6 r7 r8 NaN NaN]';
+        %必要なデータが欠けている場合は読み込みを中止して次のデータに移る．1～35が必須． GPSのみ
+        if any(isnan(rdat(1:35))) && strcmp(sys,'G')  
+            k = k-1;
+            continue;
+        end
+        
+        % 同じtoc, 同じ衛星番号の時読み込まない
+        check_prn = find(prn_time(1,:) == rdat(1) & prn_time(2,:) == rdat(2) ...
+            & prn_time(3,:) == rdat(3)  & prn_time(4,:) == rdat(4) ...
+            & prn_time(5,:) == rdat(5)  & prn_time(6,:) == rdat(6) ...
+            & prn_time(7,:) == rdat(7), 1);
+        if ~isempty(check_prn)
+            k = k - 1;
+            continue;
+        end
+        prn_time(:,k) = rdat(1:7);
+        
+        Eph_mat(:,k) = rdat;
+
+    end % end of while 2
+    Eph = Eph_mat(:,1:k);                                                   % データのない部分を削除
+end % end of function [read_GEJCI]
+
+
+%%%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH- データ部分読み込み（RS） REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+function [Eph, freq] = read_RS(eph_f, i, Navhead, put, freq)
+    prn_offset = struct('G',0,  'R',100,'E',200,'J',300,...
+                        'C',400,'I',500,'S',600);
+    Eph_mat = zeros(38,2000);
+    prn_time = zeros(7,60000);
+    
+    if (Navhead.type == 'G'); sys = 'R'; end                                % システム識別をver3に合わせる
+    if (Navhead.type == 'H'); sys = 'S'; end
+    
+    k = 0;
+    flen = length(eph_f);                                                   % 全行数
+    while 3
+        i = i + 1;
+        if i > flen
+            break;
+        end
+        temp = eph_f{i};
+        k = k + 1;                                                          % データ(ブロック)数カウント
+        if Navhead.ver == 2                                                 % ver2系
+            r1 = formattedread_D(temp,[0,3,3,3,3,3,2,5,19,19,19]);          % データ1行目読み込み
+            if r1(2) < 80                                                   %西暦を4桁に変換
+                r1(2) = r1(2) + 2000;
+            elseif r1(2) >= 80
+                r1(2) = r1(2) + 1900;
+            end
+            i = i + 1;
+            temp = eph_f{i};
+            r2 = formattedread_D(temp,[3,19,19,19,19]);                     % データ2-8行目読み込み
+            i = i + 1;
+            temp = eph_f{i};
+            r3 = formattedread_D(temp,[3,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r4 = formattedread_D(temp,[3,19,19,19,19]);
+        elseif Navhead.ver == 3
+            sys = temp(1);                                                  % 衛星システム
+            r1 = formattedread_D(temp,[1,3,5,3,3,3,3,2,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r2 = formattedread_D(temp,[4,19,19,19,19]);                     % データ2-4行目読み込み
+            i = i + 1;
+            temp = eph_f{i};
+            r3 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r4 = formattedread_D(temp,[4,19,19,19,19]);
+        end
+       
+        r5 = NaN(1,4);
+        if strcmp(sys,'R')
+            if isempty(put.leap)
+                put.leap = leap_find(r1(2:7));
+            end
+            Rgpst = datevec(datenum(r1(2:7)) + (put.leap(1)/86400));        % UTC→GPS Time
+            Rtime = set_time_struct(Rgpst);
+            r5(1) = Rtime.sow;
+            r5(2) = Rtime.week;
+            r5(3) = r3(4) * 0.5625e6 + 1.602e9;
+            r5(4) = r3(4) * 0.4375e6 + 1.246e9;
+            if isnan(freq(1,r1(1)))
+                freq(1,r1(1)) = r5(3);
+                freq(2,r1(1)) = r5(4);
+            end
+        elseif strcmp(sys,'S')
+            Rtime = set_time_struct(r1(2:7));
+            r5(1) = Rtime.sow;
+            r5(2) = Rtime.week;
+        end
+        
+        r6 = NaN(1,4);
+        r7 = NaN(1,4);
+        r8 = NaN(1,2);
+
+        r1(1) = r1(1) + prn_offset.(sys);                                   % PRNにオフセットをかける
+        
+        rdat = [r1 r2 r3 r4 r5 r6 r7 r8 NaN NaN]';
+        
+        %必要なデータが欠けている場合は読み込みを中止して次のデータに移る．1～22が必須．
+        if any(isnan(rdat(1:22))) && strcmp(sys,'R')
+            k = k-1;
+            continue;
+        end
+        
+        % 同じtoc, 同じ衛星番号の時読み込まない
+        check_prn = find(prn_time(1,:) == rdat(1) & prn_time(2,:) == rdat(2) ...
+            & prn_time(3,:) == rdat(3)  & prn_time(4,:) == rdat(4) ...
+            & prn_time(5,:) == rdat(5)  & prn_time(6,:) == rdat(6) ...
+            & prn_time(7,:) == rdat(7), 1);
+        if ~isempty(check_prn)
+            k = k - 1;
+            continue;
+        end
+        prn_time(:,k) = rdat(1:7);
+        
+        Eph_mat(:, k) = rdat;
+
+    end % end of while 3
+    Eph = Eph_mat(:,1:k);                                                   % データのない部分を削除
+end % end of function [read_RS]
+
+
+%%%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH- データ部分読み込み（Mixed） REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+function [Eph, freq] = read_Mixed(eph_f, i, put, freq, use)
+    prn_offset = struct('G',0,  'R',100,'E',200,'J',300,...
+                        'C',400,'I',500,'S',600);
+    Eph_mat = zeros(38,60000);
+    prn_time = zeros(7,60000);
+    k = 0;
+    flen = length(eph_f);                                                   % 全行数
+    while 2
+        i = i + 1;
+        if i > flen
+            break;
+        end
+        temp = eph_f{i};
+        k = k + 1;                                                          % データ(ブロック)数カウント
+        
+        sys = temp(1);                                                  
+        if strcmp(sys,'G') || strcmp(sys,'E') || strcmp(sys,'J') || ...     % GEJCI(8行フォーマット)の処理
+                strcmp(sys,'C') || strcmp(sys,'I')
+            if use.(sys) == false                                           % 使わないシステムの場合は読み飛ばす
+                    rdat = [];
+                    i = i + 7;
+                    k = k - 1;
+                    continue
+            end
+            r1 = formattedread_D(temp,[1,3,5,3,3,3,3,2,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r2 = formattedread_D(temp,[4,19,19,19,19]);                     % データ2-8行目読み込み
+            i = i + 1;
+            temp = eph_f{i};
+            r3 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r4 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r5 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r6 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r7 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r8 = formattedread_D(temp,[4,19,19]);
+            if length(r8) <= 1
+                r8(2) = 0;
+            end
+                
+            r1(1) = r1(1) + prn_offset.(sys);                               % PRNにオフセットをかける
+                
+            rdat = [r1 r2 r3 r4 r5 r6 r7 r8 NaN NaN]';
+            
+            %必要なデータが欠けている場合は読み込みを中止して次のデータに移る．1～35が必須．GPSのみ
+            if any(isnan(rdat(1:35))) && strcmp(sys,'G')
+                k = k-1;
+                continue;
+            end
+            
+        elseif strcmp(sys,'R') || strcmp(sys,'S')                           % GS(4行フォーマット)の処理
+            if use.(sys) == false 
+                    rdat = [];
+                    i = i + 3;
+                    k = k - 1;
+                    continue
+            end
+            r1 = formattedread_D(temp,[1,3,5,3,3,3,3,2,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r2 = formattedread_D(temp,[4,19,19,19,19]);                     %データの2-8行目を読み込み
+            i = i + 1;
+            temp = eph_f{i};
+            r3 = formattedread_D(temp,[4,19,19,19,19]);
+            i = i + 1;
+            temp = eph_f{i};
+            r4 = formattedread_D(temp,[4,19,19,19,19]);
+            
+            r5 = NaN(1,4);
+            
+            if strcmp(sys,'R')
+                if isempty(put.leap)
+                    put.leap = leap_find(r1(2:7));
+                end                                                         % UTC→GPS Time
+                Rgpst = datevec(datenum(r1(2:7)) + (put.leap(1)/86400));
+                Rtime = set_time_struct(Rgpst);
+                r5(1) = Rtime.sow;
+                r5(2) = Rtime.week;
+                r5(3) = r3(4) * 0.5625e6 + 1.602e9;
+                r5(4) = r3(4) * 0.4375e6 + 1.246e9;
+                if isnan(freq(1,r1(1)))
+                    freq(1,r1(1)) = r5(3);
+                    freq(2,r1(1)) = r5(4);
+                end
+            elseif strcmp(sys,'S')
+                Rtime = set_time_struct(r1(2:7));
+                r5(1) = Rtime.sow;
+                r5(2) = Rtime.week;
+            end
+            
+            r6 = NaN(1,4);
+            r7 = NaN(1,4);
+            r8 = NaN(1,2);
+            
+            r1(1) = r1(1) + prn_offset.(sys);                               % PRNにオフセットをかける
+            
+            rdat = [r1 r2 r3 r4 r5 r6 r7 r8 NaN NaN]';
+            %必要なデータが欠けている場合は読み込みを中止して次のデータに移る．1～22が必須．
+            if any(isnan(rdat(1:22))) && strcmp(sys,'R')  
+                k = k-1;
+                continue;
+            end
+        end
+        
+        if isempty(rdat)
+            continue
+        end
+        
+        % 同じtoc, 同じ衛星番号の時読み込まない
+        check_prn = find(prn_time(1,:) == rdat(1) & prn_time(2,:) == rdat(2) ...
+            & prn_time(3,:) == rdat(3)  & prn_time(4,:) == rdat(4) ...
+            & prn_time(5,:) == rdat(5)  & prn_time(6,:) == rdat(6) ...
+            & prn_time(7,:) == rdat(7), 1);
+        if ~isempty(check_prn)
+            k = k - 1;
+            continue;
+        end
+        prn_time(:,k) = rdat(1:7);
+        Eph_mat(:,k) = rdat;
+        
+    end
+    Eph = Eph_mat(:,1:k);
+end % end of function [read_Mixed]
+
+
+##### SOURCE END #####
+--></body></html>

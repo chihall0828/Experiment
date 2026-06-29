@@ -1,0 +1,133 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>project8_1sc</title><meta name="generator" content="MATLAB 9.6"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2019-07-16"><meta name="DC.source" content="project8_1sc.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><pre class="codeinput">clear
+set_global;
+est_prm.orgxyz = [-3748111.7048; 3635877.3894; 3650437.2133];   <span class="comment">% &#26085;&#12293;&#12398;&#24231;&#27161;&#20516;&#12434;&#12475;&#12483;&#12488;</span>
+est_prm.file.rovobs = <span class="string">'./Data/GRJE302/03221120.18o'</span>;            <span class="comment">% &#35251;&#28204;&#12487;&#12540;&#12479;&#12501;&#12449;&#12452;&#12523;</span>
+est_prm.file.rovnav = {<span class="string">'./Data/GRJE302/03221120.18n'</span>};          <span class="comment">% &#33322;&#27861;&#12487;&#12540;&#12479;&#12501;&#12449;&#12452;&#12523;</span>
+
+orgxyz = est_prm.orgxyz;                                        <span class="comment">% ENU&#21407;&#28857;&#12434;&#12475;&#12483;&#12488;</span>
+[Eph, Ion, put, freq] = read_eph(est_prm);                      <span class="comment">% &#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#12434;&#35501;&#12415;&#21462;&#12426;</span>
+[fido, Head] = rinexo_hread3(est_prm.file.rovobs);              <span class="comment">% &#12504;&#12483;&#12480;&#37096;&#20998;&#12434;&#35501;&#12415;&#21462;&#12426;</span>
+
+x = [0; 0; 0];                                                  <span class="comment">% &#21021;&#26399;&#20516;&#12475;&#12483;&#12488;</span>
+b = 0;
+
+<span class="keyword">for</span> epoch = 1 : 10                                              <span class="comment">% 10&#12456;&#12509;&#12483;&#12463;&#20998;&#12523;&#12540;&#12503;</span>
+    Rnx = rinexo_dread3(fido, Head);                            <span class="comment">% &#12487;&#12540;&#12479;&#12434;1&#12456;&#12509;&#12483;&#12463;&#20998;&#35501;&#12415;&#21462;&#12426;</span>
+    tut = Rnx.time.sow;                                         <span class="comment">% &#12456;&#12509;&#12483;&#12463;&#26178;&#21051;(SOW)&#12434;&#26684;&#32013;</span>
+    prn_v = Rnx.prn(Rnx.index.G);                               <span class="comment">% &#35352;&#37682;&#12373;&#12428;&#12390;&#12356;&#12427;&#20840;GPS&#34907;&#26143;prn&#12434;&#25277;&#20986;</span>
+    rho_v = Rnx.data.G.C1C;                                     <span class="comment">% &#20351;&#29992;&#12377;&#12427;&#12487;&#12540;&#12479;&#12398;&#12415;&#12434;&#25277;&#20986;</span>
+
+    [prn_a, rho_a, sat_xyz_a, sat_vel_a, dtsv_a] = sat_posG(Rnx.time, prn_v, Eph, rho_v, 1);
+
+    [x, b, res] = ppls_simple(sat_xyz_a, rho_a, dtsv_a, x, b, [], [], []);
+
+    err_ENU = xyz2enu(x, orgxyz);                               <span class="comment">% ENU&#35492;&#24046;</span>
+    fprintf(<span class="string">'%4d %2d %2d %2d %2d %6.3f    E: %8.4f,    N: %8.4f,    U: %8.4f    sat. num: %3d\n'</span>, <span class="keyword">...</span>
+        Rnx.time.ymdhms(1), Rnx.time.ymdhms(2:5), Rnx.time.ymdhms(6), <span class="keyword">...</span>
+        err_ENU(1), err_ENU(2), err_ENU(3), length(prn_a));
+<span class="keyword">end</span> <span class="comment">% end of [for: epoch]</span>
+
+fclose(fido);
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2019a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+clear
+set_global;
+est_prm.orgxyz = [-3748111.7048; 3635877.3894; 3650437.2133];   % 日々の座標値をセット
+est_prm.file.rovobs = './Data/GRJE302/03221120.18o';            % 観測データファイル
+est_prm.file.rovnav = {'./Data/GRJE302/03221120.18n'};          % 航法データファイル
+
+orgxyz = est_prm.orgxyz;                                        % ENU原点をセット
+[Eph, Ion, put, freq] = read_eph(est_prm);                      % エフェメリスを読み取り
+[fido, Head] = rinexo_hread3(est_prm.file.rovobs);              % ヘッダ部分を読み取り
+
+x = [0; 0; 0];                                                  % 初期値セット
+b = 0;
+
+for epoch = 1 : 10                                              % 10エポック分ループ
+    Rnx = rinexo_dread3(fido, Head);                            % データを1エポック分読み取り
+    tut = Rnx.time.sow;                                         % エポック時刻(SOW)を格納
+    prn_v = Rnx.prn(Rnx.index.G);                               % 記録されている全GPS衛星prnを抽出
+    rho_v = Rnx.data.G.C1C;                                     % 使用するデータのみを抽出
+
+    [prn_a, rho_a, sat_xyz_a, sat_vel_a, dtsv_a] = sat_posG(Rnx.time, prn_v, Eph, rho_v, 1);
+    
+    [x, b, res] = ppls_simple(sat_xyz_a, rho_a, dtsv_a, x, b, [], [], []);
+
+    err_ENU = xyz2enu(x, orgxyz);                               % ENU誤差
+    fprintf('%4d %2d %2d %2d %2d %6.3f    E: %8.4f,    N: %8.4f,    U: %8.4f    sat. num: %3d\n', ...
+        Rnx.time.ymdhms(1), Rnx.time.ymdhms(2:5), Rnx.time.ymdhms(6), ...
+        err_ENU(1), err_ENU(2), err_ENU(3), length(prn_a));
+end % end of [for: epoch]
+
+fclose(fido);
+
+##### SOURCE END #####
+--></body></html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB R2019a"><title>Project 8.3</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.7999992370605px; min-height: 0px; white-space: pre-wrap; color: rgb(213, 80, 0); font-family: Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: normal; text-align: left;  }
+.S1 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 20px; min-height: 0px; white-space: pre-wrap; color: rgb(60, 60, 60); font-family: Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: bold; text-align: left;  }
+.CodeBlock { background-color: #F7F7F7; margin: 10px 0 10px 0;}
+.S2 { border-left: 0.833333313465118px solid rgb(233, 233, 233); border-right: 0.833333313465118px solid rgb(233, 233, 233); border-top: 0.833333313465118px solid rgb(233, 233, 233); border-bottom: 0px none rgb(0, 0, 0); border-radius: 4px 4px 0px 0px; padding: 6px 45px 0px 13px; line-height: 17.2339992523193px; min-height: 18px; white-space: nowrap; color: rgb(0, 0, 0); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 14px;  }
+.S3 { border-left: 0.833333313465118px solid rgb(233, 233, 233); border-right: 0.833333313465118px solid rgb(233, 233, 233); border-top: 0px none rgb(0, 0, 0); border-bottom: 0px none rgb(0, 0, 0); border-radius: 0px; padding: 0px 45px 0px 13px; line-height: 17.2339992523193px; min-height: 18px; white-space: nowrap; color: rgb(0, 0, 0); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 14px;  }
+.S4 { border-left: 0.833333313465118px solid rgb(233, 233, 233); border-right: 0.833333313465118px solid rgb(233, 233, 233); border-top: 0px none rgb(0, 0, 0); border-bottom: 0.833333313465118px solid rgb(233, 233, 233); border-radius: 0px 0px 4px 4px; padding: 0px 45px 4px 13px; line-height: 17.2339992523193px; min-height: 18px; white-space: nowrap; color: rgb(0, 0, 0); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 14px;  }
+.S5 { margin: 10px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(0, 0, 0); font-family: Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: normal; text-align: left;  }
+.S6 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(0, 0, 0); font-family: Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: normal; text-align: left;  }
+.S7 { border-left: 0.833333313465118px solid rgb(233, 233, 233); border-right: 0.833333313465118px solid rgb(233, 233, 233); border-top: 0px none rgb(0, 0, 0); border-bottom: 0.833333313465118px solid rgb(233, 233, 233); border-radius: 0px; padding: 0px 45px 4px 13px; line-height: 17.2339992523193px; min-height: 18px; white-space: nowrap; color: rgb(0, 0, 0); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 14px;  }
+.S8 { color: rgb(64, 64, 64); padding: 10px 0px 6px 17px; background: rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box; font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 14px; overflow-x: hidden; line-height: 17.2339992523193px;  }
+.embeddedOutputsErrorElement {min-height: 18px; max-height: 250px; overflow: auto;}
+.embeddedOutputsErrorElement.inlineElement {}
+.embeddedOutputsErrorElement.rightPaneElement {}
+.embeddedOutputsWarningElement{min-height: 18px; max-height: 250px; overflow: auto;}
+.embeddedOutputsWarningElement.inlineElement {}
+.embeddedOutputsWarningElement.rightPaneElement {}
+.diagnosticMessage-wrapper {font-family: Menlo, Monaco, Consolas, "Courier New", monospace; font-size: 12px;}
+.diagnosticMessage-wrapper.diagnosticMessage-warningType {color: rgb(255,100,0);}
+.diagnosticMessage-wrapper.diagnosticMessage-warningType a {color: rgb(255,100,0); text-decoration: underline;}
+.diagnosticMessage-wrapper.diagnosticMessage-errorType {color: rgb(230,0,0);}
+.diagnosticMessage-wrapper.diagnosticMessage-errorType a {color: rgb(230,0,0); text-decoration: underline;}
+.diagnosticMessage-wrapper .diagnosticMessage-messagePart {white-space: pre-wrap;}
+.diagnosticMessage-wrapper .diagnosticMessage-stackPart {white-space: pre;}
+.embeddedOutputsTextElement,.embeddedOutputsVariableStringElement {white-space: pre; word-wrap: initial; min-height: 18px; max-height: 250px; overflow: auto;}
+.textElement,.rtcDataTipElement .textElement {padding-top: 3px;}
+.embeddedOutputsTextElement.inlineElement,.embeddedOutputsVariableStringElement.inlineElement {}
+.inlineElement .textElement {}
+.embeddedOutputsTextElement.rightPaneElement,.embeddedOutputsVariableStringElement.rightPaneElement {min-height: 16px;}
+.rightPaneElement .textElement {padding-top: 2px; padding-left: 9px;}
+.S9 { margin: 10px 0px 20px; padding-left: 0px; font-family: Helvetica, Arial, sans-serif; font-size: 14px;  }
+.S10 { margin-left: 56px; line-height: 21px; min-height: 0px; text-align: left; white-space: pre-wrap;  }</style></head><body><div class = rtcContent><h1  class = 'S0'><span style=' font-weight: bold; text-decoration: underline;'>Project 8.3</span></h1><h2  class = 'S1'><span style=' font-weight: bold; text-decoration: underline;'>初期設定</span></h2><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S2'><span style="white-space: pre;"><span>clear</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>set_global;</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>est_prm.orgxyz = [-3748111.7048; 3635877.3894; 3650437.2133];   </span><span style="color: rgb(34, 139, 34);">% 日々の座標値</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>est_prm.file.rovobs = </span><span style="color: rgb(160, 32, 240);">'./Data/GRJE302/03221120.18o'</span><span>;            </span><span style="color: rgb(34, 139, 34);">% 観測データファイル</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>est_prm.file.rovnav = {</span><span style="color: rgb(160, 32, 240);">'./Data/GRJE302/03221120.18n'</span><span>};          </span><span style="color: rgb(34, 139, 34);">% 航法データファイル</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>est_prm.stime  = </span><span style="color: rgb(160, 32, 240);">'2018/04/22/00/00/00'</span><span>;                         </span><span style="color: rgb(34, 139, 34);">% 開始時刻</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>est_prm.etime  = </span><span style="color: rgb(160, 32, 240);">'2018/04/22/00/04/30'</span><span>;                         </span><span style="color: rgb(34, 139, 34);">% 終了時刻</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>est_prm.reject.G = [29 31 32];                                  </span><span style="color: rgb(34, 139, 34);">% 除外対象の衛星</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>orgxyz = est_prm.orgxyz;                                        </span><span style="color: rgb(34, 139, 34);">% ENU原点をセット</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>rejG = est_prm.reject.G;                                        </span><span style="color: rgb(34, 139, 34);">% 除外するGPS衛星をセット</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>[Eph, Ion, put, freq] = read_eph(est_prm);                      </span><span style="color: rgb(34, 139, 34);">% エフェメリスを読み取り</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>[fido, Head] = rinexo_hread3(est_prm.file.rovobs);              </span><span style="color: rgb(34, 139, 34);">% ヘッダ部分を読み取り</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>x = [0; 0; 0];                                                  </span><span style="color: rgb(34, 139, 34);">% 初期値セット</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>b = 0;</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span style="color: rgb(0, 0, 255);">if </span><span>isempty(est_prm.stime)                                       </span><span style="color: rgb(34, 139, 34);">% 開始時刻を設定</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    time_s = Head.firstObsTime;</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span style="color: rgb(0, 0, 255);">else</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    time_s = set_time_struct(est_prm.stime);</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span style="color: rgb(0, 0, 255);">end</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span style="color: rgb(0, 0, 255);">if </span><span>isempty(est_prm.etime)                                       </span><span style="color: rgb(34, 139, 34);">% 終了時刻を設定</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    time_e = Head.lastObsTime;</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span style="color: rgb(0, 0, 255);">else</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    time_e = set_time_struct(est_prm.etime);</span></span></div></div><div class="inlineWrapper"><div  class = 'S4'><span style="white-space: pre;"><span style="color: rgb(0, 0, 255);">end</span></span></div></div></div><div  class = 'S5'><span>受信機時計誤差の処理に光速を用いるので，3行目を追加しました．その他はProject 8.2から変更ありません．</span></div><h2  class = 'S1'><span>測位結果格納用の構造体を準備する</span></h2><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S2'><span style="white-space: pre;"><span style="color: rgb(34, 139, 34);">% 結果格納用構造体準備</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span style="color: rgb(34, 139, 34);">%--------------------------------------------</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>te = Head.totalEpoch;</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>Result.lspp.time   = NaN(te, 9);</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>Result.lspp.pos    = NaN(te, 9);</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>Result.lspp.dtr    = NaN(te, 1);</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>Result.lspp.res    = NaN(te, 32);</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>Result.lspp.prn.v  = NaN(te, 32);</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>Result.lspp.prn.a  = NaN(te, 32);</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>Result.lspp.prn.u  = NaN(te, 32);</span></span></div></div><div class="inlineWrapper"><div  class = 'S4'><span style="white-space: pre;"><span>Result.lspp.satnum = NaN(te, 3);</span></span></div></div></div><div  class = 'S5'><span>Head.totalEpochは，rinexo_hread3でカウントしたエポック数です．</span></div><div  class = 'S6'><span>ここでは全エポック分の格納スペースを確保しています．不要な部分は演算終了時に削除します．</span></div><h2  class = 'S1'><span style=' font-weight: bold; text-decoration: underline;'>観測データの読み込みと測位演算をくり返し行う</span></h2><div  class = 'S6'><span>whileル</span><span>ープ（無限ループ）で測位演算を繰り返します．</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S2'><span style="white-space: pre;"><span>epoch = 0;</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span style="color: rgb(0, 0, 255);">while </span><span>1                                                         </span><span style="color: rgb(34, 139, 34);">% 無限ループ</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    Rnx = rinexo_dread3(fido, Head);                            </span><span style="color: rgb(34, 139, 34);">% データを1エポック分読み取り</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    </span><span style="color: rgb(34, 139, 34);">% end 判定</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    </span><span style="color: rgb(34, 139, 34);">%--------------------------------------------</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    </span><span style="color: rgb(0, 0, 255);">if </span><span>isempty(Rnx)                                             </span><span style="color: rgb(34, 139, 34);">% エポックデータが読込まれなかった場合演算終了</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>        </span><span style="color: rgb(0, 0, 255);">break</span><span>;</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    </span><span style="color: rgb(0, 0, 255);">elseif </span><span>tdiff(time_e, Rnx.time) &lt; 0                          </span><span style="color: rgb(34, 139, 34);">% エポック時刻(Rnx.time)が終了指定時刻(time_s)に到達したら演算終了</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>        </span><span style="color: rgb(0, 0, 255);">break</span><span>;</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    </span><span style="color: rgb(0, 0, 255);">end</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    </span><span style="color: rgb(34, 139, 34);">%--- start 判定</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    </span><span style="color: rgb(34, 139, 34);">%--------------------------------------------</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    </span><span style="color: rgb(0, 0, 255);">if </span><span>tdiff(time_s, Rnx.time) &gt; 0                              </span><span style="color: rgb(34, 139, 34);">% エポック時刻(Rnx.time)が開始指定時刻(time_s)に到達したら演算開始</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>        </span><span style="color: rgb(0, 0, 255);">continue</span><span>;</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    </span><span style="color: rgb(0, 0, 255);">end</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    epoch = epoch + 1;</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    tut = Rnx.time.sow;                                         </span><span style="color: rgb(34, 139, 34);">% エポック時刻(SOW)を格納</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    prn_v = Rnx.prn(Rnx.index.G);                               </span><span style="color: rgb(34, 139, 34);">% 記録されている全GPS衛星prnを抽出</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    rho_v = Rnx.data.G.C1C;                                     </span><span style="color: rgb(34, 139, 34);">% 使用するデータのみを抽出</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    [prn_a, rho_a, sat_xyz_a, sat_vel_a, dtsv_a] = sat_posG(Rnx.time, prn_v, Eph, rho_v, 1);</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    irejG = ismember(prn_a, rejG);                              </span><span style="color: rgb(34, 139, 34);">% 除外衛星に対してtrue</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    iuG = ~irejG;                                               </span><span style="color: rgb(34, 139, 34);">% 使用衛星に対してtrue</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    prn_u = prn_a(iuG);                                         </span><span style="color: rgb(34, 139, 34);">% 使用衛星のデータを抽出</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    rho_u = rho_a(iuG);</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    sat_xyz_u = sat_xyz_a(:,iuG);</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    dtsv_u = dtsv_a(iuG);</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    </span></span></div></div><div class="inlineWrapper"><div  class = 'S4'><span style="white-space: pre;"><span>    [x, b, res] = ppls_simple(sat_xyz_u, rho_u, dtsv_u, x, b, [], [], []);</span></span></div></div></div><div  class = 'S5'><span>        ここで1エポック分の測位演算が終了します．エポック数をカウントする変数epochを追加した以外はProject 8.2から変更ありません．</span></div><div  class = 'S6'><span>        次に測位結果，その他のデータを構造体Resultに格納します．</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S2'><span style="white-space: pre;"><span>    enu = xyz2enu(x, orgxyz);                                   </span><span style="color: rgb(34, 139, 34);">% ENU座標</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    llh = xyz2llh(x).*[RAD2DEG; RAD2DEG; 1];                    </span><span style="color: rgb(34, 139, 34);">% 測地座標</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    </span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    </span><span style="color: rgb(34, 139, 34);">% 測位結果格納</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    </span><span style="color: rgb(34, 139, 34);">%--------------------------------------------</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    Result.lspp.time(epoch, :) = [epoch Rnx.time.week Rnx.time.sow Rnx.time.ymdhms];</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    Result.lspp.pos(epoch, :)  = [x' llh' enu'];</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    Result.lspp.dtr(epoch, 1)  = b/CC;</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    Result.lspp.res(epoch, prn_u) = res';</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    Result.lspp.prn.v(epoch, prn_v)  =prn_v';</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    Result.lspp.prn.a(epoch, prn_a)  =prn_a';</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    Result.lspp.prn.u(epoch, prn_u)  =prn_u';</span></span></div></div><div class="inlineWrapper"><div  class = 'S4'><span style="white-space: pre;"><span>    Result.lspp.satnum(epoch, :) = [length(prn_v) length(prn_a) length(prn_u)];</span></span></div></div></div><div  class = 'S5'><span>        画面表示を行います．画面表示する内容はs1～s6の部分に分けて生成し，最後に結合してfprintfで表示しています．</span></div><div  class = 'S6'><span>        global変数messageにはプログラムの各所（関数等）で判明したイベント（エフェメリスの有無や衛星の見え隠れなど）が文字列として格納されます．</span></div><div  class = 'S6'><span>        ここでは特に使用しないのでエポック毎に初期化しています．</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S2'><span style="white-space: pre;"><span>    </span><span style="color: rgb(34, 139, 34);">% 測位結果表示</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    </span><span style="color: rgb(34, 139, 34);">%--------------------------------------------</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    s1=sprintf(</span><span style="color: rgb(160, 32, 240);">"%7d | "</span><span>,epoch);</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    s2=sprintf(</span><span style="color: rgb(160, 32, 240);">"%4d %02d %02d %02d:%02d:%06.3f | "</span><span>,Rnx.time.ymdhms);</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    s3=sprintf(</span><span style="color: rgb(160, 32, 240);">"%10.4f %10.4f %10.4f | "</span><span>, enu);</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    s4=sprintf(</span><span style="color: rgb(160, 32, 240);">"%2d | "</span><span>,length(prn_u));</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    s5=sprintf(</span><span style="color: rgb(160, 32, 240);">"PRN: "</span><span>);</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    s6=sprintf(</span><span style="color: rgb(160, 32, 240);">"%2d  "</span><span>,sort(prn_u));</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    s=strcat(s1,s2,s3,s4,s5,s6);</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    message = </span><span style="color: rgb(160, 32, 240);">''</span><span>;</span></span></div></div><div class="inlineWrapper"><div  class = 'S4'><span style="white-space: pre;"><span>    fprintf(</span><span style="color: rgb(160, 32, 240);">"%s\n"</span><span>, s);    </span></span></div></div></div><div  class = 'S5'><span>        ここで1エポック分の処理が完了します．</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S2'></div></div><div class="inlineWrapper outputs"><div  class = 'S7'><span style="white-space: pre;"><span style="color: rgb(0, 0, 255);">end </span><span style="color: rgb(34, 139, 34);">% end of [for: epoch]</span></span></div><div  class = 'S8'><div class="inlineElement eoOutputWrapper embeddedOutputsTextElement" uid="B362F303" data-scroll-top="null" data-scroll-left="null" data-testid="output_0" data-width="817" data-height="145" data-hashorizontaloverflow="false" style="width: 847.020832061768px; max-height: 261px;"><div class="textElement">      1 | 2018 04 22 00:00:00.000 |    -0.7679     0.7062     9.1776 |  5 | PRN: 10  12  14  24  25  
+      2 | 2018 04 22 00:00:30.000 |    -0.7756     0.5655     8.7228 |  5 | PRN: 10  12  14  24  25  
+      3 | 2018 04 22 00:01:00.000 |    -1.0369     0.6015     8.9060 |  5 | PRN: 10  12  14  24  25  
+      4 | 2018 04 22 00:01:30.000 |    -0.7964     0.4713     8.3905 |  5 | PRN: 10  12  14  24  25  
+      5 | 2018 04 22 00:02:00.000 |    -1.0072     0.9802     8.4169 |  5 | PRN: 10  12  14  24  25  
+      6 | 2018 04 22 00:02:30.000 |    -0.7976     0.3344     7.9086 |  5 | PRN: 10  12  14  24  25  
+      7 | 2018 04 22 00:03:00.000 |    -0.8484     0.9939     9.5511 |  5 | PRN: 10  12  14  24  25  
+      8 | 2018 04 22 00:03:30.000 |    -1.1919     1.0387     8.0395 |  5 | PRN: 10  12  14  24  25  
+      9 | 2018 04 22 00:04:00.000 |    -0.5931     0.4820     8.4688 |  5 | PRN: 10  12  14  24  25  
+     10 | 2018 04 22 00:04:30.000 |    -0.5561     0.4824     8.9956 |  5 | PRN: 10  12  14  24  25  </div></div></div></div></div><h2  class = 'S1'><span style=' text-decoration: underline;'>プログラム終了処理</span></h2><ul  class = 'S9'><li  class = 'S10'><span>観測データファイルのクローズ</span></li><li  class = 'S10'><span>構造体Resultの余分に確保された部分の削除</span></li></ul><div  class = 'S6'><span>を行ってプログラムを終了します．</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S2'><span style="white-space: pre;"><span>fclose(fido);</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span style="color: rgb(34, 139, 34);">% Resultの余分を削除</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span style="color: rgb(34, 139, 34);">%--------------------------------------------</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span style="color: rgb(0, 0, 255);">if </span><span>epoch &lt; te</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    drow = epoch+1 : te;</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    Result.lspp.time(drow, :) = [];</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    Result.lspp.pos(drow, :)  = [];</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    Result.lspp.dtr(drow)  = [];</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    Result.lspp.res(drow, :) = [];</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    Result.lspp.prn.v(drow, :)  = [];</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    Result.lspp.prn.a(drow, :)  = [];</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    Result.lspp.prn.u(drow, :)  = [];</span></span></div></div><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre;"><span>    Result.lspp.satnum(drow, :) = [];</span></span></div></div><div class="inlineWrapper"><div  class = 'S4'><span style="white-space: pre;"><span style="color: rgb(0, 0, 255);">end</span></span></div></div></div></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+%% *Project 8.3*
+%% *初期設定*
+
+clear
+set_global;
+
+est_prm.orgxyz = [-3748111.7048; 3635877.3894; 3650437.2133];   % 日々の座標値
+est_prm.file.rovobs = './Data/GRJE302/03221120.18o';            % 観測データファイル
+est_prm.file.rovnav = {'./Data/GRJE302/03221120.18n'};          % 航法データファイル
+est_prm.stime  = '2018/04/22/00/00/00';                         % 開始時刻
+est_prm.etime  = '2018/04/22/00/04/30';                         % 終了時刻
+est_prm.reject.G = [29 31 32];                                  % 除外対象の衛星
+
+orgxyz = est_prm.orgxyz;                                        % ENU原点をセット
+rejG = est_prm.reject.G;                                        % 除外するGPS衛星をセット
+[Eph, Ion, put, freq] = read_eph(est_prm);                      % エフェメリスを読み取り
+[fido, Head] = rinexo_hread3(est_prm.file.rovobs);              % ヘッダ部分を読み取り
+
+x = [0; 0; 0];                                                  % 初期値セット
+b = 0;
+
+if isempty(est_prm.stime)                                       % 開始時刻を設定
+    time_s = Head.firstObsTime;
+else
+    time_s = set_time_struct(est_prm.stime);
+end
+
+if isempty(est_prm.etime)                                       % 終了時刻を設定
+    time_e = Head.lastObsTime;
+else
+    time_e = set_time_struct(est_prm.etime);
+end
+%% 
+% 受信機時計誤差の処理に光速を用いるので，3行目を追加しました．その他はProject 8.2から変更ありません．
+%% 測位結果格納用の構造体を準備する
+
+% 結果格納用構造体準備
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+te = Head.totalEpoch;
+Result.lspp.time   = NaN(te, 9);
+Result.lspp.pos    = NaN(te, 9);
+Result.lspp.dtr    = NaN(te, 1);
+Result.lspp.res    = NaN(te, 32);
+Result.lspp.prn.v  = NaN(te, 32);
+Result.lspp.prn.a  = NaN(te, 32);
+Result.lspp.prn.u  = NaN(te, 32);
+Result.lspp.satnum = NaN(te, 3);
+%% 
+% Head.totalEpochは，rinexo_hread3でカウントしたエポック数です．
+% 
+% ここでは全エポック分の格納スペースを確保しています．不要な部分は演算終了時に削除します．
+%% *観測データの読み込みと測位演算をくり返し行う*
+% whileループ（無限ループ）で測位演算を繰り返します．
+
+epoch = 0;
+while 1                                                         % 無限ループ
+    Rnx = rinexo_dread3(fido, Head);                            % データを1エポック分読み取り
+
+    % end 判定
+    %REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+    if isempty(Rnx)                                             % エポックデータが読込まれなかった場合演算終了
+        break;
+    elseif tdiff(time_e, Rnx.time) < 0                          % エポック時刻(Rnx.time)が終了指定時刻(time_s)に到達したら演算終了
+        break;
+    end
+
+    %REPLACE_WITH_DASH_DASH- start 判定
+    %REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+    if tdiff(time_s, Rnx.time) > 0                              % エポック時刻(Rnx.time)が開始指定時刻(time_s)に到達したら演算開始
+        continue;
+    end
+
+    epoch = epoch + 1;
+
+    tut = Rnx.time.sow;                                         % エポック時刻(SOW)を格納
+    prn_v = Rnx.prn(Rnx.index.G);                               % 記録されている全GPS衛星prnを抽出
+    rho_v = Rnx.data.G.C1C;                                     % 使用するデータのみを抽出
+
+    [prn_a, rho_a, sat_xyz_a, sat_vel_a, dtsv_a] = sat_posG(Rnx.time, prn_v, Eph, rho_v, 1);
+
+    irejG = ismember(prn_a, rejG);                              % 除外衛星に対してtrue
+    iuG = ~irejG;                                               % 使用衛星に対してtrue
+    prn_u = prn_a(iuG);                                         % 使用衛星のデータを抽出
+    rho_u = rho_a(iuG);
+    sat_xyz_u = sat_xyz_a(:,iuG);
+    dtsv_u = dtsv_a(iuG);
+    
+    [x, b, res] = ppls_simple(sat_xyz_u, rho_u, dtsv_u, x, b, [], [], []);
+%% 
+% ここで1エポック分の測位演算が終了します．エポック数をカウントする変数epochを追加した以外はProject 8.2から変更ありません．
+% 
+% 次に測位結果，その他のデータを構造体Resultに格納します．
+
+    enu = xyz2enu(x, orgxyz);                                   % ENU座標
+    llh = xyz2llh(x).*[RAD2DEG; RAD2DEG; 1];                    % 測地座標
+    
+    % 測位結果格納
+    %REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+    Result.lspp.time(epoch, :) = [epoch Rnx.time.week Rnx.time.sow Rnx.time.ymdhms];
+    Result.lspp.pos(epoch, :)  = [x' llh' enu'];
+    Result.lspp.dtr(epoch, 1)  = b/CC;
+    Result.lspp.res(epoch, prn_u) = res';
+    Result.lspp.prn.v(epoch, prn_v)  =prn_v';
+    Result.lspp.prn.a(epoch, prn_a)  =prn_a';
+    Result.lspp.prn.u(epoch, prn_u)  =prn_u';
+    Result.lspp.satnum(epoch, :) = [length(prn_v) length(prn_a) length(prn_u)];
+%% 
+% 画面表示を行います．画面表示する内容はs1～s6の部分に分けて生成し，最後に結合してfprintfで表示しています．
+% 
+% global変数messageにはプログラムの各所（関数等）で判明したイベント（エフェメリスの有無や衛星の見え隠れなど）が文字列として格納されます．
+% 
+% ここでは特に使用しないのでエポック毎に初期化しています．
+
+    % 測位結果表示
+    %REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+    s1=sprintf("%7d | ",epoch);
+    s2=sprintf("%4d %02d %02d %02d:%02d:%06.3f | ",Rnx.time.ymdhms);
+    s3=sprintf("%10.4f %10.4f %10.4f | ", enu);
+    s4=sprintf("%2d | ",length(prn_u));
+    s5=sprintf("PRN: ");
+    s6=sprintf("%2d  ",sort(prn_u));
+    s=strcat(s1,s2,s3,s4,s5,s6);
+    message = '';
+    fprintf("%s\n", s);    
+%% 
+% ここで1エポック分の処理が完了します．
+
+
+end % end of [for: epoch]
+%% プログラム終了処理
+%% 
+% * 観測データファイルのクローズ
+% * 構造体Resultの余分に確保された部分の削除
+%% 
+% を行ってプログラムを終了します．
+
+fclose(fido);
+
+% Resultの余分を削除
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+if epoch < te
+    drow = epoch+1 : te;
+    Result.lspp.time(drow, :) = [];
+    Result.lspp.pos(drow, :)  = [];
+    Result.lspp.dtr(drow)  = [];
+    Result.lspp.res(drow, :) = [];
+    Result.lspp.prn.v(drow, :)  = [];
+    Result.lspp.prn.a(drow, :)  = [];
+    Result.lspp.prn.u(drow, :)  = [];
+    Result.lspp.satnum(drow, :) = [];
+end
+##### SOURCE END #####
+--></body></html>

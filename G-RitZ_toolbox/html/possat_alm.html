@@ -1,0 +1,223 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>possat_alm</title><meta name="generator" content="MATLAB 9.4"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2018-11-18"><meta name="DC.source" content="possat_alm.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><pre class="codeinput"><span class="keyword">function</span> sat = possat_alm(time, Alm)
+
+<span class="comment">% [Syntax]</span>
+<span class="comment">% sat = possat_alm(time, Alm)</span>
+<span class="comment">%</span>
+<span class="comment">% [Argin]</span>
+<span class="comment">% time  : &#26178;&#21051;&#65288;&#27083;&#36896;&#20307;&#65289;</span>
+<span class="comment">%</span>
+<span class="comment">% [Argout]</span>
+<span class="comment">% sat : &#34907;&#26143;&#24231;&#27161;&#12364;&#26684;&#32013;&#12373;&#12428;&#12383;&#27083;&#36896;&#20307;&#37197;&#21015;</span>
+<span class="comment">%</span>
+<span class="comment">% [Description]</span>
+<span class="comment">% &#12450;&#12523;&#12510;&#12490;&#12483;&#12463;&#12497;&#12521;&#12513;&#12540;&#12479;Alm&#12434;&#29992;&#12356;&#12390;&#65292;&#26178;&#21051;time&#12391;&#12398;&#34907;&#26143;&#24231;&#27161;&#12434;&#35336;&#31639;&#12375;&#12414;&#12377;&#65294;</span>
+
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+<span class="comment">% G-RitZ Ver. 0.1                                                               %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">% possat_alm.m                                                                  %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+
+Mu         = 3.986005e14;                              <span class="comment">% WGS-84 &#12398;&#22320;&#24515;&#37325;&#21147;&#23450;&#25968; [m^3s^{-2}]</span>
+Earth_rate = 7.2921151467e-5;                          <span class="comment">% WGS-84 &#25505;&#29992;&#22320;&#29699;&#22238;&#36578;&#35282;&#36895;&#24230; [rad/s]</span>
+PI         = 3.1415926535898;                          <span class="comment">% WGS-84 &#25505;&#29992;&#20870;&#21608;&#29575;</span>
+
+t = time.sow;                                          <span class="comment">% &#36913;&#31186;&#12434;t&#12395;&#12475;&#12483;&#12488;</span>
+ns = length(Alm);                                      <span class="comment">% &#34907;&#26143;&#25968;&#12434;&#21462;&#24471;</span>
+sat.prn = [Alm.id];                                    <span class="comment">% prn&#26684;&#32013;</span>
+
+<span class="keyword">for</span> i = 1 : ns
+    a = Alm(i).sqrta * Alm(i).sqrta;                   <span class="comment">% 2. &#36556;&#36947;&#38263;&#21322;&#24452;&#12434;&#35336;&#31639;</span>
+    n = sqrt(Mu/a^3);                                  <span class="comment">% 3. &#24179;&#22343;&#36939;&#21205;&#12434;&#27714;&#12417;&#12427;</span>
+
+    t_toa = t - Alm(i).toa;                            <span class="comment">% t-(t_oe)&#12434;&#35336;&#31639;</span>
+    <span class="keyword">if</span> ( t_toa &gt; 302400)
+        t_toa = t_toa - 604800;
+    <span class="keyword">elseif</span> (t_toa &lt; -302400)
+        t_toa = t_toa + 604800;
+    <span class="keyword">end</span>
+
+    M = Alm(i).M0 + n*t_toa;                           <span class="comment">% 4. &#24179;&#22343;&#36817;&#28857;&#35282;M&#12434;&#27714;&#12417;&#12427;</span>
+
+    E = M;
+    <span class="keyword">for</span> j = 1 : 10                                     <span class="comment">% 5. &#12465;&#12503;&#12521;&#12540;&#26041;&#31243;&#24335;&#12434;&#35299;&#12367;</span>
+        E_old = E;
+        E = E - (M - E + Alm(i).e*sin(E)) / (Alm(i).e*cos(E) - 1);
+        <span class="keyword">if</span> abs(E - E_old) &lt; 1e-14
+            <span class="keyword">break</span>;
+        <span class="keyword">end</span>
+    <span class="keyword">end</span>
+
+    <span class="comment">% 6. &#30495;&#36817;&#28857;&#35282;&#12434;&#35336;&#31639;</span>
+    nu = atan2(sqrt(1-Alm(i).e*Alm(i).e)*sin(E), cos(E)-Alm(i).e);
+
+    <span class="comment">% 8. &#32239;&#24230;&#24341;&#25968;&#65292;&#36556;&#36947;&#21322;&#24452;&#65292;&#36556;&#36947;&#20670;&#26012;&#35282;&#12434;&#27714;&#12417;&#12427;</span>
+    Phi = nu + Alm(i).omega;                           <span class="comment">% &#32239;&#24230;&#24341;&#25968;&#12434;&#35336;&#31639;</span>
+    r = a*(1-Alm(i).e*cos(E));                         <span class="comment">% &#36556;&#36947;&#21322;&#24452;&#12434;&#35336;&#31639;</span>
+    I = 0.3*PI + Alm(i).deltai;                        <span class="comment">% &#36556;&#36947;&#20670;&#26012;&#35282;&#12434;&#35336;&#31639;</span>
+    I = Alm(i).deltai;                                 <span class="comment">% &#36556;&#36947;&#20670;&#26012;&#35282;&#12434;&#35336;&#31639;</span>
+
+    <span class="comment">% 9. &#26119;&#20132;&#28857;&#32076;&#24230;&#12434;&#27714;&#12417;&#12427;</span>
+    Omegal = Alm(i).Omega0 + (Alm(i).Omegadot - Earth_rate)*t_toa - Earth_rate*Alm(i).toa;
+    Omegal = rem(Omegal+2*PI,2*PI);
+
+    <span class="comment">% 10. &#36556;&#38754;&#20869;&#12391;&#12398;&#30452;&#20132;&#24231;&#27161;&#12434;&#35336;&#31639;</span>
+    xI = r*cos(Phi);
+    yI = r*sin(Phi);
+
+    <span class="comment">% 11. WGS-84&#31995;&#12391;&#12398;&#24231;&#27161;&#12434;&#35336;&#31639;</span>
+    satxyz(1,1) = xI*cos(Omegal) - yI*cos(I)*sin(Omegal);
+    satxyz(2,1) = xI*sin(Omegal) + yI*cos(I)*cos(Omegal);
+    satxyz(3,1) = yI*sin(I);
+
+    sat.pos(:,i) = satxyz;
+<span class="keyword">end</span>
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2018a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+function sat = possat_alm(time, Alm)
+
+% [Syntax]
+% sat = possat_alm(time, Alm)
+%
+% [Argin]
+% time  : 時刻（構造体）
+% 
+% [Argout]
+% sat : 衛星座標が格納された構造体配列
+%
+% [Description]
+% アルマナックパラメータAlmを用いて，時刻timeでの衛星座標を計算します．
+
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+% G-RitZ Ver. 0.1                                                               %
+%                                                                               %
+% possat_alm.m                                                                  %
+%                                                                               %
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+
+Mu         = 3.986005e14;                              % WGS-84 の地心重力定数 [m^3s^{-2}]
+Earth_rate = 7.2921151467e-5;                          % WGS-84 採用地球回転角速度 [rad/s]
+PI         = 3.1415926535898;                          % WGS-84 採用円周率
+
+t = time.sow;                                          % 週秒をtにセット
+ns = length(Alm);                                      % 衛星数を取得
+sat.prn = [Alm.id];                                    % prn格納
+
+for i = 1 : ns
+    a = Alm(i).sqrta * Alm(i).sqrta;                   % 2. 軌道長半径を計算
+    n = sqrt(Mu/a^3);                                  % 3. 平均運動を求める
+
+    t_toa = t - Alm(i).toa;                            % t-(t_oe)を計算
+    if ( t_toa > 302400)
+        t_toa = t_toa - 604800;
+    elseif (t_toa < -302400)
+        t_toa = t_toa + 604800;
+    end
+
+    M = Alm(i).M0 + n*t_toa;                           % 4. 平均近点角Mを求める
+
+    E = M;
+    for j = 1 : 10                                     % 5. ケプラー方程式を解く
+        E_old = E;
+        E = E - (M - E + Alm(i).e*sin(E)) / (Alm(i).e*cos(E) - 1);
+        if abs(E - E_old) < 1e-14
+            break;
+        end
+    end
+
+    % 6. 真近点角を計算
+    nu = atan2(sqrt(1-Alm(i).e*Alm(i).e)*sin(E), cos(E)-Alm(i).e);
+
+    % 8. 緯度引数，軌道半径，軌道傾斜角を求める
+    Phi = nu + Alm(i).omega;                           % 緯度引数を計算
+    r = a*(1-Alm(i).e*cos(E));                         % 軌道半径を計算
+    I = 0.3*PI + Alm(i).deltai;                        % 軌道傾斜角を計算
+    I = Alm(i).deltai;                                 % 軌道傾斜角を計算
+
+    % 9. 昇交点経度を求める
+    Omegal = Alm(i).Omega0 + (Alm(i).Omegadot - Earth_rate)*t_toa - Earth_rate*Alm(i).toa;
+    Omegal = rem(Omegal+2*PI,2*PI);
+
+    % 10. 軌面内での直交座標を計算
+    xI = r*cos(Phi);
+    yI = r*sin(Phi);
+
+    % 11. WGS-84系での座標を計算
+    satxyz(1,1) = xI*cos(Omegal) - yI*cos(I)*sin(Omegal);
+    satxyz(2,1) = xI*sin(Omegal) + yI*cos(I)*cos(Omegal);
+    satxyz(3,1) = yI*sin(I);
+    
+    sat.pos(:,i) = satxyz;
+end
+
+##### SOURCE END #####
+--></body></html>

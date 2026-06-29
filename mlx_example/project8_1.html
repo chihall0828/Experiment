@@ -1,0 +1,106 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB R2019a"><title>Project 8.1</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.7999992370605px; min-height: 0px; white-space: pre-wrap; color: rgb(213, 80, 0); font-family: Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: normal; text-align: left;  }
+.S1 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 20px; min-height: 0px; white-space: pre-wrap; color: rgb(60, 60, 60); font-family: Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: bold; text-align: left;  }
+.S2 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(0, 0, 0); font-family: Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: normal; text-align: left;  }
+.S3 { margin: 10px 0px 20px; padding-left: 0px; font-family: Helvetica, Arial, sans-serif; font-size: 14px;  }
+.S4 { margin-left: 56px; line-height: 21px; min-height: 0px; text-align: left; white-space: pre-wrap;  }
+.CodeBlock { background-color: #F7F7F7; margin: 10px 0 10px 0;}
+.S5 { border-left: 0.833333313465118px solid rgb(233, 233, 233); border-right: 0.833333313465118px solid rgb(233, 233, 233); border-top: 0.833333313465118px solid rgb(233, 233, 233); border-bottom: 0px none rgb(0, 0, 0); border-radius: 4px 4px 0px 0px; padding: 6px 45px 0px 13px; line-height: 17.2339992523193px; min-height: 18px; white-space: nowrap; color: rgb(0, 0, 0); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 14px;  }
+.S6 { border-left: 0.833333313465118px solid rgb(233, 233, 233); border-right: 0.833333313465118px solid rgb(233, 233, 233); border-top: 0px none rgb(0, 0, 0); border-bottom: 0px none rgb(0, 0, 0); border-radius: 0px; padding: 0px 45px 0px 13px; line-height: 17.2339992523193px; min-height: 18px; white-space: nowrap; color: rgb(0, 0, 0); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 14px;  }
+.S7 { border-left: 0.833333313465118px solid rgb(233, 233, 233); border-right: 0.833333313465118px solid rgb(233, 233, 233); border-top: 0px none rgb(0, 0, 0); border-bottom: 0.833333313465118px solid rgb(233, 233, 233); border-radius: 0px 0px 4px 4px; padding: 0px 45px 4px 13px; line-height: 17.2339992523193px; min-height: 18px; white-space: nowrap; color: rgb(0, 0, 0); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 14px;  }
+.S8 { margin: 10px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(0, 0, 0); font-family: Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: normal; text-align: left;  }
+.S9 { border-left: 0.833333313465118px solid rgb(233, 233, 233); border-right: 0.833333313465118px solid rgb(233, 233, 233); border-top: 0.833333313465118px solid rgb(233, 233, 233); border-bottom: 0.833333313465118px solid rgb(233, 233, 233); border-radius: 4px; padding: 6px 45px 4px 13px; line-height: 17.2339992523193px; min-height: 18px; white-space: nowrap; color: rgb(0, 0, 0); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 14px;  }
+.S10 { border-left: 0.833333313465118px solid rgb(233, 233, 233); border-right: 0.833333313465118px solid rgb(233, 233, 233); border-top: 0px none rgb(0, 0, 0); border-bottom: 0.833333313465118px solid rgb(233, 233, 233); border-radius: 0px; padding: 0px 45px 4px 13px; line-height: 17.2339992523193px; min-height: 18px; white-space: nowrap; color: rgb(0, 0, 0); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 14px;  }
+.S11 { color: rgb(64, 64, 64); padding: 10px 0px 6px 17px; background: rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box; font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 14px; overflow-x: hidden; line-height: 17.2339992523193px;  }
+.embeddedOutputsErrorElement {min-height: 18px; max-height: 250px; overflow: auto;}
+.embeddedOutputsErrorElement.inlineElement {}
+.embeddedOutputsErrorElement.rightPaneElement {}
+.embeddedOutputsWarningElement{min-height: 18px; max-height: 250px; overflow: auto;}
+.embeddedOutputsWarningElement.inlineElement {}
+.embeddedOutputsWarningElement.rightPaneElement {}
+.diagnosticMessage-wrapper {font-family: Menlo, Monaco, Consolas, "Courier New", monospace; font-size: 12px;}
+.diagnosticMessage-wrapper.diagnosticMessage-warningType {color: rgb(255,100,0);}
+.diagnosticMessage-wrapper.diagnosticMessage-warningType a {color: rgb(255,100,0); text-decoration: underline;}
+.diagnosticMessage-wrapper.diagnosticMessage-errorType {color: rgb(230,0,0);}
+.diagnosticMessage-wrapper.diagnosticMessage-errorType a {color: rgb(230,0,0); text-decoration: underline;}
+.diagnosticMessage-wrapper .diagnosticMessage-messagePart {white-space: pre-wrap;}
+.diagnosticMessage-wrapper .diagnosticMessage-stackPart {white-space: pre;}
+.embeddedOutputsTextElement,.embeddedOutputsVariableStringElement {white-space: pre; word-wrap: initial; min-height: 18px; max-height: 250px; overflow: auto;}
+.textElement,.rtcDataTipElement .textElement {padding-top: 3px;}
+.embeddedOutputsTextElement.inlineElement,.embeddedOutputsVariableStringElement.inlineElement {}
+.inlineElement .textElement {}
+.embeddedOutputsTextElement.rightPaneElement,.embeddedOutputsVariableStringElement.rightPaneElement {min-height: 16px;}
+.rightPaneElement .textElement {padding-top: 2px; padding-left: 9px;}</style></head><body><div class = rtcContent><h1  class = 'S0'><span style=' font-weight: bold; text-decoration: underline;'>Project 8.1</span></h1><h2  class = 'S1'><span style=' font-weight: bold; text-decoration: underline;'>初期設定</span></h2><div  class = 'S2'><span>初期設定として以下の作業を行います．</span></div><ol  class = 'S3'><li  class = 'S4'><span>メモリのクリア</span></li><li  class = 'S4'><span>グローバル変数の設定</span></li><li  class = 'S4'><span>日々の座標値（真値）のセット</span></li><li  class = 'S4'><span>データファイルの指定</span></li><li  class = 'S4'><span>エフェメリスの読み取り</span></li><li  class = 'S4'><span>観測データファイルのヘッダ部読み取り</span></li><li  class = 'S4'><span>初期推定値のセット</span></li></ol><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S5'><span style="white-space: pre;"><span>clear</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre;"><span>set_global;</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre;"><span>est_prm.orgxyz = [-3748111.7048; 3635877.3894; 3650437.2133];   </span><span style="color: rgb(34, 139, 34);">% 日々の座標値をセット</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre;"><span>est_prm.file.rovobs = </span><span style="color: rgb(160, 32, 240);">'./Data/GRJE302/03221120.18o'</span><span>;            </span><span style="color: rgb(34, 139, 34);">% 観測データファイル</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre;"><span>est_prm.file.rovnav = {</span><span style="color: rgb(160, 32, 240);">'./Data/GRJE302/03221120.18n'</span><span>};          </span><span style="color: rgb(34, 139, 34);">% 航法データファイル</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre;"><span>orgxyz = est_prm.orgxyz;                                        </span><span style="color: rgb(34, 139, 34);">% ENU原点をセット</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre;"><span>[Eph, Ion, put, freq] = read_eph(est_prm);                      </span><span style="color: rgb(34, 139, 34);">% エフェメリスを読み取り</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre;"><span>[fido, Head] = rinexo_hread3(est_prm.file.rovobs);              </span><span style="color: rgb(34, 139, 34);">% ヘッダ部分を読み取り</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre;"><span>x = [0; 0; 0];                                                  </span><span style="color: rgb(34, 139, 34);">% 初期値セット</span></span></div></div><div class="inlineWrapper"><div  class = 'S7'><span style="white-space: pre;"><span>b = 0;</span></span></div></div></div><div  class = 'S8'><span>プログラムの動作を決める設定値などは段々と増えてくるので，プログラムと切り離すことのできるファイル名や座標値の設定は，構造体est_prmにまとめるようにしています．</span></div><h2  class = 'S1'><span style=' font-weight: bold; text-decoration: underline;'>観測データの読み込みと測位演算をくり返し行う</span></h2><div  class = 'S2'><span>forル</span><span>ープ（カ</span><span>ウンタ：epoch）で測位演算を10エポック繰り返します．</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre;"><span style="color: rgb(0, 0, 255);">for </span><span>epoch = 1 : 10                                              </span><span style="color: rgb(34, 139, 34);">% 10エポック分ループ</span></span></div></div></div><div  class = 'S8'><span>        データの読み込み，GPS衛星の抽出を行います．</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S5'><span style="white-space: pre;"><span>    Rnx = rinexo_dread3(fido, Head);                            </span><span style="color: rgb(34, 139, 34);">% データを1エポック分読み取り</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre;"><span>    tut = Rnx.time.sow;                                         </span><span style="color: rgb(34, 139, 34);">% エポック時刻(SOW)を格納</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre;"><span>    prn_v = Rnx.prn(Rnx.index.G);                               </span><span style="color: rgb(34, 139, 34);">% 記録されている全GPS衛星prnを抽出</span></span></div></div><div class="inlineWrapper"><div  class = 'S7'><span style="white-space: pre;"><span>    rho_v = Rnx.data.G.C1C;                                     </span><span style="color: rgb(34, 139, 34);">% 使用するデータのみを抽出</span></span></div></div></div><div  class = 'S8'><span>        衛星座標をsat_posGを用いて求めます．L1CAコード擬似距離の測位なのでgtgd=1を使用します．</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre;"><span>    [prn_a, rho_a, sat_xyz_a, sat_vel_a, dtsv_a] = sat_posG(Rnx.time, prn_v, Eph, rho_v, 1);</span></span></div></div></div><div  class = 'S8'><span>        ppls_simpleを用いて測位演算を行います．電離層遅延補正，対流圏遅延補正，重み付けは行いません．</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre;"><span>    [x, b, res] = ppls_simple(sat_xyz_a, rho_a, dtsv_a, x, b, [], [], []);</span></span></div></div></div><div  class = 'S8'><span>        ここで1エポック分の測位演算が終了します．</span></div><div  class = 'S2'><span>        得られた測位結果をENU座標に変換し，エポック時刻，使用衛星数とともに表示します．</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S5'><span style="white-space: pre;"><span>    err_ENU = xyz2enu(x, orgxyz);                                </span><span style="color: rgb(34, 139, 34);">% ENU誤差</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre;"><span>    fprintf(</span><span style="color: rgb(160, 32, 240);">'%4d %2d %2d %2d %2d %6.3f    E: %8.4f,    N: %8.4f,    U: %8.4f,    sat. num: %3d\n'</span><span>, </span><span style="color: rgb(0, 0, 255);">...</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre;"><span>        Rnx.time.ymdhms(1), Rnx.time.ymdhms(2:5), Rnx.time.ymdhms(6), </span><span style="color: rgb(0, 0, 255);">...</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre;"><span>        err_ENU(1), err_ENU(2), err_ENU(3), length(prn_a));</span></span></div></div><div class="inlineWrapper outputs"><div  class = 'S10'><span style="white-space: pre;"><span style="color: rgb(0, 0, 255);">end </span><span style="color: rgb(34, 139, 34);">% end of [for: epoch]</span></span></div><div  class = 'S11'><div class="inlineElement eoOutputWrapper embeddedOutputsTextElement" uid="446C697D" data-scroll-top="null" data-scroll-left="null" data-testid="output_0" data-width="825" data-height="145" data-hashorizontaloverflow="false" style="width: 855.020835876465px; max-height: 261px;"><div class="textElement">2018  4 22  0  0  0.000    E:  -1.1238,    N:   2.0734,    U:  10.8539,    sat. num:   8
+2018  4 22  0  0 30.000    E:  -1.2387,    N:   2.2772,    U:  10.7553,    sat. num:   8
+2018  4 22  0  1  0.000    E:  -1.1260,    N:   1.8183,    U:  10.7238,    sat. num:   8
+2018  4 22  0  1 30.000    E:  -1.0441,    N:   1.9421,    U:  10.5285,    sat. num:   8
+2018  4 22  0  2  0.000    E:  -1.0413,    N:   2.1998,    U:  10.2299,    sat. num:   8
+2018  4 22  0  2 30.000    E:  -1.1890,    N:   2.0910,    U:  10.2500,    sat. num:   8
+2018  4 22  0  3  0.000    E:  -1.3197,    N:   2.2377,    U:  10.6749,    sat. num:   8
+2018  4 22  0  3 30.000    E:  -1.3704,    N:   2.4415,    U:   9.7816,    sat. num:   8
+2018  4 22  0  4  0.000    E:  -0.9786,    N:   1.5603,    U:   9.4895,    sat. num:   8
+2018  4 22  0  4 30.000    E:  -1.3672,    N:   1.7387,    U:   9.5693,    sat. num:   8</div></div></div></div></div><h2  class = 'S1'><span style=' text-decoration: underline;'>プログラム終了処理</span></h2><div  class = 'S2'><span>観測データファイルをクローズしてプログラムを終了します．</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre;"><span>fclose(fido);</span></span></div></div></div></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+%% *Project 8.1*
+%% *初期設定*
+% 初期設定として以下の作業を行います．
+%% 
+% # メモリのクリア
+% # グローバル変数の設定
+% # 日々の座標値（真値）のセット
+% # データファイルの指定
+% # エフェメリスの読み取り
+% # 観測データファイルのヘッダ部読み取り
+% # 初期推定値のセット
+
+clear
+set_global;
+est_prm.orgxyz = [-3748111.7048; 3635877.3894; 3650437.2133];   % 日々の座標値をセット
+est_prm.file.rovobs = './Data/GRJE302/03221120.18o';            % 観測データファイル
+est_prm.file.rovnav = {'./Data/GRJE302/03221120.18n'};          % 航法データファイル
+
+orgxyz = est_prm.orgxyz;                                        % ENU原点をセット
+[Eph, Ion, put, freq] = read_eph(est_prm);                      % エフェメリスを読み取り
+[fido, Head] = rinexo_hread3(est_prm.file.rovobs);              % ヘッダ部分を読み取り
+
+x = [0; 0; 0];                                                  % 初期値セット
+b = 0;
+%% 
+% プログラムの動作を決める設定値などは段々と増えてくるので，プログラムと切り離すことのできるファイル名や座標値の設定は，構造体est_prmにまとめるようにしています．
+%% *観測データの読み込みと測位演算をくり返し行う*
+% forループ（カウンタ：epoch）で測位演算を10エポック繰り返します．
+
+for epoch = 1 : 10                                              % 10エポック分ループ
+%% 
+% データの読み込み，GPS衛星の抽出を行います．
+
+    Rnx = rinexo_dread3(fido, Head);                            % データを1エポック分読み取り
+    tut = Rnx.time.sow;                                         % エポック時刻(SOW)を格納
+    prn_v = Rnx.prn(Rnx.index.G);                               % 記録されている全GPS衛星prnを抽出
+    rho_v = Rnx.data.G.C1C;                                     % 使用するデータのみを抽出
+%% 
+% 衛星座標をsat_posGを用いて求めます．L1CAコード擬似距離の測位なのでgtgd=1を使用します．
+
+    [prn_a, rho_a, sat_xyz_a, sat_vel_a, dtsv_a] = sat_posG(Rnx.time, prn_v, Eph, rho_v, 1);
+%% 
+% ppls_simpleを用いて測位演算を行います．電離層遅延補正，対流圏遅延補正，重み付けは行いません．
+
+    [x, b, res] = ppls_simple(sat_xyz_a, rho_a, dtsv_a, x, b, [], [], []);
+%% 
+% ここで1エポック分の測位演算が終了します．
+% 
+% 得られた測位結果をENU座標に変換し，エポック時刻，使用衛星数とともに表示します．
+
+    err_ENU = xyz2enu(x, orgxyz);                                % ENU誤差
+    fprintf('%4d %2d %2d %2d %2d %6.3f    E: %8.4f,    N: %8.4f,    U: %8.4f,    sat. num: %3d\n', ...
+        Rnx.time.ymdhms(1), Rnx.time.ymdhms(2:5), Rnx.time.ymdhms(6), ...
+        err_ENU(1), err_ENU(2), err_ENU(3), length(prn_a));
+end % end of [for: epoch]
+%% プログラム終了処理
+% 観測データファイルをクローズしてプログラムを終了します．
+
+fclose(fido);
+##### SOURCE END #####
+--></body></html>

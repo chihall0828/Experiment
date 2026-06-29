@@ -1,0 +1,544 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>rinexo_hread3</title><meta name="generator" content="MATLAB 9.6"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2019-07-16"><meta name="DC.source" content="rinexo_hread3.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><pre class="codeinput"><span class="keyword">function</span> [fido, Head] = rinexo_hread3(obs_file)
+
+<span class="comment">% [Syntax]</span>
+<span class="comment">% Head = rinexo_hread3(fid)</span>
+<span class="comment">%</span>
+<span class="comment">% [Argin]</span>
+<span class="comment">% obs_file: RINEX&#35251;&#28204;&#12487;&#12540;&#12479;&#12501;&#12449;&#12452;&#12523;&#21517;</span>
+<span class="comment">%</span>
+<span class="comment">% [Argout]</span>
+<span class="comment">% fido: &#12487;&#12540;&#12479;&#12501;&#12449;&#12452;&#12523;&#12398;&#12501;&#12449;&#12452;&#12523;&#35672;&#21029;&#23376;</span>
+<span class="comment">% Head: &#12504;&#12483;&#12480;&#24773;&#22577;&#12364;&#26684;&#32013;&#12373;&#12428;&#12383;&#27083;&#36896;&#20307;</span>
+<span class="comment">%</span>
+<span class="comment">% [Description]</span>
+<span class="comment">% est_prm.rovobs&#12391;&#25351;&#23450;&#12373;&#12428;&#12427;RINEX&#35251;&#28204;&#12487;&#12540;&#12479;&#12501;&#12449;&#12452;&#12523;&#12434;&#12458;&#12540;&#12503;&#12531;&#12375;&#65292;&#12504;&#12483;&#12480;&#24773;&#22577;&#12434;&#35501;&#12415;&#21462;&#12426;&#65292;</span>
+<span class="comment">% &#12501;&#12449;&#12452;&#12523;&#35672;&#21029;&#23376;fido&#12392;&#12504;&#12483;&#12480;&#24773;&#22577;&#12364;&#26684;&#32013;&#12373;&#12428;&#12383;&#27083;&#36896;&#20307;Head&#12434;&#36820;&#12375;&#12414;&#12377;</span>
+
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+<span class="comment">% G-RitZ Ver. 0.1                                                               %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">% rinexo_hread3.m                                                               %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+
+<span class="comment">%--- &#26684;&#32013;&#29992;&#27083;&#36896;&#20307;&#28310;&#20633;</span>
+<span class="comment">%--------------------------------------------</span>
+Head = struct(<span class="string">'Version'</span>,   [], <span class="string">'Markername'</span>, [], <span class="string">'rec_type'</span>, [], <span class="keyword">...</span>
+              <span class="string">'ant_no'</span>,    [], <span class="string">'ant_type'</span>,   [], <span class="string">'app_xyz'</span>,  [], <span class="keyword">...</span>
+              <span class="string">'ant_delta'</span>, [], <span class="keyword">...</span>
+              <span class="string">'no_obs'</span>, struct(<span class="string">'G'</span>, 0, <span class="string">'R'</span>, 0, <span class="string">'E'</span>, 0, <span class="string">'J'</span>, 0, <span class="keyword">...</span>
+                               <span class="string">'C'</span>, 0, <span class="string">'I'</span>,0, <span class="string">'S'</span>,0), <span class="keyword">...</span>
+              <span class="string">'types'</span>,  struct(<span class="string">'G'</span>, [], <span class="string">'R'</span>, [], <span class="string">'E'</span>, [], <span class="string">'J'</span>, [], <span class="keyword">...</span>
+                               <span class="string">'C'</span>, [], <span class="string">'I'</span>, [], <span class="string">'S'</span>, []), <span class="keyword">...</span>
+              <span class="string">'dt'</span>,        [], <span class="string">'tofo'</span>,       [], <span class="string">'tolo'</span>,     [], <span class="keyword">...</span>
+              <span class="string">'phase'</span>,     [], <span class="keyword">...</span>
+              <span class="string">'glo'</span>,    struct(<span class="string">'slot'</span>,    [], <span class="string">'C1C_cpb'</span>, [], <span class="string">'C1P_cpb'</span>, [], <span class="keyword">...</span>
+                               <span class="string">'C2C_cpb'</span>, [], <span class="string">'C2P_cpb'</span>, []), <span class="keyword">...</span>
+              <span class="string">'leap'</span>, [], <span class="keyword">...</span>
+              <span class="string">'firstObsTime'</span>, [], <span class="string">'lastObsTime'</span>, [], <span class="string">'totalEpoch'</span>, []);
+
+
+<span class="comment">%--- &#35251;&#28204;&#12487;&#12540;&#12479;&#12501;&#12449;&#12452;&#12523;&#12398;&#12458;&#12540;&#12503;&#12531;</span>
+<span class="comment">%--------------------------------------------</span>
+fido = fopen(obs_file,<span class="string">'rt'</span>);
+<span class="keyword">if</span> fido == -1
+    warning(<span class="string">'OBS file (%s) &#12434;&#12458;&#12540;&#12503;&#12531;&#12391;&#12365;&#12414;&#12379;&#12435;.'</span>, obs_file);
+    <span class="keyword">return</span>;
+<span class="keyword">end</span>
+
+<span class="comment">%--- &#12504;&#12483;&#12480;&#35501;&#12415;&#36796;&#12415;</span>
+<span class="comment">%--------------------------------------------</span>
+no_obs = [];
+
+<span class="keyword">while</span> ~feof(fido)
+    temp = fgetl(fido);
+    hlabel = deblank(temp(61:end));                                         <span class="comment">% &#12504;&#12483;&#12480;&#12521;&#12505;&#12523;&#12395;&#12424;&#12427;&#22580;&#21512;&#20998;&#12369;&#12434;&#34892;&#12358;</span>
+    <span class="keyword">if</span> strcmp(hlabel, <span class="string">'END OF HEADER'</span>)
+        <span class="keyword">break</span>;
+    <span class="keyword">end</span>
+    <span class="keyword">switch</span> hlabel
+        <span class="keyword">case</span> <span class="string">'RINEX VERSION / TYPE'</span>
+            Head.Version = sscanf(temp(1:9),<span class="string">'%f'</span>);
+        <span class="keyword">case</span> <span class="string">'MARKER NAME'</span>
+            Head.Markername = strtrim(temp(1:60));
+        <span class="keyword">case</span> <span class="string">'REC # / TYPE / VERS'</span>
+            Head.rec_type = strtrim(temp(21:40));
+        <span class="keyword">case</span> <span class="string">'ANT # / TYPE'</span>
+            Head.ant_no = strtrim(temp(1:20));
+            Head.ant_type = strtrim(temp(21:40));
+        <span class="keyword">case</span> <span class="string">'APPROX POSITION XYZ'</span>
+            Head.app_xyz = sscanf(temp(1:42),<span class="string">'%f%f%f'</span>);
+        <span class="keyword">case</span> <span class="string">'ANTENNA: DELTA H/E/N'</span>
+            Head.ant_delta = sscanf(temp(1:42),<span class="string">'%f%f%f'</span>);
+        <span class="keyword">case</span> <span class="string">'SYS / # / OBS TYPES'</span>                                          <span class="comment">% ver.3&#31995;&#12398;&#12504;&#12483;&#12480;&#12521;&#12505;&#12523;</span>
+            sid = strtrim(temp(1));                                         <span class="comment">% sid: sat sys id (ex. G, R, E,....)</span>
+            no_obs = sscanf(temp(5:7),<span class="string">'%f'</span>);
+            types = <span class="string">''</span>;
+            types = strcat(types,strrep(temp(8:60),<span class="string">' '</span>,<span class="string">''</span>));
+            <span class="keyword">for</span> i = 1 : floor(no_obs / 13)
+                temp = fgetl(fido);
+                types = strcat(types,strrep(temp(8:60),<span class="string">' '</span>,<span class="string">''</span>));
+            <span class="keyword">end</span>
+            Head.no_obs.(sid) = no_obs;                                     <span class="comment">% ex.: Head.no_obs.G,R,E....&#12395;&#35251;&#28204;&#12479;&#12452;&#12503;&#12398;&#25968;&#12434;&#20837;&#12428;&#12427;</span>
+            <span class="keyword">for</span> i = 1 : no_obs
+                Head.types.(sid){i} = types(3*i-2:3*i);                     <span class="comment">% ex.: Head.types.G,R,E...&#12395;C1C&#31561;&#12434;&#20837;&#12428;&#12427;</span>
+            <span class="keyword">end</span>
+        <span class="keyword">case</span> <span class="string">'# / TYPES OF OBSERV'</span>                                          <span class="comment">% ver.2&#31995;&#12398;&#12415;&#12398;&#12504;&#12483;&#12480;&#12521;&#12505;&#12523;</span>
+            <span class="keyword">if</span> isempty(no_obs)
+                no_obs = sscanf(temp(1:6),<span class="string">'%f'</span>);
+                types = <span class="string">''</span>;
+            <span class="keyword">end</span>
+            types = strcat(types,strrep(temp(11:60),<span class="string">' '</span>,<span class="string">''</span>));
+        <span class="keyword">case</span> <span class="string">'TIME OF FIRST OBS'</span>                                            <span class="comment">% TIME OF FIRST OBS &#12398;&#26684;&#32013;</span>
+            dtime = sscanf(temp(1:43),<span class="string">'%6f%6f%6f%6f%6f%13f'</span>)';
+            <span class="keyword">if</span> dtime(1) &lt; 80
+                dtime(1) = dtime(1) + 2000;
+            <span class="keyword">end</span>
+            Head.tofo = set_time_struct(dtime);
+        <span class="keyword">case</span> <span class="string">'TIME OF LAST OBS'</span>                                             <span class="comment">% TIME OF LAST OBS &#12398;&#26684;&#32013;</span>
+            dtime = sscanf(temp(1:43),<span class="string">'%6f%6f%6f%6f%6f%13f'</span>)';
+            <span class="keyword">if</span> dtime(1) &lt; 80
+                dtime(1) = dtime(1) + 2000;
+            <span class="keyword">end</span>
+            Head.tolo = set_time_struct(dtime);
+        <span class="keyword">case</span> <span class="string">'SYS / PHASE SHIFT'</span>                                            <span class="comment">% &#25644;&#36865;&#27874;&#12471;&#12501;&#12488;&#12398;&#26684;&#32013;</span>
+            sid = strtrim(temp(1));
+            obs_code = strtrim(temp(3:5));
+            cor_app = sscanf(temp(6:14),<span class="string">'%f'</span>);
+            <span class="keyword">if</span> ~isempty(sid) &amp;&amp; ~isempty(obs_code)
+                Head.phase.(sid).(obs_code) = cor_app;                      <span class="comment">% Head.phase.(&#12471;&#12473;&#12486;&#12512;&#21517; + &#35251;&#28204;&#37327;&#21517;) &#12395; Phase shift &#12398;&#20516;&#12434;&#26684;&#32013;</span>
+            <span class="keyword">end</span>
+        <span class="keyword">case</span> <span class="string">'GLONASS SLOT / FRQ #'</span>
+            no_slo = sscanf(temp(1:3),<span class="string">'%f'</span>);
+            sl = 0;
+            g = 1;
+            <span class="keyword">for</span> i = 1 : no_slo
+                Head.glo.slot(1,g) = sscanf(temp(6+sl*7:7+sl*7),<span class="string">'%d'</span>);
+                Head.glo.slot(2,g) = sscanf(temp(9+sl*7:10+sl*7),<span class="string">'%d'</span>);
+
+                g = g + 1;
+                sl = sl + 1;
+                <span class="keyword">if</span> rem(i,8) == 0 &amp;&amp; i ~= no_slo
+                    temp = fgetl(fido);
+                    sl = 0;
+                <span class="keyword">end</span>
+            <span class="keyword">end</span>
+        <span class="keyword">case</span> <span class="string">'GLONASS COD/PHS/BIS'</span>
+            Head.glo.C1C_cpb = sscanf(temp(6:13),<span class="string">'%f'</span>);
+            Head.glo.C1P_cpb = sscanf(temp(19:26),<span class="string">'%f'</span>);
+            Head.glo.C2C_cpb = sscanf(temp(32:39),<span class="string">'%f'</span>);
+            Head.glo.C2P_cpb = sscanf(temp(45:52),<span class="string">'%f'</span>);
+        <span class="keyword">case</span> <span class="string">'INTERVAL'</span>
+            Head.dt = sscanf(temp(1:10),<span class="string">'%f'</span>);
+        <span class="keyword">case</span> <span class="string">'LEAP SECONDS'</span>
+            Head.leap = sscanf(temp(1:10),<span class="string">'%f'</span>);
+        <span class="keyword">otherwise</span>
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="keyword">if</span> fix(Head.Version) == 2                                                   <span class="comment">% ver2&#31995;&#12391;&#12399;&#12504;&#12483;&#12480;&#24773;&#22577;&#12363;&#12425;&#12471;&#12473;&#12486;&#12512;&#27598;&#12395;&#12487;&#12540;&#12479;&#25968;&#12434;&#29305;&#23450;&#12391;&#12365;&#12394;&#12356;</span>
+    allsys = {<span class="string">'G'</span>, <span class="string">'R'</span>, <span class="string">'E'</span>, <span class="string">'S'</span>, <span class="string">'J'</span>, <span class="string">'C'</span>, <span class="string">'I'</span>};                           <span class="comment">% &#20840;&#12471;&#12473;&#12486;&#12512;&#12395;&#21516;&#12376;&#25968;&#20516;&#65292;&#12479;&#12452;&#12503;&#12434;&#26684;&#32013;&#12377;&#12427;</span>
+    <span class="keyword">for</span> i = 1 : length(allsys)
+        Head.no_obs.(allsys{i}) = no_obs;
+        <span class="keyword">for</span> j = 1 : no_obs
+            Head.types.(allsys{i}){j} = types(2*j-1:2*j);
+        <span class="keyword">end</span>
+    <span class="keyword">end</span>
+
+<span class="keyword">end</span>
+
+file_pos = ftell(fido);                                                     <span class="comment">% &#12504;&#12483;&#12480;&#35501;&#12415;&#36796;&#12415;&#32066;&#20102;&#26178;&#12398;&#12501;&#12449;&#12452;&#12523;&#20301;&#32622;&#12434;&#35352;&#37682;</span>
+
+
+
+<span class="comment">%---------------------------------------------------------</span>
+<span class="comment">%--- &#31532;1&#12456;&#12509;&#12483;&#12463;&#65292;&#26368;&#32066;&#12456;&#12509;&#12483;&#12463;&#26178;&#21051;&#65292;&#32207;&#12456;&#12509;&#12483;&#12463;&#25968;&#12434;&#27714;&#12417;&#12427;</span>
+<span class="comment">%---------------------------------------------------------</span>
+frewind(fido);                                                              <span class="comment">% &#12501;&#12449;&#12452;&#12523;&#12434;&#21021;&#26399;&#20301;&#32622;&#12395;&#25147;&#12377;</span>
+
+
+txtObs = textscan(fido,<span class="string">'%[^\n\r]'</span>);                                         <span class="comment">% &#12501;&#12449;&#12452;&#12523;&#12398;&#20840;&#12487;&#12540;&#12479;&#12434;&#35501;&#12415;&#36796;&#12435;&#12391;txtObs&#12395;1&#34892;1&#12475;&#12523;&#12391;&#26684;&#32013;</span>
+
+tmp = txtObs{:};
+S = string(tmp);
+
+nline = length(tmp);                                                        <span class="comment">% obs&#12398;&#20840;&#34892;&#25968;</span>
+
+<span class="keyword">switch</span> fix(Head.Version)                                                    <span class="comment">% ver2,ver3&#12391;&#20998;&#12369;&#12427;</span>
+    <span class="comment">% ver2&#31995;&#12398;&#20966;&#29702;</span>
+    <span class="keyword">case</span> 2
+        epoch_ind = regexp(S,<span class="string">'[\d\s]\d\s[\d\s]\d\s[\d\s]\d\s[\d\s]\d\s[\d\s]\d'</span>);
+                            <span class="comment">%epoch time&#12398;&#12497;&#12479;&#12540;&#12531;(&#27491;&#35215;&#34920;&#29694;)&#12391;&#26908;&#32034;.&#12497;&#12479;&#12540;&#12531;&#12364;&#12354;&#12428;&#12400;1</span>
+                            <span class="comment">%2007/07/10/02/02/02 -&gt;&gt; ?7x7x10?2?2?2 --&gt;&gt; ?:&#31354;&#30333;&#12414;&#12383;&#12399;&#25972;&#25968;, x:&#31354;&#30333;&#12391;&#26908;&#32034;</span>
+        Head.totalEpoch = sum([epoch_ind{:}]);                             <span class="comment">%&#20840;&#12456;&#12509;&#12483;&#12463;&#25968;</span>
+
+        k = 1;                                                              <span class="comment">%&#12399;&#12376;&#12417;&#12398;epoch&#34892;&#12434;&#25506;&#12377;</span>
+        <span class="keyword">while</span> k &lt;= nline
+            <span class="keyword">if</span> epoch_ind{k} == 1
+                line = tmp{k};
+                dtime = sscanf(line(1:25), <span class="string">'%f'</span>)';
+                <span class="keyword">if</span> dtime(1) &lt; 80                                            <span class="comment">%2079&#24180;&#12414;&#12391;&#23550;&#24540;</span>
+                    dtime(1) = dtime(1) + 2000;
+                <span class="keyword">elseif</span> dtime(1) &gt;= 80
+                    dtime(1) = dtime(1) + 1900;
+                <span class="keyword">end</span>
+                Head.firstObsTime = set_time_struct(dtime);
+                <span class="keyword">break</span>;
+            <span class="keyword">end</span>
+            k = k + 1;
+        <span class="keyword">end</span>
+
+        k = nline;                                                          <span class="comment">%&#26368;&#24460;&#12398;epoch&#34892;&#12434;&#25506;&#12377;</span>
+        <span class="keyword">while</span> k &gt;= 1
+            <span class="keyword">if</span> epoch_ind{k} == 1
+                line = tmp{k};
+                dtime = sscanf(line(1:25), <span class="string">'%f'</span>)';
+                <span class="keyword">if</span> dtime(1) &lt; 80                                            <span class="comment">%2079&#24180;&#12414;&#12391;&#23550;&#24540;</span>
+                    dtime(1) = dtime(1) + 2000;
+                <span class="keyword">elseif</span> dtime(1) &gt;= 80
+                    dtime(1) = dtime(1) + 1900;
+                <span class="keyword">end</span>
+                Head.lastObsTime = set_time_struct(dtime);
+                <span class="keyword">break</span>;
+            <span class="keyword">end</span>
+            k = k - 1;
+        <span class="keyword">end</span>
+
+    <span class="comment">% ver3&#31995;&#12398;&#20966;&#29702;</span>
+    <span class="keyword">case</span> 3
+        epoch_ind = regexp(S,<span class="string">'&gt;'</span>);                                          <span class="comment">%epoch time&#12398;&#12497;&#12479;&#12540;&#12531; '&gt;'&#12364;&#12354;&#12428;&#12400;1</span>
+        Head.totalEpoch = sum([epoch_ind{:}]);                              <span class="comment">%&#20840;&#12456;&#12509;&#12483;&#12463;&#25968;</span>
+
+        k = 1;
+        <span class="keyword">while</span> k &lt;= nline
+            <span class="keyword">if</span> epoch_ind{k} == 1
+                line = tmp{k};
+                dtime = sscanf(line(3:29), <span class="string">'%f'</span>)';
+                Head.firstObsTime = set_time_struct(dtime);
+                <span class="keyword">break</span>;
+            <span class="keyword">end</span>
+            k = k + 1;
+        <span class="keyword">end</span>
+
+        k = nline;
+        <span class="keyword">while</span> k &gt;= 1
+            <span class="keyword">if</span> epoch_ind{k} == 1
+                line = tmp{k};
+                dtime = sscanf(line(3:29), <span class="string">'%f'</span>)';
+                Head.lastObsTime = set_time_struct(dtime);
+                <span class="keyword">break</span>;
+            <span class="keyword">end</span>
+            k = k - 1;
+        <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+fseek(fido, file_pos, <span class="string">'bof'</span>);                                               <span class="comment">% &#12501;&#12449;&#12452;&#12523;&#20301;&#32622;&#12434;&#12504;&#12483;&#12480;&#35501;&#12415;&#36796;&#12415;&#32066;&#20102;&#20301;&#32622;&#12395;&#25147;&#12377;</span>
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2019a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+function [fido, Head] = rinexo_hread3(obs_file)
+
+% [Syntax]
+% Head = rinexo_hread3(fid)
+%
+% [Argin]
+% obs_file: RINEX観測データファイル名
+% 
+% [Argout]
+% fido: データファイルのファイル識別子
+% Head: ヘッダ情報が格納された構造体
+%
+% [Description]
+% est_prm.rovobsで指定されるRINEX観測データファイルをオープンし，ヘッダ情報を読み取り，
+% ファイル識別子fidoとヘッダ情報が格納された構造体Headを返します
+
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+% G-RitZ Ver. 0.1                                                               %
+%                                                                               %
+% rinexo_hread3.m                                                               %
+%                                                                               %
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+
+%REPLACE_WITH_DASH_DASH- 格納用構造体準備
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+Head = struct('Version',   [], 'Markername', [], 'rec_type', [], ...
+              'ant_no',    [], 'ant_type',   [], 'app_xyz',  [], ...
+              'ant_delta', [], ...
+              'no_obs', struct('G', 0, 'R', 0, 'E', 0, 'J', 0, ...
+                               'C', 0, 'I',0, 'S',0), ...
+              'types',  struct('G', [], 'R', [], 'E', [], 'J', [], ...
+                               'C', [], 'I', [], 'S', []), ...
+              'dt',        [], 'tofo',       [], 'tolo',     [], ...
+              'phase',     [], ...
+              'glo',    struct('slot',    [], 'C1C_cpb', [], 'C1P_cpb', [], ...
+                               'C2C_cpb', [], 'C2P_cpb', []), ...
+              'leap', [], ...
+              'firstObsTime', [], 'lastObsTime', [], 'totalEpoch', []);
+
+
+%REPLACE_WITH_DASH_DASH- 観測データファイルのオープン
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+fido = fopen(obs_file,'rt');          
+if fido == -1
+    warning('OBS file (%s) をオープンできません.', obs_file);
+    return;
+end
+          
+%REPLACE_WITH_DASH_DASH- ヘッダ読み込み
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+no_obs = [];                                                                
+
+while ~feof(fido)
+    temp = fgetl(fido);
+    hlabel = deblank(temp(61:end));                                         % ヘッダラベルによる場合分けを行う
+    if strcmp(hlabel, 'END OF HEADER')
+        break;
+    end
+    switch hlabel
+        case 'RINEX VERSION / TYPE'
+            Head.Version = sscanf(temp(1:9),'%f');
+        case 'MARKER NAME'
+            Head.Markername = strtrim(temp(1:60));
+        case 'REC # / TYPE / VERS'
+            Head.rec_type = strtrim(temp(21:40));
+        case 'ANT # / TYPE'
+            Head.ant_no = strtrim(temp(1:20));
+            Head.ant_type = strtrim(temp(21:40));
+        case 'APPROX POSITION XYZ'
+            Head.app_xyz = sscanf(temp(1:42),'%f%f%f');
+        case 'ANTENNA: DELTA H/E/N'
+            Head.ant_delta = sscanf(temp(1:42),'%f%f%f');
+        case 'SYS / # / OBS TYPES'                                          % ver.3系のヘッダラベル
+            sid = strtrim(temp(1));                                         % sid: sat sys id (ex. G, R, E,....)
+            no_obs = sscanf(temp(5:7),'%f');
+            types = '';
+            types = strcat(types,strrep(temp(8:60),' ',''));
+            for i = 1 : floor(no_obs / 13)
+                temp = fgetl(fido);
+                types = strcat(types,strrep(temp(8:60),' ',''));
+            end
+            Head.no_obs.(sid) = no_obs;                                     % ex.: Head.no_obs.G,R,E....に観測タイプの数を入れる
+            for i = 1 : no_obs
+                Head.types.(sid){i} = types(3*i-2:3*i);                     % ex.: Head.types.G,R,E...にC1C等を入れる
+            end
+        case '# / TYPES OF OBSERV'                                          % ver.2系のみのヘッダラベル
+            if isempty(no_obs)
+                no_obs = sscanf(temp(1:6),'%f');
+                types = '';
+            end
+            types = strcat(types,strrep(temp(11:60),' ',''));
+        case 'TIME OF FIRST OBS'                                            % TIME OF FIRST OBS の格納
+            dtime = sscanf(temp(1:43),'%6f%6f%6f%6f%6f%13f')';
+            if dtime(1) < 80
+                dtime(1) = dtime(1) + 2000;
+            end
+            Head.tofo = set_time_struct(dtime);
+        case 'TIME OF LAST OBS'                                             % TIME OF LAST OBS の格納
+            dtime = sscanf(temp(1:43),'%6f%6f%6f%6f%6f%13f')';
+            if dtime(1) < 80
+                dtime(1) = dtime(1) + 2000;
+            end
+            Head.tolo = set_time_struct(dtime);
+        case 'SYS / PHASE SHIFT'                                            % 搬送波シフトの格納
+            sid = strtrim(temp(1));
+            obs_code = strtrim(temp(3:5));
+            cor_app = sscanf(temp(6:14),'%f');
+            if ~isempty(sid) && ~isempty(obs_code)
+                Head.phase.(sid).(obs_code) = cor_app;                      % Head.phase.(システム名 + 観測量名) に Phase shift の値を格納
+            end
+        case 'GLONASS SLOT / FRQ #'
+            no_slo = sscanf(temp(1:3),'%f');
+            sl = 0;
+            g = 1;
+            for i = 1 : no_slo
+                Head.glo.slot(1,g) = sscanf(temp(6+sl*7:7+sl*7),'%d');
+                Head.glo.slot(2,g) = sscanf(temp(9+sl*7:10+sl*7),'%d');
+
+                g = g + 1;
+                sl = sl + 1;
+                if rem(i,8) == 0 && i ~= no_slo
+                    temp = fgetl(fido);
+                    sl = 0;
+                end
+            end
+        case 'GLONASS COD/PHS/BIS'
+            Head.glo.C1C_cpb = sscanf(temp(6:13),'%f');
+            Head.glo.C1P_cpb = sscanf(temp(19:26),'%f');
+            Head.glo.C2C_cpb = sscanf(temp(32:39),'%f');
+            Head.glo.C2P_cpb = sscanf(temp(45:52),'%f');
+        case 'INTERVAL'
+            Head.dt = sscanf(temp(1:10),'%f');
+        case 'LEAP SECONDS'
+            Head.leap = sscanf(temp(1:10),'%f');
+        otherwise
+    end
+end
+
+if fix(Head.Version) == 2                                                   % ver2系ではヘッダ情報からシステム毎にデータ数を特定できない
+    allsys = {'G', 'R', 'E', 'S', 'J', 'C', 'I'};                           % 全システムに同じ数値，タイプを格納する
+    for i = 1 : length(allsys)
+        Head.no_obs.(allsys{i}) = no_obs;
+        for j = 1 : no_obs
+            Head.types.(allsys{i}){j} = types(2*j-1:2*j);
+        end
+    end
+    
+end
+
+file_pos = ftell(fido);                                                     % ヘッダ読み込み終了時のファイル位置を記録
+
+
+
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-
+%REPLACE_WITH_DASH_DASH- 第1エポック，最終エポック時刻，総エポック数を求める
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-
+frewind(fido);                                                              % ファイルを初期位置に戻す
+
+
+txtObs = textscan(fido,'%[^\n\r]');                                         % ファイルの全データを読み込んでtxtObsに1行1セルで格納
+
+tmp = txtObs{:};
+S = string(tmp);
+
+nline = length(tmp);                                                        % obsの全行数
+
+switch fix(Head.Version)                                                    % ver2,ver3で分ける
+    % ver2系の処理
+    case 2
+        epoch_ind = regexp(S,'[\d\s]\d\s[\d\s]\d\s[\d\s]\d\s[\d\s]\d\s[\d\s]\d');
+                            %epoch timeのパターン(正規表現)で検索.パターンがあれば1
+                            %2007/07/10/02/02/02 ->> ?7x7x10?2?2?2 REPLACE_WITH_DASH_DASH>> ?:空白または整数, x:空白で検索
+        Head.totalEpoch = sum([epoch_ind{:}]);                             %全エポック数
+
+        k = 1;                                                              %はじめのepoch行を探す
+        while k <= nline
+            if epoch_ind{k} == 1                                                    
+                line = tmp{k};
+                dtime = sscanf(line(1:25), '%f')';
+                if dtime(1) < 80                                            %2079年まで対応
+                    dtime(1) = dtime(1) + 2000;
+                elseif dtime(1) >= 80
+                    dtime(1) = dtime(1) + 1900;
+                end
+                Head.firstObsTime = set_time_struct(dtime);
+                break;
+            end
+            k = k + 1;
+        end
+        
+        k = nline;                                                          %最後のepoch行を探す
+        while k >= 1
+            if epoch_ind{k} == 1                                                    
+                line = tmp{k};
+                dtime = sscanf(line(1:25), '%f')';
+                if dtime(1) < 80                                            %2079年まで対応
+                    dtime(1) = dtime(1) + 2000;
+                elseif dtime(1) >= 80
+                    dtime(1) = dtime(1) + 1900;
+                end
+                Head.lastObsTime = set_time_struct(dtime);
+                break;
+            end
+            k = k - 1;
+        end
+
+    % ver3系の処理
+    case 3
+        epoch_ind = regexp(S,'>');                                          %epoch timeのパターン '>'があれば1
+        Head.totalEpoch = sum([epoch_ind{:}]);                              %全エポック数
+
+        k = 1;
+        while k <= nline
+            if epoch_ind{k} == 1                                                    
+                line = tmp{k};
+                dtime = sscanf(line(3:29), '%f')';
+                Head.firstObsTime = set_time_struct(dtime);
+                break;
+            end
+            k = k + 1;
+        end        
+        
+        k = nline;
+        while k >= 1
+            if epoch_ind{k} == 1                                                    
+                line = tmp{k};
+                dtime = sscanf(line(3:29), '%f')';
+                Head.lastObsTime = set_time_struct(dtime);
+                break;
+            end
+            k = k - 1;
+        end        
+end        
+
+fseek(fido, file_pos, 'bof');                                               % ファイル位置をヘッダ読み込み終了位置に戻す
+
+
+##### SOURCE END #####
+--></body></html>

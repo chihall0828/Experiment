@@ -1,0 +1,421 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset="UTF-8″ />
+    <title>GPSカレンダー</title>
+  </head>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#333399" ALINK="#CC0000" LINK="#EE6600" VLINK="#EE8800">
+
+<SCRIPT LANGUAGE="JavaScript">
+
+//現在時刻の取得(local PC)
+var now = new Date();
+var year = now.getYear();
+if (year < 2000) year += 1900;
+var month = now.getUTCMonth()+1;
+var date  = now.getUTCDate();
+var youbi = now.getUTCDay();
+
+//現在時刻のJD, Week, MJDを計算
+JD = getJD(year, month, date);
+gweek = getWEEK(JD);
+MJD = getMJD(JD);
+
+var JD_Jan1st = Math.floor(365.25*(year-1)) + Math.floor(30.6001 * 14) + 1 + 1720981.5;
+var doy = JD - JD_Jan1st + 1;
+var MJD = JD - 2400000.5;
+
+MonthName = new Array("January","February","March","April","May","June","July","August","September","October","November","December");
+DayName   = new Array("Sun.","Mon.","Tue.","Wed.","Thu.","Fri.","Sat.");
+
+
+document.write("<TABLE border=0 cellspacing=2><TR><TD colspan='7' align='center'><B><U><FONT size='-1'>TODAY: "
+                 +DayName[youbi]+" "+date+" "+MonthName[month-1]+", "+year+"(UTC)"+"</FONT></B></U></TD></TR>\n");
+document.write("<TR>");
+document.write("<TD colspan='7' align='center'>");
+document.write("<TABLE border=0 cellspacing=0>");
+document.write("<TR>\n");
+document.write("<TD align='left'><FONT size='-1'>Julian Day</FONT></TD>");
+document.write("<TD align='left'><FONT size='-1'>:</FONT></TD>");
+document.write("<TD align='left'><FONT size='-1'>"+JD+"</FONT></TD>");
+document.write("</TR>\n");
+document.write("<TR>\n");
+document.write("<TD align='left'><FONT size='-1'>GPS Week</FONT></TD>");
+document.write("<TD align='left'><FONT size='-1'>:</FONT></TD>");
+document.write("<TD align='left'><FONT size='-1'>"+gweek+"</FONT></TD>");
+document.write("</TR>\n");
+document.write("<TR>\n");
+document.write("<TD align='left'><FONT size='-1'>Day of Year</FONT></TD>");
+document.write("<TD align='left'><FONT size='-1'>:</FONT></TD>");
+document.write("<TD align='left'><FONT size='-1'>"+doy+"</FONT></TD>");
+document.write("</TR>\n");
+document.write("</TABLE>\n");
+document.write('<Hr Noshade Size="1" Align="center" Width="80%">');
+document.write('<br>');
+document.write('<form name="ymdset">');
+//年のプルダウンを表示
+document.write('<input type=button onClick="resettoday()"; value="今日の日付をセット">');
+document.write('<br>')
+document.write('Y/M/D');
+document.write('<select name="years" onChange="setDay(this);">');
+document.write('<option selected value='+year+'>'+year+'年</option>');
+for(i=1980; i<2030; i++){
+    document.write('<option value='+i+'>'+i+'年</option>');
+}
+document.write('</select>');
+//月のプルダウンを表示
+document.write('<select name="months" onChange="setDay(this);">');
+for(i=1; i<13; i++){
+    if(i==month){
+        document.write('<option value="'+i+'" selected>'+i+'月</option>');
+    }
+    else{
+        document.write('<option value="'+i+'">'+i+'月</option>');
+    }
+}
+document.write('</select>');
+//日のプルダウンを表示
+document.write('<select name="days" onChange="setWJM();">');
+for(i=1; i<32; i++){
+    if(i==date){
+        document.write('<option value="'+i+'" selected>'+i+'日</option>');
+    }
+    else{
+        document.write('<option value="'+i+'">'+i+'日</option>');
+    }
+}
+document.write('</select>');
+
+//document.write('<input type=button onClick="showcal()"; value="年月指定">');
+document.write('<br>')
+//
+//weekの入力ボックスを表示
+document.write('Week#');
+document.write('<input type=text name=weeks size=21 align=right onChange="setYJM();" value="'+gweek+'">');
+//document.write("<input type=button onClick="+'"'+"showcal()"+';'+'"'+" value="+'"'+"WEEK指定"+'"'+">");
+//JD指定のフォームを表示
+document.write("<br>")
+document.write('JD');
+document.write('<input type=text name=jds size=21 align=right onChange="setYWM();" value="'+JD+'">');
+//document.write("<input type=button onClick="+'"'+"showcal()"+';'+'"'+" value="+'"'+"JD指定"+'"'+">");
+//MJD指定のフォームを表示
+document.write("<br>")
+document.write('MJD');
+document.write('<input type=text name=mjds size=21 align=right onChange="setYWJ();" value="'+MJD+'">');
+//document.write("<input type=button onClick="+'"'+"showcal()"+';'+'"'+" value="+'"'+"MJD指定"+'"'+">");
+document.write("<br>")
+
+document.write('<input type=button onClick="showcal()"; value="カレンダーを表示">');
+//document.write('<input type=button onClick="resettoday()"; value="今日の日付にリセット">');
+document.write('<br>')
+
+//
+document.write("*Week指定の場合は，その週の日曜日がセットされます")
+document.write('</form>');
+
+//初回起動時の日数対応
+var lastday = monthday(ymdset.years.value, ymdset.months.value);
+var itemnum = ymdset.days.length;
+if (lastday - 1 < ymdset.days.selectedIndex) {
+	ymdset.days.selectedIndex = lastday - 1;
+}
+ymdset.days.length = lastday;
+for (cnt = itemnum + 1;cnt <= lastday;cnt++) {
+	ymdset.days.options[cnt - 1].text = cnt+'日';
+}
+
+
+function resettoday(){
+    for (i=0;i<49;i++){
+        if(document.ymdset.years.options[i].value == year){
+            document.ymdset.years.selectedIndex = i;
+            break;
+        }
+    }
+    for (i=0;i<12;i++){
+        if(document.ymdset.months.options[i].value == month){
+            document.ymdset.months.selectedIndex = i;
+            break;
+        }
+    }
+    setDay2(ymdset);
+    for (i=0;i<33;i++){
+        if((document.ymdset.days.options[i].value == date) || (document.ymdset.days.options[i].value == date+'日' )){
+            document.ymdset.days.selectedIndex = i;
+            break;
+        }
+    }
+    setWJM();
+}
+
+
+Query = new Array();
+Query.name = new Array();
+Query.value = new Array();
+
+sliceQuery();
+
+var setyear = getQueryValue("year");
+var setmonth = getQueryValue("month");
+
+if(setyear==null){
+    var setweek = getQueryValue("week");
+    // week指定時のyear,monthを決定する
+
+    if(setweek==null){
+        var setMJD = getQueryValue("mjd");
+    // mjd指定時のyear,monthを決定する
+    }
+}
+
+if(setyear != null){
+    var year = setyear;
+}else{
+    var now = new Date();
+    var year = now.getYear();
+    if (year < 2000) year += 1900;
+    var month = now.getUTCMonth()+1;
+    var date  = now.getUTCDate();
+    var youbi = now.getUTCDay();
+}
+
+
+//JD計算
+function getJD(year, month, date){
+    if(month<=2){
+        year = year - 1;
+        month = month + 12;
+    }
+    var JD = Math.floor(365.25  * year) + Math.floor(30.6001 * (month + 1)) + date + 1720981.5;
+    return JD;
+}
+
+//Week計算
+function getWEEK(JD){
+    var gpsZero = 2444244.500;
+    var gweek = Math.floor((JD - gpsZero)/7);
+    return gweek;
+}
+
+//MJD計算
+function getMJD(JD){
+    var MJD = JD - 2400000.5;
+    return MJD;
+}
+
+//week no.からJDを計算
+function week2JD(week){
+    var gpsZero = 2444244.500;
+    var jd = week * 7 + gpsZero;
+    return jd;
+}
+
+//jdからymdを計算
+function jd2ymd(jd){
+    var a = Math.floor(jd+0.5);
+    var b = a + 1537;
+    var c = Math.floor((b-122.1)/365.25);
+    var d = Math.floor(365.25*c);
+    var e = Math.floor((b-d)/30.6001);
+    //jd+0.5の小数部分を取り出す
+    var n = jd + 0.5;
+    if ((""+n).indexOf(".") > -1) n = Number("0."+(String(n).split("."))[1]); else n = 0; 
+//    var dd = b-d-Math.floor(30.6001*e)+n;
+    var dd = b-d-Math.floor(30.6001*e);
+    var mm = e-1-12*Math.floor(e/14.0);
+    var yy = c-4715-Math.floor((7+mm)/10.0);
+    return[yy,mm,dd];
+    
+}
+
+
+function setDay(obj){
+	obj = obj.form;
+	var years = parseInt(obj.years.options[obj.years.selectedIndex].value);
+	var months = parseInt(obj.months.options[obj.months.selectedIndex].value);
+	var lastday = monthday(years,months);
+	var itemnum = obj.days.length;
+	if (lastday - 1 < obj.days.selectedIndex) {
+		obj.days.selectedIndex = lastday - 1;
+	}
+	obj.days.length = lastday;
+	for (cnt = itemnum + 1;cnt <= lastday;cnt++) {
+		obj.days.options[cnt - 1].text = cnt+'日';
+	}
+	setWJM(); //week, JD, MJDをセットし直す
+}
+function setDay2(obj){
+//	obj = obj.form;
+	var years = parseInt(obj.years.options[obj.years.selectedIndex].value);
+	var months = parseInt(obj.months.options[obj.months.selectedIndex].value);
+	var lastday = monthday(years,months);
+	var itemnum = obj.days.length;
+	if (lastday - 1 < obj.days.selectedIndex) {
+		obj.days.selectedIndex = lastday - 1;
+	}
+	obj.days.length = lastday;
+	for (cnt = itemnum + 1;cnt <= lastday;cnt++) {
+		obj.days.options[cnt - 1].text = cnt+'日';
+//		obj.days.options[cnt - 1].text = cnt;
+	}
+//	setWJM(); //week, JD, MJDをセットし直す
+}
+function monthday(years,months){
+	var lastday = new Array(31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31);
+	if (((years % 4 == 0) && (years % 100 != 0)) || (years % 400 == 0)){
+		lastday[1] = 29;
+	}
+	return lastday[months - 1];
+}
+
+
+function setWJM(){
+    var y = parseInt(document.ymdset.years.value);
+    var m = parseInt(document.ymdset.months.value);
+    var d = parseInt(document.ymdset.days.value);
+    var jd = getJD(y, m, d);
+    document.ymdset.weeks.value = getWEEK(jd);
+    document.ymdset.jds.value = jd;
+    document.ymdset.mjds.value = getMJD(jd);
+}
+
+//week指定の場合，年月日，JD，MJDを書き換える
+function setYJM(){
+    var week = parseInt(document.ymdset.weeks.value);
+    var jd = week2JD(week);
+    document.ymdset.jds.value = jd;
+    document.ymdset.mjds.value = getMJD(jd);
+    r = jd2ymd(jd);
+    for (i=0;i<49;i++){
+        if(document.ymdset.years.options[i].value == r[0]){
+            document.ymdset.years.selectedIndex = i;
+            break;
+        }
+    }
+    for (i=0;i<12;i++){
+        if(document.ymdset.months.options[i].value == r[1]){
+            document.ymdset.months.selectedIndex = i;
+            break;
+        }
+    }
+    setDay2(ymdset);
+    for (i=0;i<33;i++){
+        if((document.ymdset.days.options[i].value == r[2]) || (document.ymdset.days.options[i].value == r[2]+'日' )){
+            document.ymdset.days.selectedIndex = i;
+            break;
+        }
+    }
+    alert('week番号が書き換えられました．再計算完了')
+}
+
+
+function setYWM(){
+    var jds = document.ymdset.jds.value;
+    //入力されたJDを小数点以下1桁で打ち切る
+    var fracjds = 0.0;
+    if ((""+jds).indexOf(".") > -1){    //小数点のインデックスを探す
+        fracjds = Number("0."+jds[(""+jds).indexOf(".")+1]);    //「0.小数点の次の文字」を数値化
+    }
+    var jd = parseInt(document.ymdset.jds.value) + fracjds;     //整数部分と足し算してJDの値にする
+    document.ymdset.jds.value = jd;     //formのJDを書き換え（小数点1桁までにする）
+    var r = jd2ymd(jd);
+
+    document.ymdset.weeks.value = getWEEK(jd);
+    document.ymdset.mjds.value = Math.floor(getMJD(jd));
+    r = jd2ymd(jd);
+    for (i=0;i<49;i++){
+        if(document.ymdset.years.options[i].value == r[0]){
+            document.ymdset.years.selectedIndex = i;
+            break;
+        }
+    }
+    for (i=0;i<12;i++){
+        if(document.ymdset.months.options[i].value == r[1]){
+            document.ymdset.months.selectedIndex = i;
+            break;
+        }
+    }
+    setDay2(ymdset);
+    for (i=0;i<33;i++){
+        if((document.ymdset.days.options[i].value == r[2]) || (document.ymdset.days.options[i].value == r[2]+'日' )){
+            document.ymdset.days.selectedIndex = i;
+            break;
+        }
+    }
+    alert('ユリウス日が書き換えられました．再計算完了')
+}
+
+function setYWJ(){
+    var mjd = parseInt(document.ymdset.mjds.value);
+    var jd = mjd + 2400000.5;
+    document.ymdset.mjds.value = mjd;   //formのMJDを書き換え（整数部分のみ有効とする）
+    document.ymdset.jds.value = jd;     //formのJDを書き換え（小数点1桁までにする）
+    var r = jd2ymd(jd);
+    document.ymdset.weeks.value = getWEEK(jd);
+    r = jd2ymd(jd);
+    for (i=0;i<49;i++){
+        if(document.ymdset.years.options[i].value == r[0]){
+            document.ymdset.years.selectedIndex = i;
+            break;
+        }
+    }
+    for (i=0;i<12;i++){
+        if(document.ymdset.months.options[i].value == r[1]){
+            document.ymdset.months.selectedIndex = i;
+            break;
+        }
+    }
+    setDay2(ymdset);
+    for (i=0;i<33;i++){
+        if((document.ymdset.days.options[i].value == r[2]) || (document.ymdset.days.options[i].value == r[2]+'日' )){
+            document.ymdset.days.selectedIndex = i;
+            break;
+        }
+    }
+    alert('修正ユリウス日が書き換えられました．再計算完了')
+}
+
+
+function showcal(){
+ var yearIndex  = document.ymdset.years.selectedIndex;
+ var setyear    = document.ymdset.years.options[yearIndex].value;
+ var monthIndex = document.ymdset.months.selectedIndex;
+ var setmonth   = document.ymdset.months.options[monthIndex].value;
+ parent.calend.location.href = "gencal.html?year="+setyear+"&month="+setmonth+"#"+monthIndex;
+}
+
+
+function sliceQuery()
+{
+    var queryString = window.location.search.substring(1);
+    var slice = queryString.split("&");
+
+    for(i=0; i<slice.length; i++){
+        var pos = slice[i].indexOf('=');
+        if(pos >= 0){
+            var name = slice[i].substring(0,pos);
+            var value = slice[i].substring(pos+1);
+            Query.name[Query.name.length] = name;
+            Query.value[Query.value.length] = value;
+        }
+    }
+}
+
+
+function getQueryValue(name)
+{
+	var value = null;
+	for (var i=0; i<Query.name.length; i++){
+		if (Query.name[i]==name){
+			value = Query.value[i];
+			break;
+		}
+	}
+	return value;
+}
+
+</SCRIPT>
+</BODY>
+</HTML>
+

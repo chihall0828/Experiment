@@ -1,0 +1,254 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta name="generator" content="MATLAB R2016a"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><title>Project4.1</title><style type="text/css">
+* {margin: 0; padding: 0;}
+body {text-align: start; line-height: 17.2339992523193px; min-height: 0px; white-space: normal; color: rgb(0, 0, 0); font-family: Consolas, Inconsolata, Menlo, monospace; font-style: normal; font-size: 14px; font-weight: normal; text-decoration: none; white-space: normal; }
+h1, h2 {font-weight: normal;}
+.content { padding: 30px; }
+
+.S0 { margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 0px;  }
+.S1 { line-height: 26.3999996185303px; min-height: 24px; white-space: pre-wrap; color: rgb(213, 80, 0); font-family: Helvetica, Arial, sans-serif; font-size: 22px; white-space: pre-wrap; margin-left: 4px; margin-top: 3px; margin-bottom: 15px; margin-right: 10px;  }
+.S2 { min-height: 0px; font-weight: bold; text-decoration: underline; margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 0px;  }
+.S3 { line-height: 21px; min-height: 17px; white-space: pre-wrap; font-family: Helvetica, Arial, sans-serif; white-space: pre-wrap; margin-left: 4px; margin-top: 2px; margin-bottom: 9px; margin-right: 10px;  }
+.S4 { min-height: 0px; margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 0px;  }
+.S5 { margin-left: 3px; margin-top: 10px; margin-bottom: 4px; margin-right: 3px;  }
+.S6 { line-height: 15.5926666259766px; min-height: 18px; white-space: nowrap; font-size: 12.6666669845581px; white-space: nowrap; margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 0px;  }
+.S7 { line-height: 15.5926675796509px; min-height: 0px; white-space: pre; font-size: 12.6666679382324px; white-space: pre; margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 45px;  }
+.S8 { line-height: 15.5926675796509px; min-height: 0px; white-space: pre; font-size: 12.6666679382324px; white-space: pre; margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 0px;  }
+.S9 { line-height: 15.5926675796509px; min-height: 0px; white-space: pre; color: rgb(34, 139, 34); font-size: 12.6666679382324px; white-space: pre; margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 45px;  }
+.S10 { min-height: 0px; font-family: monospace; font-weight: bold; margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 0px;  }
+.S11 { min-height: 0px; font-family: monospace; margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 0px;  }
+.S12 { line-height: 15.5926675796509px; min-height: 0px; white-space: pre; color: rgb(0, 0, 255); font-size: 12.6666679382324px; white-space: pre; margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 0px;  }
+.S13 { line-height: 15.5926675796509px; min-height: 0px; white-space: pre; color: rgb(0, 0, 255); font-size: 12.6666679382324px; white-space: pre; margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 45px;  }
+.S14 { margin-left: 3px; margin-top: 10px; margin-bottom: 10px; margin-right: 3px;  }
+.S15 { line-height: 21px; min-height: 17px; white-space: pre-wrap; font-family: Helvetica, Arial, sans-serif; white-space: pre-wrap; margin-left: 4px; margin-top: 10px; margin-bottom: 9px; margin-right: 10px;  }
+.S16 { color: rgb(64, 64, 64); margin-left: 0px; margin-top: 0px; margin-bottom: 0px; margin-right: 0px;  }
+
+.LineNodeBlock {margin: 10px 0 10px 0; background-color: #F7F7F7;}
+.LineNodeBlock+.paragraphNode {margin-top: 10px;}
+.lineNode {padding-left: 10px; border-left: 1px solid #E9E9E9; border-right: 1px solid #E9E9E9;}
+.inlineWrapper:first-child .lineNode,.inlineWrapper.outputs+.inlineWrapper .lineNode {padding-top: 5px; border-top: 1px solid #E9E9E9;}
+.inlineWrapper:last-child .lineNode,.inlineWrapper.outputs .lineNode {padding-bottom: 5px; border-bottom: 1px solid #E9E9E9;}
+.lineNode .textBox {white-space: pre;}
+.outputGroup {margin: 2px 0 2px 0; padding: 2px 2px 2px 4px;}
+.outputRegion {}
+.outputParagraph {color: rgba(64, 64, 64, 1); padding: 10px 0 6px 17px; background: white; overflow-x: hidden;}
+.inlineWrapper:last-child .outputParagraph {border-bottom-left-radius: 4px; border-bottom-right-radius: 4px;}
+.outputParagraph:empty {margin: 0;}
+.inlineElement .symbolicElement {margin-top: 1px; margin-bottom: 1px;}
+.embeddedOutputsSymbolicElement .MathEquation {margin-top: 4px; margin-bottom: 4px;}
+.embeddedOutputsSymbolicElement .MathEquation.displaySymbolicElement {margin-left: 15px;}
+.embeddedOutputsSymbolicElement .MathEquation.inlineSymbolicElement {}
+.embeddedOutputsSymbolicElement {overflow-x: auto; overflow-y: hidden;}
+.embeddedOutputsSymbolicElement { overflow: initial !important;}
+.embeddedOutputsTextElement,.embeddedOutputsVariableStringElement {font-family: Consolas, Inconsolata, Menlo, monospace; font-size: 12px; white-space: pre; word-wrap: initial; min-height: 18px; max-height: 250px; overflow: auto;}
+.textElement,.rtcDataTipElement .textElement {padding-top: 3px;}
+.embeddedOutputsTextElement.inlineElement,.embeddedOutputsVariableStringElement.inlineElement {}
+.inlineElement .textElement {}
+.embeddedOutputsTextElement,.embeddedOutputsVariableStringElement { max-height: none !important; overflow: initial !important;}
+.veSpecifier {}
+.veContainer {}
+.veSpecifierBox {height: 400px; width: 500px;}
+.veSpecifier .veTable {padding-top: 3px; padding-bottom: 4px;}
+.veSpecifierBox .veSpecifier .veContainer {position: relative; width: 100%; height: 370px;}
+.veSpecifierBox .dijitDialogPaneContent {width: 97% !important; height: 88% !important;}
+.veSpecifier .veTable .rowHeadersWrapper {padding-bottom: 0;}
+.veSpecifier .veTable .scroller .variableEditorRenderers {padding-right: 3px; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none;}
+.veSpecifier .veTable .topHeaderWrapper,.veSpecifier .veTable .bottomRowHeaderWrapper {visibility: hidden; z-index: 0;}
+.veMetaSummary {font-style: italic;}
+.veSpecifier .veTable .scroller {overflow: hidden;}
+.veSpecifier .veTable:hover .scroller {overflow: auto;}
+.veSpecifier .veVariableName,.veSpecifier .veDimensionFont {font-family: Consolas, Inconsolata, Menlo, monospace; font-size: 12px;}
+.veSpecifier .veVariableName {padding-top: 2px;}
+.veSpecifier .veDimensionFont {font-style: italic; color: #9A9A9A;}
+.veSpecifier .scroller::-webkit-scrollbar-track {background-color: white;}
+.veSpecifier .scroller::-webkit-scrollbar-corner {background-color: white;}
+.veSpecifier .veTable .topRowHeaderWrapper {border: none; background-color: #F8F9FA;}
+.veSpecifier .mw_type_ListBase.showCellBorders,.veSpecifier .veTable .topHeaderWrapper,.veSpecifier .veTable .bottomRowHeaderWrapper,.veSpecifier .veTable .verticalScrollSpacer,.veSpecifier .veTable .horizontalScrollSpacer {border: none;}
+.veSpecifier .veTable .dataScrollerNode {border: 1px solid #BFBFBF;}
+.veSpecifier .veTable .columnHeaderNode,.veSpecifier .veTable .rowHeaderNode,.veSpecifier .veTable .dataBody {font-family: Arial; font-size: 13px;}
+.veSpecifier .veTable .columnHeaderNode,.veSpecifier .veTable .rowHeaderNode {color: #7F7F7F;}
+.veSpecifier .veTable .dataBody {color: #000000;}
+.veSpecifier .veTable .columnHeaderNode .cell .drag,.veSpecifier .veTable .columnHeaderNode .cell .header,.veSpecifier .veTable .topHeaderWrapper,.veSpecifier .veTable .bottomRowHeaderWrapper {background-color: #F8F9FA;}
+.veSpecifier .veTable .columnHeaderNode .cell .dragBorder {border-right: 1px solid #F8F9FA;}
+.veSpecifier .veTable .rowHeaderNode .cell {padding-top: 3px; text-align: center; border-bottom: 1px solid #F8F9FA;}
+.veSpecifier .veTable .dataBody .cell .plainText {text-align: right;}
+.veSpecifier .veTable .dataBody .row .cell {border-bottom: 1px solid #E9E9E9; border-right: 1px solid #E9E9E9;}
+.embeddedOutputsVariableElement {font-family: Consolas, Inconsolata, Menlo, monospace; font-size: 12px; white-space: pre-wrap; word-wrap: break-word; min-height: 18px; max-height: 250px; overflow: auto;}
+.variableElement {}
+.embeddedOutputsVariableElement.inlineElement {}
+.inlineElement .variableElement {}
+.variableNameElement {margin-bottom: 3px; display: inline-block;}
+.variableValue { width: 100% !important; }
+.embeddedOutputsMatrixElement {min-height: 18px; box-sizing: border-box; font-family: Consolas, Inconsolata, Menlo, monospace; font-size: 12px;}
+.embeddedOutputsMatrixElement .matrixElement,.rtcDataTipElement .matrixElement {position: relative;}
+.matrixElement .variableValue,.rtcDataTipElement .matrixElement .variableValue {white-space: pre; display: inline-block; vertical-align: top; overflow: hidden;}
+.embeddedOutputsMatrixElement.inlineElement {}
+.embeddedOutputsMatrixElement.inlineElement .topHeaderWrapper {display: none;}
+.embeddedOutputsMatrixElement.inlineElement .veTable .body {padding-top: 0 !important; max-height: 100px;}
+.inlineElement .matrixElement {max-height: 300px;}
+.embeddedOutputsMatrixElement .matrixElement .valueContainer,.rtcDataTipElement .matrixElement .valueContainer {white-space: nowrap; margin-bottom: 3px;}
+.embeddedOutputsMatrixElement .matrixElement .valueContainer .horizontalEllipsis.hide,.embeddedOutputsMatrixElement .matrixElement .verticalEllipsis.hide,.rtcDataTipElement .matrixElement .valueContainer .horizontalEllipsis.hide,.rtcDataTipElement .matrixElement .verticalEllipsis.hide {display: none;}
+.embeddedOutputsMatrixElement .matrixElement .valueContainer .horizontalEllipsis {margin-bottom: -3px;}
+.matrixElement { max-height: none !important; }
+.dijitTooltipDialog .dijitTooltipContainer .dijitTooltipContents .alertPlugin-alertMessage {min-width: 12px; max-width: 400px; max-height: 300px; overflow: auto;}
+.dijitTooltipDialog .alertPlugin-alertMessage::-webkit-scrollbar {width: 11px; height: 11px;}
+.dijitTooltipDialog .alertPlugin-alertMessage::-webkit-scrollbar-track {background-color: rgba(0, 0, 0, 0);}
+.dijitTooltipDialog .alertPlugin-alertMessage::-webkit-scrollbar-corner {background-color: rgba(0, 0, 0, 0);}
+.dijitTooltipDialog .alertPlugin-alertMessage::-webkit-scrollbar-thumb {border-radius: 7px; background-color: rgba(0, 0, 0, 0.1); border: 2px solid rgba(0, 0, 0, 0); background-clip: padding-box;}
+.dijitTooltipDialog .alertPlugin-alertMessage::-webkit-scrollbar-thumb:hover {background-color: rgba(0, 0, 0, 0.2);}
+.dijitTooltipDialog .alertPlugin-alertMessage::-webkit-scrollbar-thumb {background-color: rgba(0, 0, 0, 0);}
+.dijitTooltipDialog .alertPlugin-alertMessage:hover::-webkit-scrollbar-thumb {background-color: rgba(0, 0, 0, 0.1);}
+.dijitTooltipDialog .alertPlugin-alertMessage:hover::-webkit-scrollbar-thumb:hover {background-color: rgba(0, 0, 0, 0.2);}
+.alertPlugin-alertLine {position: absolute; display: initial; width: 40px; text-align: right; cursor: text;}
+.alertPlugin-onTextLine {visibility: hidden;}
+.alertPlugin-hasTooltip .alertPlugin-warningImg,.alertPlugin-hasTooltip .alertPlugin-errorImg {cursor: pointer;}
+.alertPlugin-alertLine .alertPlugin-warningElement,.alertPlugin-alertLine .alertPlugin-errorElement {display: inline-block; margin-right: 4px;}
+.alertPlugin-isStale {-webkit-filter: opacity(0.4) grayscale(80%); filter: opacity(0.4) grayscale(80%);}
+.diagnosticMessage-wrapper {font-family: Consolas, Inconsolata, Menlo, monospace; font-size: 12px;}
+.diagnosticMessage-wrapper.diagnosticMessage-warningType {color: rgb(255,100,0);}
+.diagnosticMessage-wrapper.diagnosticMessage-warningType a {color: rgb(255,100,0); text-decoration: underline;}
+.diagnosticMessage-wrapper.diagnosticMessage-errorType {color: rgb(230,0,0);}
+.diagnosticMessage-wrapper.diagnosticMessage-errorType a {color: rgb(230,0,0); text-decoration: underline;}
+.diagnosticMessage-wrapper .diagnosticMessage-messagePart {white-space: pre-wrap;}
+.diagnosticMessage-wrapper .diagnosticMessage-stackPart {white-space: pre;}
+.embeddedOutputsWarningElement{min-height: 18px; max-height: 250px; overflow: auto;}
+.embeddedOutputsWarningElement.inlineElement {}
+.embeddedOutputsErrorElement {min-height: 18px; max-height: 250px; overflow: auto;}
+.embeddedOutputsErrorElement.inlineElement {}
+.variableNameElement .headerElement {color: rgb(179, 179, 179); font-style: italic;}
+.variableNameElement .headerElement .headerDataType {color: rgb(147, 176, 230);}
+</style></head><body><div class = "content"><div class = 'SectionBlock containment active'><h1 class = "S1"><span class = "S2">Project4.1</span></h1></div><div class = "S0"></div><div class = 'SectionBlock containment'><div class = "S3"><span class = "S4">軌道パラメータを構造体Ephにセットします．</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Eph.toe      =  172800;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Eph.sqrta    =  5.153574548721000e+03;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Eph.e        =  0.003565959050320;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Eph.Omega0   =  0.346143924295300;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Eph.I0       =  0.947957880765000;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Eph.omega    =  0.337938764963200;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Eph.M0       =  1.971214280690000;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Eph.Omegadot = -7.954974213749000e-09;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Eph.Idot     = -3.071556514086000e-11;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Eph.Deln     =  4.376610874839000e-09;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Eph.Cuc      =  2.855435013771000e-06;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Eph.Cus      =  1.347437500954000e-05;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Eph.Crc      =  1.134062500000000e+02;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Eph.Crs      =  54.250000000000000;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Eph.Cic      = -1.862645149231000e-08;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Eph.Cis      = -2.793967723846000e-08;</span></div></div></div></div><div class = "S0"></div><div class = 'SectionBlock containment'><div class = "S3"><span class = "S4">諸定数をセットします．</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S8">Mu         = 3.986005e14;                       </span><span class = "S9">%    WGS-84 の地心重力定数 [m^3s^{-2}]</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S8">Earth_rate = 7.2921151467e-5;                   </span><span class = "S9">%    WGS-84 採用地球回転角速度 [rad/s]</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S8">PI         = 3.1415926535898;                   </span><span class = "S9">%    WGS-84 採用円周率</span></div></div></div></div><div class = "S0"></div><div class = 'SectionBlock containment'><div class = "S3"><span class = "S4">時刻をセットします．</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S8">time = set_time_struct([2014 4 1 0 0 0]);       </span><span class = "S9">%    2014年4月1日0時0分0秒をtimeにセット</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S8">t = time.sow;                                   </span><span class = "S9">%    週秒をtにセット</span></div></div></div></div><div class = "S0"></div><div class = 'SectionBlock containment'><div class = "S3"><span class = "S10">【アルゴリズム4.1の2】</span><span class = "S11">　軌道長半径を計算します．</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">a = Eph.sqrta * Eph.sqrta;</span></div></div></div></div><div class = "S0"></div><div class = 'SectionBlock containment'><div class = "S3"><span class = "S10">【アルゴリズム4.1の3】</span><span class = "S11">　平均運動</span><span style="font-family:Cambria, 'Times New Roman', serif; font-style: italic; font-weight: normal">n</span><span class = "S11">を計算します．</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">n = sqrt(Mu/a^3) + Eph.Deln;</span></div></div></div></div><div class = "S0"></div><div class = 'SectionBlock containment'><div class = "S3"><span class = "S10">【アルゴリズム4.1の4】</span><span class = "S11">　</span><span style="vertical-align:-7px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAAAoCAYAAAASRL/NAAAFKUlEQVR4Xu2aVQg1RRiGn99usQPFRhTRCxNMEONGBbsVuxsDuwsVu0EEE73wykZURL2wFRNEBUUsVEwsHvhGjuc/uzvj8T+7B3fvDmdm9t3vnS/m/WYG/dNpC8zoNLoeHD1BHd8EPUE9QR23QMfh9R7UE9RxC3QcXqkHzQtsCjwD/Nzxb+savHmAzYBngZ9ywZUQtARwBnAT8HbuC/px/7DAWsA+wKXA1zm2ySVoKeAc4JqenByz1o5ZA9g/l6QcggxrMv4CcA/w59gQ+wV2B1YGLgN+qzNHDkEutgVwIvBDg21nB84HTgM2j1w1LXRMErub/krgEeChcQhaBrg1mLYwaHqWBe4CFgQk9oOmCR36f9LYNwDOAg4GPquyQ5MHHRiecCTwfYYxdwQeBB4ADgK+zZjTlSGTxu4mvh54Grj93xC0MHAb8ARwc4YVrVAcvyFwMXAm8HvGvC4MaQv7ocA2gI7wzShD1HnQuuENhioLhKpnaeBkYD9g0YpBbwC7Au90gY0BDG1j3wi4F9gJeKmUINndF9gT+KjGsIsD7sDloxQ3AZ4OfDgwx0PtK8AvHSOobewrAHdHhLqzhKBU0axWkEu2Ah6LkCipX3SMjDo4bWFPaeT9qpRQFeLmA66OHHJ8pjRhaX0RcBVwKvDrFBHUFnajjfbSIY4Ffhy2WRVBi0W5/HJmsk8ViTKGuWikuxYStjpwH7BOwTyLmdwNlZadFdhzIavPXQGsAuwFfFVK0HNx8Gx6YYqlKwHbVSW8pkWG/p8UQbMCe8mnWu1uPKsJUqW1nvdkrBd9WYKw5bFtYx+LoNwQZ1hRupjG/NMm9pSDlouNPdNZ6L8oElJBoXJwWOahtmWn+fv1bWNPBAloZO6sIqikzE4aloLqtAmkbWNPxZhCwLmjOgV1SoJVxREZB9XBZL4JYGHh49o7A593WNVuG/uqoSRcHhXrTJGljqC1Y7JqazL6qNA0+JGHhB43F7A3cEqotRYQXXxysKviawvPKTsAc4YYfDbwydBHzR9jDgC2DAVGXVIxdFTfxwOy581dgLdKlATH+rLrAHU0k39Vo24h4BZgt1C8XwUWAGYDDgee7yIzgakJu6Fnj5Cw7Ic9DKQGpjKRclhK7Hadrw0F5YKIHCeFBjmq9aJzKIl5BjqqqtfW1G5QgtcTKtXW+FAloQuBbaPXrr4kuZ92mJwErQ77euEt3sWwz5U2qTvfsOSmfDdIszsq4UcD38XiEig5pothW9hruwO4oa5p10TQIsCN0equ7fxNARGlEC2UDGPrjzjbbQ+cN0CQ4cwwpmLv0USV3DaClZny16irAm5+Q+YgoUU5KA22MtODjMEjexalXz4l473FZCQw/w5XWBreAkhR+OMIVbb6fVT+zSfm3fvj93B6WDIijPmnLr9nXZ53J50QL/cwOi1NuHH3QSogDGWGt/QYVfQWCwT7YOZac7RPjg44R9zvsAXjLanaSzhNIS6BMjEeB7wIPNW06LiW6cj8KoK2jqLIXpkVXhI83ciDBM0drZrHgffim7S3eXrN8KDG/lguQa4vScbL14FH/wckpSrW8lhP8X6FuUaPMqeoQqfS2RTgcUQ15U3AAuAY4LU43+gl2tq85L04C4NGcjR6CUGO151XjLhbe5+rI14wLgy7xIqZtqQ9/zwZYcn88sfA4m5ez4B6kG1/ReNLooucQpgepe1szg3OrcVYStC4H9zPL7RAT1ChwSY9vCdo0hYvfF9PUKHBJj28J2jSFi98318TGTs436QNiQAAAABJRU5ErkJggg==" width="52" height="20" /></span><span class = "S11">を求め，平均近点角</span><span style="font-family:Cambria, 'Times New Roman', serif; font-style: italic; font-weight: normal">M</span><span class = "S4">を計算します．</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">t_toe = t - Eph.toe;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S12">if </span><span class = "S7">( t_toe &gt; 302400)</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">    t_toe = t_toe - 604800;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S12">elseif </span><span class = "S7">(t_toe &lt; -302400)</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">    t_toe = t_toe + 604800;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S13">end</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">M = Eph.M0 + n*t_toe;</span></div></div></div></div><div class = "S0"></div><div class = 'SectionBlock containment'><div class = "S3"><span class = "S10">【アルゴリズム4.1の5】</span><span class = "S11">　ケプラー方程式を解いて離心近点角</span><span style="font-family:Cambria, 'Times New Roman', serif; font-style: italic; font-weight: normal">E</span><span class = "S4">を計算します．</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">E = M;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S12">for </span><span class = "S7">j = 1 : 10</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">    E_old = E;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">    E = E - (M - E + Eph.e*sin(E)) / (Eph.e*cos(E) - 1);</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S8">    </span><span class = "S12">if </span><span class = "S7">abs(E - E_old) &lt; 1e-14</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S8">        </span><span class = "S12">break</span><span class = "S7">;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S8">    </span><span class = "S13">end</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S13">end</span></div></div></div><div class = "S15"><span class = "S4">ここでは，反復計算の終了条件として</span><span style="vertical-align:-7px"><img src="data:image/png;base64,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" width="65.5" height="22" /></span><span class = "S4">に設定しています．また，反復回数の上限を10回としています．</span></div></div><div class = "S0"></div><div class = 'SectionBlock containment'><div class = "S3"><span class = "S10">【アルゴリズム4.1の6】</span><span class = "S11">　真近点角</span><span style="font-family:Cambria, 'Times New Roman', serif; font-style: italic; font-weight: normal">&#957;</span><span class = "S4">を計算します．</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">nu = atan2(sqrt(1-Eph.e*Eph.e)*sin(E), cos(E)-Eph.e);</span></div></div></div></div><div class = "S0"></div><div class = 'SectionBlock containment'><div class = "S3"><span class = "S10">【アルゴリズム4.1の7】</span><span class = "S11">　緯度引数</span><span style="font-family:Cambria, 'Times New Roman', serif; font-style: normal; font-weight: normal">&#934;</span><span class = "S11">，軌道半径（動経）</span><span style="font-family:Cambria, 'Times New Roman', serif; font-style: italic; font-weight: normal">r</span><span class = "S11">，軌道傾斜角</span><span style="font-family:Cambria, 'Times New Roman', serif; font-style: italic; font-weight: normal">I</span><span class = "S11">の補正値</span><span style="vertical-align:-5px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC0AAAAkCAYAAAAdFbNSAAADwklEQVRYR+3Xach9UxQG8N/fmIQohRJF4YMphVCUKREyJmPIkGQqY8g8FEKEKGPGjBGS+QufCMUXUjJEhMxjj9bR+R/n3nPef3rz6u66de89e6/97Gc/61nrLLIAx6IFiNkM9Hzd2ozpGdNTGPhfyyOH2wQnYiesgw/xGh7BU/jmvyaP/XET7sCN+Arr4Qgcj/dwMp7BHxPAb4TrsWPreQ5+Ny7Gj2MPPUYeq+BWLI2jCnATfxmchstxQX0mgc6azL8Ep+MtHIB3x4Jt5o0BvTbuxfs4Ad92NtkA9+Nq3DkCwGF1Y83UsP0OXsITdWu/T4szBnTD9LY4BM93Ai6FzPkOP/c8y6F2xfaIRPI7I0zn5n6pZ/m+ceXI2dNuYAzobLAX7irAx+KzAUYTd/OSyx54BbfhdWyHW/AmDixmE24lXNHKkWPwct8+Y0FHi9FsGAj46PjzCcATM2BuwLI4pZLtp5p/cP3ugs7jNSp/dsdziJQ+6e4zFnQkEOauwzblIEmmSKI7Yo33lRTOxFX4tTVpGuhMi0yS+Bn74uG5gg7YaPEMrIsny7I2RR+gOMz5OLc8/CB80Nl0CPQWlZBr4rKK9Vs7xjSmVygZhNGbK8CXdYj49WqI7sJqM9bCPdih2DoJ388RdONGISb7Rl4/jAG9YvlpNo3xX9pa2NZ3V3cb4oFygfNwUY98hpheItBhP4GTcJHD0fi0s/mWeBS5wjjL4/U8tvhqff83QF9TMlzMSvvkESApEukxAjhW1R2r1qGS5W1wW+PZsq8lBd2OcSoCfLHRB3pPPNbjo+2F0XuCxbPTi8QC0zusXxpPMrX/b6+dJo/giYbjOLG6vcvbB0En8y/EQ8X01z1MpxDEhw/t9Bzt/18smX08h0SMQ6WBiswC/Bw0/v53mC7Ty1Xzk9P2Zm6tbLvEcTW3CdpUzxwgh4qbtJuoSUynsFxZax6sNri38nZBx2eT8WcNgE57mT76I6RtTcPTjDhPKmc+aYaOxAst4A3o9B6xzIydq6jkoHGrlPm+wvXX5D5NNxXp6Tr1F53rXbn64pTYSCltabviZfryVc2SjLmVHDCd4tvYrUBlXjrGN6p5yotEepTBl4k+0I2uUo73KzdocLf75yTrUPOUhN0KuyCukIKRopTR13v0pM8//5pUEVO6U/XiCOm8wsLqOLyAxqNTKbv+PbTpKHcYE2TSnFSmMLlP650wjnB7FZCuJIb2ig3GJjcrH8/8aD4udG1PLz4x3tgubwjQvD6fgZ4vumdMz5iewsCClMefwsr1JWcYarEAAAAASUVORK5CYII=" width="22.5" height="18" /></span><span class = "S11">，</span><span style="vertical-align:-5px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAAAkCAYAAAAOwvOmAAAC7klEQVRYR+3WXeiecxwG8M+QyMuidkAtipoTk1YOrFDbnChKRIYRsVlC8jaNvHOA8hZFeR9S3oXWGjlx4IByoLRSauQtb01L0aXvo6fb/Tz377+NdvA89fT/9/y+9/W77ut7fV/m2Q0/83ZDTmakWrMyU2qmVKsCrXGtnkrcYlyO5TgMX+IjvIK38XPrpUNxraTOxKN4Co/gRxyBC7AGn+NKvIs/hy4dOm8hNR+PY09cVIRGuHvhatyNW+r7v5BaiA3YgrX4pfOmi/Ai7sPTQyq0nM9FqaU4F5s6wHsgav6G7S2XDsW0kArGaXimCF2Kb4aAd+a8lVS8E8+sK3Lx0bc7c/G0Z1tJJUXH4gEcXxV4baWsi78et479uBqPYT+cX9V6NF7DhZ3C+fuxIVIhcyKuw+F4C8twDK7Hvfijx2PpZU9if5yM7/FQ/T8Kv78w/uXDaaT2rXKPInnTu/BDkUy/OhiX4IWeVByFl4pMUn0j3sTzSME8i2vwXF8aJ5GK1HfgCtyOO7GtAMb9tbFSsrUDfgLeL/9FycSlrTT1sD5S+W1lASZdF+PrzqXH4VUcUpX5euc8FZoJkM+kNE/0eh+pXJQmGF+E0BM9Tx9UpE/BTbhtLGaf8tpl5cG+l5pauH2kTq3K+ARn1VzrgsRvMWoUySyMb36voAXlnWkvNWdSo5J+uZT6qQfhADyM83pm3hK8gV9xBj6daz/rKrV3DderquLyd2TwcexDq3JOwqgPjc6jbioy5j5nR5psl1Q2gfjjhgFS6VXZo75C1prPilHwbq7vxD40pFyfp7KeZFV5p9LzXQfkQDxYrSCpztoyaqCjNSdp6yo4xOWf8z5S6dxpbtk0A/7eGNr4/pQx0R3OR1bq4qtMgg+amYwFTmqeAUzXTkXdU+tuqmpVEUmPSqfv9q8V9RIf42x8sStJBSvLW5Q4fWwn31wz7cOemZdnUhhZ9qZV7iDPoYE8CPBfBMxItao6U2qmVKsCrXF/AROjmCUnluiaAAAAAElFTkSuQmCC" width="18.5" height="18" /></span><span class = "S11">，</span><span style="vertical-align:-5px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAkCAYAAABxE+FXAAAC80lEQVRYR+3WbeieYxgG8N9Y8hKifKDWlA98QVIIRdk+CSWSd0VeNkLKW1FsMz6gTWSiZsxbysuatyRplA8+bOWDSKkVi8gkktCh89b9v3Y/T/fW9Ff+Vz09dV/XdR7neZzneZzXPLO45s0itjnwWWF/jvb/NO1JzzG4AYuwEF/hY7yCN7B9ZyMYm/Pz8TiexmP4AUfgClyHz3AT3saf5cQduK9x6HOchy35Pgb8QDyJPXFlAXc25+MW3I976teB74FLsbYOx7Hr8UV3eQz4AjyPL7EUPzXRHIkX8RDWNXunYFN9uxZr+vtjwLvIY+gSvNcAJMKc+Rm/NXuL8Q6+xln4ZGfBc/4cPFPA12DbyOK6uRh5Fxfh210BT26T0zvLieR5hqEBZ/bGg1hSRZo7v+4KeKg9Dqtxchm7taieRMJhWI/TsUO+x1R7QE/DbTgcG3EGjsXtFdnvE9CPxwYcWjY+aM9NK7h9qo0SYap0Jb4vQ+n3g3E1XpgAfjGexUeV74jSjDUJfD+swI1YXmLxS93s5z+FdFlVc99wNGEZIjQp1KEWHRSZOBSvcyk0X4VvGqdPwKtFaTrh9Wa/a8+o2V0VSCc+/xwdijw5ilhEwwP81ACtB5VzZ+LuirJ/7Ci8hKOrTVvn/j47BH42XsNmXFC63eKnHh5Gej5a37ZRJy4ztHxMzkPTvXi5Iv9xIPL98Whpd6vpOd4NlaQt+p5BtMNqI9+rhkSUKRWe/67Q+pen9fC+WFWOh520ZCu7g7T3q3QaeHo9c3wrMm4/7XmWWf9cidHlA8NmasFlbGaEvlWUfdfwdQAeqRZLijJO+0KTAfQmkppT8eEkCRwquChZxCEvl7RKplK3+vM7RdkOmdhLqqLp0wp2YrVnI5IaFcsgeKCeSYcgNAYwPR7l6/d/gNNaT+DEmvsXFgt/jCm4/pk8EgJ0bu/N9n69TPJAaDX9pGIpdPfX4FCZ1OeTUrTbv495yex20M7gHPi/Ru00w/9f2v8CTieeJYvF9NIAAAAASUVORK5CYII=" width="15.5" height="18" /></span><span class = "S4">を計算します．</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S8">Phit = Eph.omega + nu;                              </span><span class = "S9">%補正前の緯度引数</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S8">dPhi = Eph.Cus*sin(2*Phit) + Eph.Cuc*cos(2*Phit);   </span><span class = "S9">%緯度引数補正値</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S8">dr   = Eph.Crs*sin(2*Phit) + Eph.Crc*cos(2*Phit);   </span><span class = "S9">%軌道半径補正値</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S8">dI   = Eph.Cis*sin(2*Phit) + Eph.Cic*cos(2*Phit);   </span><span class = "S9">%軌道傾斜角補正値</span></div></div></div></div><div class = "S0"></div><div class = 'SectionBlock containment'><div class = "S3"><span class = "S10">【アルゴリズム4.1の8】</span><span class = "S11">　緯度引数</span><span style="font-family:Cambria, 'Times New Roman', serif; font-style: normal; font-weight: normal">&#934;</span><span class = "S11">，軌道半径（動経）</span><span style="font-family:Cambria, 'Times New Roman', serif; font-style: italic; font-weight: normal">r</span><span class = "S11">，軌道傾斜角</span><span style="font-family:Cambria, 'Times New Roman', serif; font-style: italic; font-weight: normal">I</span><span class = "S4">を計算します．</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S8">Phi = Phit + Eph.Cus*sin(2*Phit) + Eph.Cuc*cos(2*Phit); </span><span class = "S9">%緯度引数</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S8">r = a*(1-Eph.e*cos(E)) + dr;                            </span><span class = "S9">%軌道半径</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S8">I = Eph.I0 + Eph.Idot*t_toe + dI;                       </span><span class = "S9">%軌道傾斜角</span></div></div></div></div><div class = "S0"></div><div class = 'SectionBlock containment'><div class = "S3"><span class = "S10">【アルゴリズム4.1の9】</span><span class = "S11">　昇交点経度</span><span style="vertical-align:-7px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAoCAYAAACfKfiZAAAChUlEQVRYR+3WS4iPYRQG8N9EYeEeC5SUohQLGyFssJFLyD0Lt3K/bBAKoZQUKWIj93tZWJBriAWFlY2SWJFbEiU69f6nmfH/LmOmmdS8q6++03mf9znPec6p0cqnppXv1wagjYE2Bv4bBrpgEuZgJHrgNR7jCq7hy794ShED8X8q9qQLDuI2fmAIliZQz7ACD/G7MUDyAMS/ePFh3EoXvG2QvAPWY3diZCHuNheAoTiLbpiNexmJe+MoJuMCluFjWRBZDMTLdmEDLmIxPuckjUuDqa+YhptNBdAfp5PgtiYwebUdgevojM1JM6UwZDEwpk4t5+NUQbZBOIdhOIJ1+F4GQRaAeTiZEkzAjYJkPRPIiTiRBBvlKDxlAIzGg9YEEB0Q9OadPomBcc1VgqZooFlEODB5wHBsw84CBkbhfiM0U5suSwOdsD+ZShlRVXzgDkLA7xoA7ouw8fCIevnyrHhKCn6FWXiZwUKY1l6sTh4Q37+qxPZK3hKC3l6ZGXkAuidBzcR0XM4AMABn0LEAaKWsO3C1kqtoGo7F8TQBV+JbFRCLcAxrcSBnGo7HIczA8ywAFUOJOoX7tU/zYE3GQKoMok9YlUZ2hZGw8LoGFu4YprYA77MAhJcHylg4tuANYhmJun6oYrEhuKA0WHiRYpcg2IrLHqWLojz70h6xET+zANRVf0O2Y+moK8bGxFaMKsZ7zIrcNgzq4lVNAdCwHcNPLqUWrWfrRSIsHCYlA6JUyzE3bU6FRlQyb6mwdslJ+1Wbki3BQNfUpk+rLSotAWAwzqeuqjWgskZUiuOCoDCgWNfC1P5abFuCgU1pbY9ZEmJ8UtSGzfHq0jlagoFcMG0AWp2BP3hpkyn7naBuAAAAAElFTkSuQmCC" width="16" height="20" /></span><span class = "S4">を計算します．</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Omegal = Eph.Omega0 + (Eph.Omegadot - Earth_rate)*t_toe - Earth_rate*Eph.toe;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Omegal = rem(Omegal+2*PI,2*PI);</span></div></div></div><div class = "S15"><span style="vertical-align:-7px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAoCAYAAACfKfiZAAAChUlEQVRYR+3WS4iPYRQG8N9EYeEeC5SUohQLGyFssJFLyD0Lt3K/bBAKoZQUKWIj93tZWJBriAWFlY2SWJFbEiU69f6nmfH/LmOmmdS8q6++03mf9znPec6p0cqnppXv1wagjYE2Bv4bBrpgEuZgJHrgNR7jCq7hy794ShED8X8q9qQLDuI2fmAIliZQz7ACD/G7MUDyAMS/ePFh3EoXvG2QvAPWY3diZCHuNheAoTiLbpiNexmJe+MoJuMCluFjWRBZDMTLdmEDLmIxPuckjUuDqa+YhptNBdAfp5PgtiYwebUdgevojM1JM6UwZDEwpk4t5+NUQbZBOIdhOIJ1+F4GQRaAeTiZEkzAjYJkPRPIiTiRBBvlKDxlAIzGg9YEEB0Q9OadPomBcc1VgqZooFlEODB5wHBsw84CBkbhfiM0U5suSwOdsD+ZShlRVXzgDkLA7xoA7ouw8fCIevnyrHhKCn6FWXiZwUKY1l6sTh4Q37+qxPZK3hKC3l6ZGXkAuidBzcR0XM4AMABn0LEAaKWsO3C1kqtoGo7F8TQBV+JbFRCLcAxrcSBnGo7HIczA8ywAFUOJOoX7tU/zYE3GQKoMok9YlUZ2hZGw8LoGFu4YprYA77MAhJcHylg4tuANYhmJun6oYrEhuKA0WHiRYpcg2IrLHqWLojz70h6xET+zANRVf0O2Y+moK8bGxFaMKsZ7zIrcNgzq4lVNAdCwHcNPLqUWrWfrRSIsHCYlA6JUyzE3bU6FRlQyb6mwdslJ+1Wbki3BQNfUpk+rLSotAWAwzqeuqjWgskZUiuOCoDCgWNfC1P5abFuCgU1pbY9ZEmJ8UtSGzfHq0jlagoFcMG0AWp2BP3hpkyn7naBuAAAAAElFTkSuQmCC" width="16" height="20" /></span><span class = "S4">の値は</span><span style="vertical-align:-5px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGsAAAAkCAYAAACOscS1AAAC+0lEQVRoQ+3aS+jUVRQH8I8RYkJGLgNRUIkgLIhIaBFoLUQshBYWki6yQiipCCMIUaLaqBBpKeVjUSnULhGiNkGLiKDHwsJA3RSmSNHLHlCcOAPDMH////H/u/znyr0wMPwe934f99xzzjCztFGNArOqQdqAamZVtAmaWc2sihSoCGqLrGZWRQpUBLVFVjOrIgUqgtoiq5lVkQIVQW2R1cyqSIGKoLbIamZVpEBFUEtG1iI8jtW4cQRNfsAafD7CO+P2aBHuJcyKOddiVyp4Csvy+5f4O79fhaVYiG9xJq+HWVtxdtwcmAKeotxLmHUfnsYz+AwL8Da+yOsXk/R1eAP3Yx2OTkGMcX+kKPcSZt2On3Aylb0Tx7ENu/vUXoIjmJeGfdWxExG5d+EJrMT3OJYb5Bv8O8F6V+NmnMCfI2Iqyn2YWZFfYpffMgLQfXgSfwx551G8nsJ93Hf/HnyAD/Egzo2w3mSPhuAbcnNcO/DwLziElxBHbv8IPR7Ai3gI/XgnW3PY/U65lzZrDnbijjzqvutjFOZGXotoexZ/XY4aE7yzAgfwKvbjV0TSfwSbMB8Xcu2DGXVzM9e+gNcS9z/TwNQ59xLHYD+/G/AWzuNh/Jw3r0mhYuc9hojMrsb1eBOfTiB4mLY9I2fYmhFV8fltmoA6517arF6+iggKgXp5okfkNqzCJ9MUZvAoiyrzx8ydw6aOfHYrNuLerEg/yoh6/zJy1bA1Oude2qzeUTdY7S3PfPV15qte2d6hZzM+VefcS5oViX0P7h7S5EbyPpyV2Rb8PuPSdgugCPeSZkUj/G42u/3V3my8nNXjc1mVdSvVzM9WhHsps2LeOAaiEtw70Az3FxfrswCJa5FHppvUZ94m//8Xswj3UmbdhHeyV3tqoBnulbSbs7yOhB6RF71YJPnaRzHupcx6HjtS9fgVYbC5jALjFSzGe1kqn67dpcRfjHsps64Q3ceLRjNrvPy4JJpmVjOrIgUqgtoiq5lVkQIVQW2RVZFZ/wHYxcElB6O/swAAAABJRU5ErkJggg==" width="53.5" height="18" /></span><span class = "S4">の範囲で表現されるように処理しています．</span></div></div><div class = "S0"></div><div class = 'SectionBlock containment'><div class = "S3"><span class = "S10">【アルゴリズム4.1の10】</span><span class = "S11">　軌道面内での衛星座標</span><span style="vertical-align:-7px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAoCAYAAADkDTpVAAAB9klEQVRIS+3VS8hNcRQF8N83QpFISso3YUoRMxkoM89QXhPPifIYSElIInyUSMIIM0ImDCRJ5Dn0iEQxQRgokUdb+9Rx3XvPVecrg/uvOzlnn7X2Xnut/+3Rz6enn/F1CSoV7krUlahSgcqCrov+T4km4RJGZXtbsQs/+X05bstf0f1uRM33ZuO0WvIYHMJsXMYyvEuAYTiCRXiJ5biWDfzF0c5FU3ABgzEXV0sEJzGxCjzq2xEMwkGswU7swI/sfDtW4XrVlqtyMB3ncR9LMRUbsQ63qsCrJoj3ofcxLMBpjMXaJOwEv6O/zHk4hxspy5OOkLOoSqLh2JPA4Zj5uNeEYAX2IuqjLia+WyXR6Fzyc3xLrxfLbvR8kY/VmIM7RROtJuhNr9/EAUxIy75KF71omGIg+hDfRWY+tCMYh8N4hk34jKE4kRKtzxBGsoszAqfwsDHVjRMU4HFNLMTjEsiGnCZSG12+Lr0bj7OZlTPl6coEBfgMPErfP2gCEnVHsaUkxRLsw8xGC5cJZuFiCTA6WolP+WxI7iW6j3MFAfwxkz4Zi/G21QT/Yu9ybYQx9H+KzfhaN0Ghf7goUv/HqQpaJ1OFtHGNxO5u101QBGxa7uNN3QQjcRwDkuB9nQTlmzZw92fIvtS95LZ7qmPJXYJOotC65hdBwWMp8FG+dgAAAABJRU5ErkJggg==" width="12" height="20" /></span><span class = "S4">，</span><span style="vertical-align:-7px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAoCAYAAADkDTpVAAACPUlEQVRIS+3WS6jNYRQF8N9NEkVJBjJQIpSUzBDlOVFmCIUSA688Em6hhEJEDGQg70dGmCDkVSYUJkzEgBgoETIQ7dv+6zjO//yPwS2Dc0bn3m9/e+1v7bXWvR26+dPRzf21ASoZblPUpqiSgcqCtor+P4r64CCW5mjXsAAfakYdiqOYlr+7gGX41Og5jZbcC9uwGU8wFy/qLg/E2QQ5hI343ipA1E3HdTzDHDyvuzwAZzAG83C3bBllMh2HKxiEiXhQ1yAaX8ItrMW3fwUYhvMIoNm4XNMghoqmG6qmjztlLygomImFSUeBMRin8BidZdwXxWUAvXEAy7EFu/NC1K/GkpLl/8VUGUAP7Eglbc3vcXkUzmFfvupndhyNkxiLz9iO/c0oirPgOYpC8/E9PnvQD6sa6H4S7mB9vr4LvFnYhcFOJ98rMQubcidPG6gm/HIMM/CwagdxPgH3EW7eib04XEdNbZ9Y+NR0/ttWAEbiYlLyMb0Qjv3SYPq+OIKv9b5oRtGQjIPx2Tzk+qrEUCMQmXQi+f9d1gygf/IfClmUCywzbBEtk+tjoxlAFMdE8fRQ04+y7innEMF8vK6tKwMIvR/Ho0zKRrwXfQr+4+cV6YOmFA1PtUSAhZPfN5k8jopdXa1x/B8AEbVrMpqnpJlimTHNm4rmcVwYLPR/o74+KCrsXpxFkIUc37XQPCIlaneVxHqXk+PPYU/czFi4XZWQNcDrMndiD/ewGC9bWXILw7dW0v7Hq5KnbqfoF91AcSle9YVwAAAAAElFTkSuQmCC" width="12" height="20" /></span><span class = "S4">，</span><span style="vertical-align:-7px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAoCAYAAADkDTpVAAAB0UlEQVRIS+3Uy6tOYRTH8c9BLilFcoYmDExMJDNmysAlZeCWRIiRlEiSpOSSAZ1IklsMTAz8ARS5JJlQZgaUhIFEcmvV2tqO877PVvuUwV7Dvdezvs/6rd96BoxyDIxyfR2gqHAnUSdRUYFiQuei/1eiWbiOecUrshnne+X1GvJC3MZT7Md9/Mgik3EY63ATW/HmXwFxaC82JKg6Pw67cAQPsBHP+3U5Ugfjs8BbHMX3LBDFd2ZHz7ADj0sSNt2DyFuNM3g/Qmc9OU0Bi3AR07AN1/CzdPv43wQwBxewAHtwAt+aFG8CmI3TWFwovinnFR2+xCo8KgEGcRbLMYTd+NTj5qHEAWzBCjys8npJFF4PB21v4nVMTOlmYj0+9APUvX4r7RhtVzEFp3AvO4zv03EZT9LGlbX/GvIYrElJwuvDF6my60msxN2kzsUNHMTVuox1iepe/5x2vFNLnoQl2IdXeZGqs7U4hqXDl68OiKFeSseUXBhyxCZ/xFgcwvyExgvwO5rsQQk2NfV/kVb+2jag0j8WMGz9R7TRwTJcSWnjWW8VUC1YvFUx6NdtA2bgHCYk4F2bgBhuaB7vTsTxXLIvbQ+5r8vaGHIHKC1y//+/AMAJVylnQyeCAAAAAElFTkSuQmCC" width="12" height="20" /></span><span class = "S4">を計算します．</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">xI = r*cos(Phi);</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">yI = r*sin(Phi);</span></div></div></div></div><div class = "S0"></div><div class = 'SectionBlock containment'><div class = "S3"><span class = "S10">【アルゴリズム4.1の11】</span><span class = "S11">　WGS-84座標系の座標</span><span style="font-family:Cambria, 'Times New Roman', serif; font-style: italic; font-weight: normal">x</span><span class = "S11">，</span><span style="font-family:Cambria, 'Times New Roman', serif; font-style: italic; font-weight: normal">y</span><span class = "S11">，</span><span style="font-family:Cambria, 'Times New Roman', serif; font-style: italic; font-weight: normal">z</span><span class = "S11">に変換します．</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">sat_xyz = [ xI*cos(Omegal) - yI*cos(I)*sin(Omegal);</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">            xI*sin(Omegal) + yI*cos(I)*cos(Omegal);</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">            yI*sin(I) ];</span></div></div></div></div><div class = "S0"></div><div class = 'SectionBlock containment'><div class = "S3"><span class = "S10">【アルゴリズム4.2】</span><span class = "S11">　アルゴリズム4.2を実行し，衛星の速度を求めます．</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Mdot = n;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Edot = Mdot/(1-Eph.e*cos(E));</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">nudot = Edot*sin(E)*(1+Eph.e*cos(nu))/((1-Eph.e*cos(E))*sin(nu));</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">dPhidot = (2*nudot)*(Eph.Cus*cos(2*Phit) - Eph.Cuc*sin(2*Phit));</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">drdot = (2*nudot)*(Eph.Crs*cos(2*Phit) - Eph.Crc*sin(2*Phit));</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">dIdot = (2*nudot)*(Eph.Cis*cos(2*Phit) - Eph.Cic*sin(2*Phit));</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Phidot = nudot + dPhidot;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">rdot = a*Edot*Eph.e*sin(E) + drdot;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Omegaldot = Eph.Omegadot-Earth_rate;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">Idot = Eph.Idot + dIdot;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">xIdot = rdot*cos(Phi) - yI*Phidot;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">yIdot = rdot*sin(Phi) + xI*Phidot;</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S8">sat_xyz_dot = [ (xIdot-yI*cos(I)*Omegaldot)*cos(Omegal) </span><span class = "S13">...</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">                     - ( xI*Omegaldot+yIdot*cos(I)-yI*sin(I)*Idot )*sin(Omegal);</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S8">                (xIdot-yI*cos(I)*Omegaldot)*sin(Omegal) </span><span class = "S13">...</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">                     + ( xI*Omegaldot+yIdot*cos(I)-yI*sin(I)*Idot )*cos(Omegal);</span></div></div><div class = 'inlineWrapper'><div class = "S6 lineNode"><span class = "S7">                yIdot*sin(I) + yI*cos(I)*Idot ];</span></div></div></div></div><div class = "S0"></div><div class = 'SectionBlock containment'><div class = "S3"><span class = "S4">計算結果は以下のようになります．</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper outputs'><div class = "S6 lineNode"><span class = "S7">sat_xyz'</span></div><div class="outputParagraph" style="white-space: normal; font-style: normal; color: rgb(64, 64, 64); font-size: 14px;"><div class="inlineElement embeddedOutputsVariableStringElement" uid="3D1DE7BA" data-testid="output_0" data-width="1148" style="width: 1178px; white-space: pre; font-style: normal; color: rgb(64, 64, 64); font-size: 12px;"><div class="textElement" style="white-space: pre; font-style: normal; color: rgb(64, 64, 64); font-size: 12px;"><div style="white-space: pre; font-style: normal; color: rgb(64, 64, 64); font-size: 12px;"><span class="variableNameElement" style="white-space: pre; font-style: normal; color: rgb(64, 64, 64); font-size: 12px;">ans = </span>           -20659028.17831          5326128.44396745          15881095.5025514</div></div></div></div></div><div class = 'inlineWrapper outputs'><div class = "S6 lineNode"><span class = "S7">sat_xyz_dot'</span></div><div class="outputParagraph" style="white-space: normal; font-style: normal; color: rgb(64, 64, 64); font-size: 14px;"><div class="inlineElement embeddedOutputsVariableStringElement" uid="AA10BC3A" data-testid="output_1" data-width="1148" style="width: 1178px; white-space: pre; font-style: normal; color: rgb(64, 64, 64); font-size: 12px;"><div class="textElement" style="white-space: pre; font-style: normal; color: rgb(64, 64, 64); font-size: 12px;"><div style="white-space: pre; font-style: normal; color: rgb(64, 64, 64); font-size: 12px;"><span class="variableNameElement" style="white-space: pre; font-style: normal; color: rgb(64, 64, 64); font-size: 12px;">ans = </span>         -1859.22444730515         -819.253476702712         -2122.52735123541</div></div></div></div></div></div><div class = "S15"><span class = "S4">速度ベクトルの大きさを求めると</span></div><div class = 'LineNodeBlock contiguous'><div class = 'inlineWrapper outputs'><div class = "S6 lineNode"><span class = "S7">norm(sat_xyz_dot)</span></div><div class="outputParagraph" style="white-space: normal; font-style: normal; color: rgb(64, 64, 64); font-size: 14px;"><div class="inlineElement embeddedOutputsVariableStringElement" uid="548F56D7" data-testid="output_2" data-width="1148" style="width: 1178px; white-space: pre; font-style: normal; color: rgb(64, 64, 64); font-size: 12px;"><div class="textElement" style="white-space: pre; font-style: normal; color: rgb(64, 64, 64); font-size: 12px;"><div style="white-space: pre; font-style: normal; color: rgb(64, 64, 64); font-size: 12px;"><span class="variableNameElement" style="white-space: pre; font-style: normal; color: rgb(64, 64, 64); font-size: 12px;">ans = </span>          2938.19913574439</div></div></div></div></div></div><div class = "S15"><span class = "S4">となって，この衛星は秒速約3kmで飛んでいることがわかります．</span></div><div class = "S3"><span class = "S4"></span></div></div></div>
+<!-- 
+##### SOURCE BEGIN #####
+%% *Project4.1*
+% 軌道パラメータを構造体Ephにセットします．
+%%
+Eph.toe      =  172800;
+Eph.sqrta    =  5.153574548721000e+03;
+Eph.e        =  0.003565959050320;
+Eph.Omega0   =  0.346143924295300;
+Eph.I0       =  0.947957880765000;
+Eph.omega    =  0.337938764963200;
+Eph.M0       =  1.971214280690000;
+Eph.Omegadot = -7.954974213749000e-09;
+Eph.Idot     = -3.071556514086000e-11;
+Eph.Deln     =  4.376610874839000e-09;
+Eph.Cuc      =  2.855435013771000e-06;
+Eph.Cus      =  1.347437500954000e-05;
+Eph.Crc      =  1.134062500000000e+02;
+Eph.Crs      =  54.250000000000000;
+Eph.Cic      = -1.862645149231000e-08;
+Eph.Cis      = -2.793967723846000e-08;
+%% 
+% 諸定数をセットします．
+%%
+Mu         = 3.986005e14;                       %    WGS-84 の地心重力定数 [m^3s^{-2}]
+Earth_rate = 7.2921151467e-5;                   %    WGS-84 採用地球回転角速度 [rad/s]
+PI         = 3.1415926535898;                   %    WGS-84 採用円周率
+%% 
+% 時刻をセットします．
+%%
+time = set_time_struct([2014 4 1 0 0 0]);       %    2014年4月1日0時0分0秒をtimeにセット
+t = time.sow;                                   %    週秒をtにセット
+%% 
+% |*【アルゴリズム4.1の2】*　軌道長半径を計算します．|
+%%
+a = Eph.sqrta * Eph.sqrta;
+%% 
+% |*【アルゴリズム4.1の3】*　平均運動|$n$|を計算します．|
+%%
+n = sqrt(Mu/a^3) + Eph.Deln;
+%% 
+% |*【アルゴリズム4.1の4】*　|$(t-t_{oe})$|を求め，平均近点角|$M$を計算します．
+%%
+t_toe = t - Eph.toe;
+if ( t_toe > 302400)
+    t_toe = t_toe - 604800;
+elseif (t_toe < -302400)
+    t_toe = t_toe + 604800;
+end
+M = Eph.M0 + n*t_toe;
+%% 
+% |*【アルゴリズム4.1の5】*　ケプラー方程式を解いて離心近点角|$E$を計算します．
+%%
+E = M;
+for j = 1 : 10
+    E_old = E;
+    E = E - (M - E + Eph.e*sin(E)) / (Eph.e*cos(E) - 1);
+    if abs(E - E_old) < 1e-14
+        break;
+    end
+end
+%% 
+% ここでは，反復計算の終了条件として$\varepsilon_e=10^{-14}$に設定しています．また，反復回数の上限を10回としています．
+% 
+% |*【アルゴリズム4.1の6】*　真近点角|$\nu$を計算します．
+%%
+nu = atan2(sqrt(1-Eph.e*Eph.e)*sin(E), cos(E)-Eph.e);
+%% 
+% |*【アルゴリズム4.1の7】*　緯度引数|$\Phi$|，軌道半径（動経）|$r$|，軌道傾斜角|$I$|の補正値|$\delta\Phi$|，|$\delta 
+% r$|，|$\delta I$を計算します．
+%%
+Phit = Eph.omega + nu;                              %補正前の緯度引数
+dPhi = Eph.Cus*sin(2*Phit) + Eph.Cuc*cos(2*Phit);   %緯度引数補正値
+dr   = Eph.Crs*sin(2*Phit) + Eph.Crc*cos(2*Phit);   %軌道半径補正値
+dI   = Eph.Cis*sin(2*Phit) + Eph.Cic*cos(2*Phit);   %軌道傾斜角補正値
+%% 
+% |*【アルゴリズム4.1の8】*　緯度引数|$\Phi$|，軌道半径（動経）|$r$|，軌道傾斜角|$I$を計算します．
+%%
+Phi = Phit + Eph.Cus*sin(2*Phit) + Eph.Cuc*cos(2*Phit); %緯度引数
+r = a*(1-Eph.e*cos(E)) + dr;                            %軌道半径
+I = Eph.I0 + Eph.Idot*t_toe + dI;                       %軌道傾斜角
+%% 
+% |*【アルゴリズム4.1の9】*　昇交点経度|$\Omega_l$を計算します．
+%%
+Omegal = Eph.Omega0 + (Eph.Omegadot - Earth_rate)*t_toe - Earth_rate*Eph.toe;
+Omegal = rem(Omegal+2*PI,2*PI);
+%% 
+% $\Omega_l$の値は$-\pi \sim \pi$の範囲で表現されるように処理しています．
+% 
+% |*【アルゴリズム4.1の10】*　軌道面内での衛星座標|$x_I$，$y_I$，$z_I$を計算します．
+%%
+xI = r*cos(Phi);
+yI = r*sin(Phi);
+%% 
+% |*【アルゴリズム4.1の11】*　WGS-84座標系の座標|$x$|，|$y$|，|$z$|に変換します．|
+%%
+sat_xyz = [ xI*cos(Omegal) - yI*cos(I)*sin(Omegal);
+            xI*sin(Omegal) + yI*cos(I)*cos(Omegal);
+            yI*sin(I) ];
+%% 
+% |*【アルゴリズム4.2】*　アルゴリズム4.2を実行し，衛星の速度を求めます．|
+%%
+Mdot = n;
+Edot = Mdot/(1-Eph.e*cos(E));
+nudot = Edot*sin(E)*(1+Eph.e*cos(nu))/((1-Eph.e*cos(E))*sin(nu));
+dPhidot = (2*nudot)*(Eph.Cus*cos(2*Phit) - Eph.Cuc*sin(2*Phit));
+drdot = (2*nudot)*(Eph.Crs*cos(2*Phit) - Eph.Crc*sin(2*Phit));
+dIdot = (2*nudot)*(Eph.Cis*cos(2*Phit) - Eph.Cic*sin(2*Phit));
+Phidot = nudot + dPhidot;
+rdot = a*Edot*Eph.e*sin(E) + drdot;
+Omegaldot = Eph.Omegadot-Earth_rate;
+Idot = Eph.Idot + dIdot;
+xIdot = rdot*cos(Phi) - yI*Phidot;
+yIdot = rdot*sin(Phi) + xI*Phidot;
+sat_xyz_dot = [ (xIdot-yI*cos(I)*Omegaldot)*cos(Omegal) ...
+                     - ( xI*Omegaldot+yIdot*cos(I)-yI*sin(I)*Idot )*sin(Omegal);
+                (xIdot-yI*cos(I)*Omegaldot)*sin(Omegal) ...
+                     + ( xI*Omegaldot+yIdot*cos(I)-yI*sin(I)*Idot )*cos(Omegal);
+                yIdot*sin(I) + yI*cos(I)*Idot ];
+%% 
+% 計算結果は以下のようになります．
+%%
+sat_xyz'
+sat_xyz_dot'
+%% 
+% 速度ベクトルの大きさを求めると
+
+norm(sat_xyz_dot)
+%% 
+% となって，この衛星は秒速約3kmで飛んでいることがわかります．
+% 
+%
+##### SOURCE END #####
+--></body></html>

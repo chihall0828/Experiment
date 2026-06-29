@@ -1,0 +1,276 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML>
+<HEAD>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+<style type="text/css">
+<!--
+
+table, td{
+}
+.date {
+font-size: 9pt;
+font-weight: bold;
+FONT-FAMILY: lucida sans unicode, century gothic, arial, verdana;
+text-align: center;
+border-width: 1px;
+border-color: #ffcccc;
+border-top-style: none;
+border-right-style: none;
+border-bottom-style: solid;
+border-left-style: none;
+border-collapse: collapse; 
+}
+.doymjd {
+font-size: 9pt;
+FONT-FAMILY: arial, century gothic, lucida sans unicode, verdana;
+text-align: center;
+border-width: 1px;
+border-color: #ffcccc;
+border-top-style: none;
+border-right-style: solid;
+border-bottom-style: solid;
+border-left-style: none;
+border-collapse: collapse; 
+}
+.youbi {
+font-size: 9pt;
+font-weight: bold;
+FONT-FAMILY: lucida sans unicode, century gothic, arial, verdana;
+border-width: 1px;
+border-color: #ffffff;
+border-top-style: none;
+border-right-style: solid;
+border-bottom-style: none;
+border-left-style: none;
+border-collapse: collapse; 
+}
+.kara {
+font-size: 9pt;
+border-width: 1px;
+border-color: #ffcccc;
+border-top-style: none;
+border-right-style: solid;
+border-bottom-style: solid;
+border-left-style: none;
+border-collapse: collapse; 
+}
+.waku_week {
+font-size: 9pt;
+font-weight: bold;
+color: #333999;
+FONT-FAMILY: lucida sans unicode, century gothic, arial, verdana;
+border-width: 1px;
+border-color: #ffcccc;
+border-top-style: none;
+border-right-style: solid;
+border-bottom-style: solid;
+border-left-style: solid;
+border-collapse: collapse; 
+}
+.example2 {
+border-top-style: dotted;
+border-right-style: double;
+border-bottom-style: dashed;
+border-left-style: groove;
+}
+
+-->
+</style>
+
+</HEAD>
+<BODY BGCOLOR="#FFFFFF" TEXT="#333399" ALINK="#CC0000" LINK="#EE6600" VLINK="#EE8800">
+
+<SCRIPT LANGUAGE="JavaScript">
+
+MonthName = new Array("January","February","March","April","May","June","July","August","September","October","November","December");
+DayName   = new Array("Sun","Mon","Tue","Wed","Thu","Fri","Sat");
+youbiBackColor = new Array("pink","lightgrey","lightgrey","lightgrey","lightgrey","lightgrey","lightblue");
+youbiMojiColor = new Array("red","black","black","black","black","black","blue");
+last_day = new Array(31,28,31,30,31,30,31,31,30,31,30,31);
+var gpsZero = 2444244.500;
+
+Query = new Array();
+Query.name = new Array();
+Query.value = new Array();
+
+sliceQuery();
+
+
+var setyear = getQueryValue("year");
+var setmonth = getQueryValue("month");
+
+if(setyear==null){
+    var setweek = getQueryValue("week");
+    // week指定時のyear,monthを決定する
+
+    if(setweek==null){
+        var setMJD = getQueryValue("mjd");
+    // mjd指定時のyear,monthを決定する
+    }
+}
+
+if(setyear != null){
+    var year = setyear;
+}else{
+    var now = new Date();
+    var year = now.getYear();
+    if (year < 2000) year += 1900;
+    setmonth = now.getUTCMonth()+1;
+}
+
+var month = 0;
+
+function ymset(){
+ var yearIndex  = document.ymsetForm.ymsetYear.selectedIndex;
+ var setyear    = document.ymsetForm.ymsetYear.options[yearIndex].value;
+ var monthIndex = document.ymsetForm.ymsetMonth.selectedIndex;
+ var setmonth   = document.ymsetForm.ymsetMonth.options[monthIndex].value;
+ location.href = "test8.html?year="+setyear+"&month="+setmonth+"#"+monthIndex;
+}
+
+
+function sliceQuery()
+{
+    var queryString = window.location.search.substring(1);
+    var slice = queryString.split("&");
+
+    for(i=0; i<slice.length; i++){
+        var pos = slice[i].indexOf('=');
+        if(pos >= 0){
+            var name = slice[i].substring(0,pos);
+            var value = slice[i].substring(pos+1);
+            Query.name[Query.name.length] = name;
+            Query.value[Query.value.length] = value;
+        }
+    }
+}
+
+
+function getQueryValue(name)
+{
+	var value = null;
+	for (var i=0; i<Query.name.length; i++){
+		if (Query.name[i]==name){
+			value = Query.value[i];
+			break;
+		}
+	}
+	return value;
+}
+
+
+first = new Date();
+
+first.setUTCFullYear(year);
+first.setUTCMonth(0);
+first.setUTCDate(1);
+
+first_youbi = first.getUTCDay();
+
+if(year%4==0){
+    if((year%100==0) && (year%400!=0)){
+    }else{
+        last_day[1] = 29;
+    }
+}
+
+yyear = year;
+mmonth = month + 1;
+if(mmonth<=2){
+    yyear = yyear - 1;
+    mmonth = mmonth + 12;
+}
+
+JD_Jan1st = Math.floor(365.25*yyear) + Math.floor(30.6001 * 14) + 1 + 1720981.5;
+week = Math.floor((JD_Jan1st - gpsZero)/7);
+
+MJD = JD_Jan1st - 2400000.5;
+
+
+last_youbi = 0;
+doy = 1;
+
+for(month = 0; month<12; month++){
+    onemonth(year, month, first_youbi);
+    first_youbi = last_youbi + 1;
+    if (first_youbi == 7){
+        first_youbi = 0;
+    }
+}
+
+
+function onemonth(year, month, first_youbi){
+document.write("<a name="+'"'+(month+1)+'"'+"></a>");
+document.write("<TABLE cellpadding=2 cellspacing=0><TR><TD colspan='15' align='center'><B><U>"
+                 +MonthName[month]+", "+year+"</B></U></TD></TR>\n");
+document.write("<TR>");
+
+document.write("<TD class=youbi align='center' bgcolor='green'><FONT color='gold'>GW</FONT></TD>\n");
+for(i=0; i<7; i++){
+    document.write("<TD class=youbi colspan='2' align='center' bgcolor="+youbiBackColor[i]
+                      +"><FONT color="+youbiMojiColor[i]+">"+DayName[i]+"</FONT></TD>\n");
+}
+document.write("</TR>");
+document.write("<TR>");
+hiduke=1;
+
+document.write("<TD class=waku_week rowspan='2' align='center'>"+week+"</TD>");
+week++;
+if(first_youbi != 0){
+    document.write("<TD class=kara rowspan='2' colspan='"+(first_youbi*2)+"><FONT size='-1'>　</FONT></TD>");
+}
+for(i=first_youbi; i<7; i++){
+    document.write("<TD class=date rowspan='2'><FONT color ="+youbiMojiColor[i]+">"+hiduke+"</FONT></TD>");
+    hiduke++;
+    document.write("<TD class=doymjd><FONT color ="+youbiMojiColor[i]+">"+doy+"</FONT></TD>");
+    doy++;
+}
+document.write("</TR>");
+
+document.write("<TR>");
+for(i=first_youbi; i<7; i++){
+    document.write("<TD class=doymjd><FONT color ="+youbiMojiColor[i]+">"+MJD+"</FONT></TD>");
+    MJD++;
+}
+document.write("</TR>");
+
+var exceed  = 1;
+while(hiduke<=last_day[month]){
+    document.write("<TR>");
+    document.write("<TD   class=waku_week rowspan='2' align='center'>"+week+"</TD>");
+    week++;
+    for(i=0; i<7; i++){
+        if(hiduke<=last_day[month]){
+            document.write("<TD class=date rowspan='2'><FONT color ="+youbiMojiColor[i]+">"+hiduke+"</FONT></TD>");
+            hiduke++;
+            document.write("<TD class=doymjd><FONT color ="+youbiMojiColor[i]+">"+doy+"</FONT></TD>");
+            doy++;
+        }else{
+            document.write("<TD colspan='2' rowspan='2'></TD>");
+            exceed++;
+        }
+    }
+    last_youbi = 6 - (exceed-1);
+    document.write("</TR>");
+    document.write("<TR>");
+    if(last_youbi<6){
+        week--;
+    }
+    for(i=0; i<7-exceed+1; i++){
+            document.write("<TD class=doymjd><FONT color ="+youbiMojiColor[i]+">"+MJD+"</FONT></TD>");
+            MJD++;
+    }
+}
+document.write("</TABLE>");
+document.write("<BR>");
+}
+
+if(setyear==null){
+    location.hash = "#"+setmonth;
+}
+
+</SCRIPT>
+</BODY>
+</HTML>
+

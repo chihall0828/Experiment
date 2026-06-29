@@ -1,0 +1,477 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>skyplot</title><meta name="generator" content="MATLAB 9.4"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2018-11-18"><meta name="DC.source" content="skyplot.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><pre class="codeinput"><span class="keyword">function</span> skyplot(p,varargin)
+
+
+<span class="comment">%%%% &#20837;&#21147;&#12458;&#12503;&#12471;&#12519;&#12531;&#12398;&#35299;&#26512;</span>
+nVarargs = length(varargin);
+prn = false;                                                <span class="comment">% &#26082;&#23450;&#20516;&#12434;&#35373;&#23450;</span>
+arrow = false;
+stime = [];
+etime = [];
+<span class="keyword">if</span> nVarargs &gt; 0
+    <span class="keyword">for</span> i = 1 : nVarargs                                    <span class="comment">% prn: on--&gt;true, off--&gt;false, &#26082;&#23450;&#20516;: false</span>
+        <span class="keyword">if</span> strcmp(varargin{i},<span class="string">'prn'</span>) &amp;&amp; (i&lt;nVarargs)
+            <span class="keyword">if</span> strcmp(varargin{i+1},<span class="string">'on'</span>)
+                prn = true;
+                i = i + 1;
+            <span class="keyword">elseif</span> strcmp(varargin{i+1},<span class="string">'off'</span>)
+                prn = false;
+                i = i + 1;
+            <span class="keyword">end</span>
+        <span class="keyword">end</span>
+<span class="comment">%</span>
+        <span class="keyword">if</span> strcmp(varargin{i},<span class="string">'arrow'</span>) &amp;&amp; (i&lt;nVarargs)      <span class="comment">% arrow: on--&gt;true, off--&gt;false, &#26082;&#23450;&#20516;: false</span>
+            <span class="keyword">if</span> strcmp(varargin{i+1},<span class="string">'on'</span>)
+                arrow = true;
+                i = i + 1;
+            <span class="keyword">elseif</span> strcmp(varargin{i+1},<span class="string">'off'</span>)
+                arrow = false;
+                i = i + 1;
+            <span class="keyword">end</span>
+        <span class="keyword">end</span>
+<span class="comment">%</span>
+        <span class="keyword">if</span> strcmp(varargin{i},<span class="string">'stime'</span>) &amp;&amp; (i&lt;nVarargs)      <span class="comment">% stime: &#25351;&#23450;&#12354;&#12426;&#12398;&#22580;&#21512;stime&#12395;&#26178;&#21051;&#27083;&#36896;&#20307;&#12434;&#12475;&#12483;&#12488;</span>
+            stime = set_time_struct(varargin{i+1});
+            i = i + 1;
+        <span class="keyword">end</span>
+<span class="comment">%</span>
+        <span class="keyword">if</span> strcmp(varargin{i},<span class="string">'etime'</span>) &amp;&amp; (i&lt;nVarargs)      <span class="comment">% etime: &#25351;&#23450;&#12354;&#12426;&#12398;&#22580;&#21512;etime&#12395;&#26178;&#21051;&#27083;&#36896;&#20307;&#12434;&#12475;&#12483;&#12488;</span>
+            etime = set_time_struct(varargin{i+1});
+            i = i + 1;
+        <span class="keyword">end</span>
+
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+ne = size(p.time,1);  <span class="comment">%&#32207;&#12456;&#12509;&#12483;&#12463;&#25968;&#21462;&#24471;</span>
+s_data = set_time_struct(p.time(1,2:3));                    <span class="comment">% &#12487;&#12540;&#12479;&#12398;&#31532;1&#12456;&#12509;&#12483;&#12463;&#26178;&#21051;</span>
+e_data = set_time_struct(p.time(end,2:3));                  <span class="comment">% &#12487;&#12540;&#12479;&#12398;&#26368;&#32066;&#12456;&#12509;&#12483;&#12463;&#26178;&#21051;</span>
+firstrow = 1;                                               <span class="comment">% &#25551;&#30011;&#38283;&#22987;&#12456;&#12509;&#12483;&#12463;&#30058;&#21495;&#65288;&#12487;&#12501;&#12457;&#12523;&#12488;&#20516;&#65289;</span>
+lastrow = ne;                                               <span class="comment">% &#25551;&#30011;&#32066;&#20102;&#12456;&#12509;&#12483;&#12463;&#30058;&#21495;&#65288;&#12487;&#12501;&#12457;&#12523;&#12488;&#20516;&#65289;</span>
+<span class="keyword">if</span> ~isempty(stime)
+    <span class="keyword">if</span> (tdiff(stime,s_data)&gt;=0) &amp;&amp; (tdiff(e_data,stime)&gt;=0) <span class="comment">% &#25351;&#23450;&#12373;&#12428;&#12383;&#25551;&#30011;&#38283;&#22987;&#26178;&#21051;&#12364;&#12487;&#12540;&#12479;&#12398;&#31684;&#22258;&#12395;&#20837;&#12387;&#12390;&#12356;&#12427;&#12363;</span>
+       <span class="keyword">for</span> i = 1 : ne                                       <span class="comment">% &#20309;&#34892;&#30446;&#12395;&#25551;&#30011;&#38283;&#22987;&#12456;&#12509;&#12483;&#12463;&#12364;&#12354;&#12427;&#12363;&#25506;&#12377;</span>
+           c_data = set_time_struct(p.time(i,2:3));
+           <span class="keyword">if</span> tdiff(c_data,stime)&gt;=0
+               firstrow = i;                                <span class="comment">% &#25551;&#30011;&#38283;&#22987;&#12456;&#12509;&#12483;&#12463;&#12398;&#34892;&#30058;&#21495;&#12434;&#26684;&#32013;</span>
+               <span class="keyword">break</span>;
+           <span class="keyword">end</span>
+       <span class="keyword">end</span>
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="keyword">if</span> ~isempty(etime)
+    <span class="keyword">if</span> (tdiff(etime,s_data)&gt;=0) &amp;&amp; (tdiff(e_data,etime)&gt;=0) <span class="comment">% &#25351;&#23450;&#12373;&#12428;&#12383;&#25551;&#30011;&#38283;&#22987;&#26178;&#21051;&#12364;&#12487;&#12540;&#12479;&#12398;&#31684;&#22258;&#12395;&#20837;&#12387;&#12390;&#12356;&#12427;&#12363;</span>
+       <span class="keyword">for</span> i = 1 : ne                                       <span class="comment">% &#20309;&#34892;&#30446;&#12395;&#25551;&#30011;&#32066;&#20102;&#12456;&#12509;&#12483;&#12463;&#12364;&#12354;&#12427;&#12363;&#25506;&#12377;</span>
+           c_data = set_time_struct(p.time(i,2:3));
+           <span class="keyword">if</span> tdiff(c_data,etime)&gt;=0
+               lastrow = i;                                 <span class="comment">% &#25551;&#30011;&#32066;&#20102;&#12456;&#12509;&#12483;&#12463;&#12398;&#34892;&#30058;&#21495;&#12434;&#26684;&#32013;</span>
+               <span class="keyword">break</span>;
+           <span class="keyword">end</span>
+       <span class="keyword">end</span>
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="keyword">if</span> firstrow &gt; lastrow                                       <span class="comment">% &#25551;&#30011;&#38283;&#22987;&#26178;&#21051;&#12364;&#32066;&#20102;&#26178;&#21051;&#12424;&#12426;&#12418;&#24460;&#12395;&#12394;&#12387;&#12390;&#12356;&#12427;&#22580;&#21512;&#12399;&#26082;&#23450;&#20516;&#12395;&#25147;&#12377;</span>
+    firstrow = 1;
+    lastrow = ne;
+<span class="keyword">end</span>
+
+p.ele = p.ele(firstrow:lastrow, :);                         <span class="comment">% &#25551;&#30011;&#23550;&#35937;&#12398;&#12487;&#12540;&#12479;&#12434;&#25277;&#20986;</span>
+p.azi = p.azi(firstrow:lastrow, :);
+p.time = p.time(firstrow:lastrow, :);
+
+<span class="comment">% generate figure</span>
+<span class="comment">%--------------------------------------------</span>
+newfig([900,600]);                                          <span class="comment">% New figure</span>
+
+TT=[datestr(p.time(1,5:10),<span class="string">'yyyy/mm/dd HH:MM:SS'</span>),<span class="string">' - '</span>,<span class="keyword">...</span>
+	datestr(p.time(end,5:10),<span class="string">'mm/dd HH:MM:SS'</span>),<span class="string">' GPST'</span>];
+
+nn=1;np=1;
+margin=[0.05,0.05,0.07,0.013];                              <span class="comment">% [left,right,figure top/bottom,axes top/bottom]</span>
+h=(1-2*margin(3))/np;
+pos=[margin(1),<span class="keyword">...</span>
+	(np-nn)*h+margin(3)+2*margin(4),<span class="keyword">...</span>
+	1-margin(1)-margin(2),<span class="keyword">...</span>
+	h-4*margin(4)];                                         <span class="comment">% [left,bottom,width,height]</span>
+yt=[];                                                      <span class="comment">% ytick</span>
+yl={};                                                      <span class="comment">% yticklabel</span>
+ylm=[-95,95];                                               <span class="comment">% ylim</span>
+xt=[];                                                      <span class="comment">% xtick</span>
+xl={};                                                      <span class="comment">% xticklabel</span>
+xlm=[-95,95];                                               <span class="comment">% xlim</span>
+ax=newaxes(pos,xt,xl,xlm,yt,yl,ylm);                        <span class="comment">% New axes</span>
+axis <span class="string">equal</span>
+axis <span class="string">off</span>
+patch(90*sin(0:pi/36:2*pi),90*cos(0:pi/36:2*pi),<span class="string">'w'</span>,<span class="string">'linestyle'</span>,<span class="string">'none'</span>);   <span class="comment">% &#20870;&#12398;&#20316;&#25104;(&#32972;&#26223;&#12399;&#30333;)</span>
+
+<span class="comment">% &#26041;&#20301;&#35282;&#12398;&#30446;&#30427;&#12426;</span>
+<span class="comment">%--------------------------------------------</span>
+label=<span class="string">'NESW'</span>;
+<span class="keyword">for</span> k=0:30:330
+	plot([0 90*sin(k*pi/180)],[0 90*cos(k*pi/180)],<span class="string">'Color'</span>,<span class="string">'k'</span>,<span class="string">'LineStyle'</span>,<span class="string">':'</span>);
+	<span class="keyword">if</span> mod(k,90)==0                                                        <span class="comment">% 30&#24230;&#12372;&#12392;&#12395;&#32218;&#12503;&#12525;&#12483;&#12488;</span>
+		str=label(k/90+1);
+		text(95*sin(k*pi/180),95*cos(k*pi/180),str,<span class="keyword">...</span>
+				<span class="string">'horizontal'</span>,<span class="string">'center'</span>,<span class="string">'FontSize'</span>,16,<span class="string">'FontWeight'</span>,<span class="string">'bold'</span>);  <span class="comment">% 90&#24230;&#12372;&#12392;&#12395;&#30446;&#30427;&#12426;(&#25991;&#23383;)</span>
+	<span class="keyword">else</span>
+		str=num2str(k);
+		text(95*sin(k*pi/180),95*cos(k*pi/180),str,<span class="keyword">...</span>
+				<span class="string">'horizontal'</span>,<span class="string">'center'</span>,<span class="string">'FontSize'</span>,12,<span class="string">'FontWeight'</span>,<span class="string">'demi'</span>);  <span class="comment">% 30&#24230;&#12372;&#12392;&#12395;&#30446;&#30427;&#12426;(&#25968;&#23383;)</span>
+	<span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="comment">% &#20208;&#35282;&#12398;&#30446;&#30427;&#12426;</span>
+<span class="comment">%--------------------------------------------</span>
+<span class="keyword">for</span> k=1:6
+	<span class="keyword">if</span> k~=6
+		line(15*k*cos(0:0.001:2*pi),15*k*sin(0:0.001:2*pi),<span class="keyword">...</span>
+				<span class="string">'LineStyle'</span>,<span class="string">':'</span>,<span class="string">'LineWidth'</span>,0.1,<span class="string">'Color'</span>,<span class="string">'k'</span>);              <span class="comment">% 15&#24230;&#12372;&#12392;&#12395;&#28857;&#32218;&#12503;&#12525;&#12483;&#12488;</span>
+	<span class="keyword">else</span>
+		line(15*k*cos(0:0.001:2*pi),15*k*sin(0:0.001:2*pi),<span class="keyword">...</span>
+				<span class="string">'LineStyle'</span>,<span class="string">'-'</span>,<span class="string">'LineWidth'</span>,0.1,<span class="string">'Color'</span>,<span class="string">'k'</span>);              <span class="comment">% &#26368;&#24460;&#12399;&#32218;&#12503;&#12525;&#12483;&#12488;</span>
+	<span class="keyword">end</span>
+<span class="keyword">end</span>
+<span class="keyword">for</span> k=0:30:90
+	text(0,k,num2str(90-k),<span class="string">'HorizontalAlignment'</span>,<span class="string">'center'</span>,<span class="keyword">...</span>
+			<span class="string">'FontSize'</span>,12,<span class="string">'FontWeight'</span>,<span class="string">'demi'</span>,<span class="string">'Color'</span>,<span class="string">'k'</span>);                <span class="comment">% 30&#24230;&#12372;&#12392;&#12395;&#30446;&#30427;&#12426;</span>
+<span class="keyword">end</span>
+
+azi0=p.azi/180*pi;
+ele0=p.ele/180*pi;
+azi0(find(ele0&lt;0)) = NaN;                                                  <span class="comment">% &#20208;&#35282;&#12364;&#36000;&#12398;&#37096;&#20998;&#12434;NaN&#12392;&#12377;&#12427;</span>
+ele0(find(ele0&lt;0)) = NaN;                                                  <span class="comment">% &#20208;&#35282;&#12364;&#36000;&#12398;&#37096;&#20998;&#12434;NaN&#12392;&#12377;&#12427;</span>
+sat = find(sum(~isnan(ele0),1));                                           <span class="comment">% &#20840;&#12390;&#12398;&#20208;&#35282;&#12364;NaN&#12391;&#12394;&#12356;&#34907;&#26143;&#65288;&#12503;&#12525;&#12483;&#12488;&#12377;&#12409;&#12365;&#34907;&#26143;&#65289;&#12434;&#25277;&#20986;</span>
+ns = length(sat);
+<span class="keyword">if</span> ns &gt; 0                                                                  <span class="comment">% &#12503;&#12525;&#12483;&#12488;&#12377;&#12409;&#12365;&#12418;&#12398;&#12364;&#12354;&#12428;&#12400;</span>
+	ele = ele0*180/pi;                                                     <span class="comment">% &#20208;&#35282;&#12434;&#24230;&#12395;&#22793;&#25563;</span>
+	xpol = (90-ele).*sin(azi0);                                            <span class="comment">% X&#12398;&#20516;(sin&#12395;&#20208;&#35282;, &#26041;&#20301;&#35282;&#12434;&#21033;&#29992;)</span>
+	ypol = (90-ele).*cos(azi0);                                            <span class="comment">% Y&#12398;&#20516;(cos&#12395;&#20208;&#35282;, &#26041;&#20301;&#35282;&#12434;&#21033;&#29992;)</span>
+    <span class="keyword">if</span> size(xpol,1) &gt; 1                                                    <span class="comment">% 2&#12456;&#12509;&#12483;&#12463;&#20197;&#19978;&#12398;&#12487;&#12540;&#12479;&#12364;&#12354;&#12427;&#12392;&#12365;&#12384;&#12369;&#12521;&#12452;&#12531;&#12434;&#24341;&#12367;</span>
+        pol = plot(xpol(:,sat),ypol(:,sat),<span class="keyword">...</span>
+                    <span class="string">'Color'</span>,[1,0.0,0],<span class="string">'LineWidth'</span>,2);                      <span class="comment">% skyplot(&#21487;&#35222;&#34907;&#26143;&#65292;&#36196;&#33394;)</span>
+    <span class="keyword">end</span>
+    <span class="keyword">if</span> prn                                                                 <span class="comment">% PRN&#30058;&#21495;&#12392;&#30690;&#21360;&#12398;&#34920;&#31034;</span>
+        hold <span class="string">on</span>;
+        <span class="keyword">for</span> k = 1 : ns
+            first = find(ele(:,sat(k))&gt;0,1,<span class="string">'first'</span>);                       <span class="comment">% &#20208;&#35282;&#12364;&#27491;&#12392;&#12394;&#12427;&#22987;&#12417;&#12398;&#34892;&#30058;&#21495;</span>
+            x1st = (90-ele(first,sat(k))).*sin(azi0(first,sat(k)));        <span class="comment">% X&#12398;&#20516;&#12539;&#12503;&#12525;&#12483;&#12488;&#38283;&#22987;&#12377;&#12427;&#24231;&#27161;</span>
+            y1st = (90-ele(first,sat(k))).*cos(azi0(first,sat(k)));        <span class="comment">% Y&#12398;&#20516;&#12539;&#12503;&#12525;&#12483;&#12488;&#38283;&#22987;&#12377;&#12427;&#24231;&#27161;</span>
+            pol = plot(x1st,y1st,<span class="keyword">...</span><span class="comment">                                       % &#12503;&#12525;&#12483;&#12488;&#38283;&#22987;&#24231;&#27161;&#12395;&#20024;&#21360;&#12434;&#25171;&#12388;&#65288;GNSS&#23550;&#24540;&#12377;&#12427;&#22580;&#21512;&#12399;&#12471;&#12531;&#12508;&#12523;&#12434;&#22793;&#12360;&#12428;&#12400;&#33391;&#12356;&#65289;</span>
+                <span class="string">'Color'</span>,[1,0.0,0],<span class="string">'LineWidth'</span>,2, <span class="string">'Marker'</span>, <span class="string">'o'</span>, <span class="keyword">...</span>
+                <span class="string">'MarkerSize'</span>,16,<span class="string">'MarkerFaceColor'</span>,<span class="string">'w'</span>);
+            str = num2str(sat(k));
+            text(x1st,y1st,str,<span class="string">'horizontal'</span>,<span class="string">'center'</span>,<span class="string">'FontSize'</span>,8);        <span class="comment">% &#20024;&#21360;&#12398;&#20013;&#12395;PRN&#30058;&#21495;&#12434;&#25171;&#12388;</span>
+        <span class="keyword">end</span>
+    <span class="keyword">end</span>
+    <span class="keyword">if</span> arrow
+        hold <span class="string">on</span>;
+        <span class="keyword">for</span> k = 1 : ns
+            first = find(ele(:,sat(k))&gt;0,1,<span class="string">'first'</span>);                       <span class="comment">% &#20208;&#35282;&#12364;&#27491;&#12392;&#12394;&#12427;&#22987;&#12417;&#12398;&#34892;&#30058;&#21495;</span>
+            last  = find(ele(:,sat(k))&gt;0,1,<span class="string">'last'</span>);                        <span class="comment">% &#20208;&#35282;&#12364;&#27491;&#12391;&#12354;&#12427;&#26368;&#24460;&#12398;&#34892;&#30058;&#21495;</span>
+            <span class="keyword">if</span> first ~= last
+                xlast = (90-ele(last,sat(k))).*sin(azi0(last,sat(k)));              <span class="comment">% X&#12398;&#20516;&#12539;&#26368;&#32066;&#12503;&#12525;&#12483;&#12488;&#12398;&#24231;&#27161;</span>
+                ylast = (90-ele(last,sat(k))).*cos(azi0(last,sat(k)));              <span class="comment">% Y&#12398;&#20516;&#12539;&#26368;&#32066;&#12503;&#12525;&#12483;&#12488;&#12398;&#24231;&#27161;</span>
+                xlast_1 = (90-ele((last-1),sat(k))).*sin(azi0((last-1),sat(k)));	<span class="comment">% X&#12398;&#20516;&#12539;&#26368;&#32066;&#12503;&#12525;&#12483;&#12488;&#12398;&#19968;&#12388;&#25163;&#21069;&#12398;&#24231;&#27161;</span>
+                ylast_1 = (90-ele((last-1),sat(k))).*cos(azi0((last-1),sat(k)));	<span class="comment">% Y&#12398;&#20516;&#12539;&#26368;&#32066;&#12503;&#12525;&#12483;&#12488;&#12398;&#19968;&#12388;&#25163;&#21069;&#12398;&#24231;&#27161;</span>
+                angle = atan2((ylast-ylast_1),(xlast-xlast_1))/pi*180;              <span class="comment">% &#12503;&#12525;&#12483;&#12488;&#26368;&#32066;&#37096;&#20998;&#12398;&#34907;&#26143;&#12398;&#31227;&#21205;&#26041;&#21521;&#65288;&#35282;&#24230;&#65289;&#12434;&#27714;&#12417;&#12427;</span>
+                text(xlast,ylast,<span class="string">'&gt;'</span>,<span class="string">'horizontal'</span>,<span class="string">'center'</span>,<span class="string">'Color'</span>,[1,0.0,0],<span class="keyword">...</span>
+                    <span class="string">'FontSize'</span>,14,<span class="string">'FontWeight'</span>,<span class="string">'bold'</span>,<span class="string">'Rotation'</span>,angle);            <span class="comment">% &#34907;&#26143;&#12398;&#31227;&#21205;&#26041;&#21521;&#12408;&#25991;&#23383;'&gt;'&#12434;&#22238;&#36578;&#12373;&#12379;&#12390;&#30690;&#21360;&#12418;&#12393;&#12365;&#12395;&#12377;&#12427;</span>
+            <span class="keyword">end</span>
+        <span class="keyword">end</span>
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+title({TT; <span class="string">''</span>});                                                           <span class="comment">% &#12479;&#12452;&#12488;&#12523;&#25551;&#30011;&#65292;title</span>
+
+<span class="comment">% new figure</span>
+<span class="comment">%-------------------------------------------------------------------------------</span>
+<span class="keyword">function</span> newfig(siz)
+screen=get(0,<span class="string">'screensize'</span>);                                                <span class="comment">% &#12473;&#12463;&#12522;&#12540;&#12531;&#12469;&#12452;&#12474;&#21462;&#24471;</span>
+pos=[(screen(3)-siz(1))/2 (screen(4)-siz(2))/2 siz(1) siz(2)];             <span class="comment">% position</span>
+figure(<span class="string">'Position'</span>,pos);                                                	   <span class="comment">% figure&#12434;&#25351;&#23450;&#20301;&#32622;&#12539;&#12469;&#12452;&#12474;&#12391;&#20316;&#25104;</span>
+
+<span class="comment">% new axes</span>
+<span class="comment">%-------------------------------------------------------------------------------</span>
+<span class="keyword">function</span> ax=newaxes(pos,xt,xl,xlm,yt,yl,ylm)
+ax=axes(<span class="string">'position'</span>,pos);                                                   <span class="comment">% New axes</span>
+hold <span class="string">on</span>, grid <span class="string">on</span>, box <span class="string">on</span>                                                   <span class="comment">% hold, grid, box</span>
+set(ax,<span class="string">'fontname'</span>,<span class="string">'Times New Roman'</span>,<span class="string">'fontsize'</span>,14);                        <span class="comment">% fontname, fontsize</span>
+set(ax,<span class="string">'xlim'</span>,[xlm(1),xlm(end)]);                                          <span class="comment">% xlim</span>
+set(ax,<span class="string">'xtick'</span>,xt,<span class="string">'xticklabel'</span>,xl);                                        <span class="comment">% xtick, xticklabel</span>
+set(ax,<span class="string">'ylim'</span>,[ylm(1),ylm(end)]);                                          <span class="comment">% ylim</span>
+set(ax,<span class="string">'ytick'</span>,yt,<span class="string">'yticklabel'</span>,yl);                                        <span class="comment">% ytick, yticklabel</span>
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2018a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+function skyplot(p,varargin)
+
+
+%%%% 入力オプションの解析
+nVarargs = length(varargin);
+prn = false;                                                % 既定値を設定
+arrow = false;
+stime = [];
+etime = [];
+if nVarargs > 0
+    for i = 1 : nVarargs                                    % prn: onREPLACE_WITH_DASH_DASH>true, offREPLACE_WITH_DASH_DASH>false, 既定値: false
+        if strcmp(varargin{i},'prn') && (i<nVarargs)
+            if strcmp(varargin{i+1},'on')
+                prn = true;
+                i = i + 1;
+            elseif strcmp(varargin{i+1},'off')
+                prn = false;
+                i = i + 1;
+            end
+        end
+%
+        if strcmp(varargin{i},'arrow') && (i<nVarargs)      % arrow: onREPLACE_WITH_DASH_DASH>true, offREPLACE_WITH_DASH_DASH>false, 既定値: false
+            if strcmp(varargin{i+1},'on')
+                arrow = true;
+                i = i + 1;
+            elseif strcmp(varargin{i+1},'off')
+                arrow = false;
+                i = i + 1;
+            end
+        end
+%
+        if strcmp(varargin{i},'stime') && (i<nVarargs)      % stime: 指定ありの場合stimeに時刻構造体をセット
+            stime = set_time_struct(varargin{i+1});
+            i = i + 1;
+        end
+%
+        if strcmp(varargin{i},'etime') && (i<nVarargs)      % etime: 指定ありの場合etimeに時刻構造体をセット
+            etime = set_time_struct(varargin{i+1});
+            i = i + 1;
+        end
+    
+    end
+end
+
+ne = size(p.time,1);  %総エポック数取得 
+s_data = set_time_struct(p.time(1,2:3));                    % データの第1エポック時刻
+e_data = set_time_struct(p.time(end,2:3));                  % データの最終エポック時刻
+firstrow = 1;                                               % 描画開始エポック番号（デフォルト値）
+lastrow = ne;                                               % 描画終了エポック番号（デフォルト値）
+if ~isempty(stime)
+    if (tdiff(stime,s_data)>=0) && (tdiff(e_data,stime)>=0) % 指定された描画開始時刻がデータの範囲に入っているか
+       for i = 1 : ne                                       % 何行目に描画開始エポックがあるか探す
+           c_data = set_time_struct(p.time(i,2:3));
+           if tdiff(c_data,stime)>=0
+               firstrow = i;                                % 描画開始エポックの行番号を格納
+               break;
+           end
+       end
+    end
+end
+
+if ~isempty(etime)
+    if (tdiff(etime,s_data)>=0) && (tdiff(e_data,etime)>=0) % 指定された描画開始時刻がデータの範囲に入っているか
+       for i = 1 : ne                                       % 何行目に描画終了エポックがあるか探す
+           c_data = set_time_struct(p.time(i,2:3));
+           if tdiff(c_data,etime)>=0
+               lastrow = i;                                 % 描画終了エポックの行番号を格納
+               break;
+           end
+       end
+    end
+end
+
+if firstrow > lastrow                                       % 描画開始時刻が終了時刻よりも後になっている場合は既定値に戻す
+    firstrow = 1;
+    lastrow = ne;
+end
+
+p.ele = p.ele(firstrow:lastrow, :);                         % 描画対象のデータを抽出
+p.azi = p.azi(firstrow:lastrow, :);
+p.time = p.time(firstrow:lastrow, :);
+
+% generate figure
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+newfig([900,600]);                                          % New figure
+
+TT=[datestr(p.time(1,5:10),'yyyy/mm/dd HH:MM:SS'),' - ',...
+	datestr(p.time(end,5:10),'mm/dd HH:MM:SS'),' GPST'];
+
+nn=1;np=1;
+margin=[0.05,0.05,0.07,0.013];                              % [left,right,figure top/bottom,axes top/bottom]
+h=(1-2*margin(3))/np;
+pos=[margin(1),...
+	(np-nn)*h+margin(3)+2*margin(4),...
+	1-margin(1)-margin(2),...
+	h-4*margin(4)];                                         % [left,bottom,width,height]
+yt=[];                                                      % ytick
+yl={};                                                      % yticklabel
+ylm=[-95,95];                                               % ylim
+xt=[];                                                      % xtick
+xl={};                                                      % xticklabel
+xlm=[-95,95];                                               % xlim
+ax=newaxes(pos,xt,xl,xlm,yt,yl,ylm);                        % New axes
+axis equal
+axis off
+patch(90*sin(0:pi/36:2*pi),90*cos(0:pi/36:2*pi),'w','linestyle','none');   % 円の作成(背景は白)
+
+% 方位角の目盛り
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+label='NESW';
+for k=0:30:330
+	plot([0 90*sin(k*pi/180)],[0 90*cos(k*pi/180)],'Color','k','LineStyle',':');
+	if mod(k,90)==0                                                        % 30度ごとに線プロット
+		str=label(k/90+1);
+		text(95*sin(k*pi/180),95*cos(k*pi/180),str,...
+				'horizontal','center','FontSize',16,'FontWeight','bold');  % 90度ごとに目盛り(文字)
+	else
+		str=num2str(k);
+		text(95*sin(k*pi/180),95*cos(k*pi/180),str,...
+				'horizontal','center','FontSize',12,'FontWeight','demi');  % 30度ごとに目盛り(数字)
+	end
+end
+
+% 仰角の目盛り
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+for k=1:6
+	if k~=6
+		line(15*k*cos(0:0.001:2*pi),15*k*sin(0:0.001:2*pi),...
+				'LineStyle',':','LineWidth',0.1,'Color','k');              % 15度ごとに点線プロット
+	else
+		line(15*k*cos(0:0.001:2*pi),15*k*sin(0:0.001:2*pi),...
+				'LineStyle','-','LineWidth',0.1,'Color','k');              % 最後は線プロット
+	end
+end
+for k=0:30:90
+	text(0,k,num2str(90-k),'HorizontalAlignment','center',...
+			'FontSize',12,'FontWeight','demi','Color','k');                % 30度ごとに目盛り
+end
+
+azi0=p.azi/180*pi;
+ele0=p.ele/180*pi;
+azi0(find(ele0<0)) = NaN;                                                  % 仰角が負の部分をNaNとする
+ele0(find(ele0<0)) = NaN;                                                  % 仰角が負の部分をNaNとする
+sat = find(sum(~isnan(ele0),1));                                           % 全ての仰角がNaNでない衛星（プロットすべき衛星）を抽出
+ns = length(sat);
+if ns > 0                                                                  % プロットすべきものがあれば
+	ele = ele0*180/pi;                                                     % 仰角を度に変換
+	xpol = (90-ele).*sin(azi0);                                            % Xの値(sinに仰角, 方位角を利用)
+	ypol = (90-ele).*cos(azi0);                                            % Yの値(cosに仰角, 方位角を利用)
+    if size(xpol,1) > 1                                                    % 2エポック以上のデータがあるときだけラインを引く
+        pol = plot(xpol(:,sat),ypol(:,sat),...
+                    'Color',[1,0.0,0],'LineWidth',2);                      % skyplot(可視衛星，赤色)
+    end
+    if prn                                                                 % PRN番号と矢印の表示
+        hold on;
+        for k = 1 : ns                                      
+            first = find(ele(:,sat(k))>0,1,'first');                       % 仰角が正となる始めの行番号 
+            x1st = (90-ele(first,sat(k))).*sin(azi0(first,sat(k)));        % Xの値・プロット開始する座標 
+            y1st = (90-ele(first,sat(k))).*cos(azi0(first,sat(k)));        % Yの値・プロット開始する座標
+            pol = plot(x1st,y1st,...                                       % プロット開始座標に丸印を打つ（GNSS対応する場合はシンボルを変えれば良い）
+                'Color',[1,0.0,0],'LineWidth',2, 'Marker', 'o', ...
+                'MarkerSize',16,'MarkerFaceColor','w');
+            str = num2str(sat(k));
+            text(x1st,y1st,str,'horizontal','center','FontSize',8);        % 丸印の中にPRN番号を打つ
+        end
+    end
+    if arrow
+        hold on;
+        for k = 1 : ns                                      
+            first = find(ele(:,sat(k))>0,1,'first');                       % 仰角が正となる始めの行番号 
+            last  = find(ele(:,sat(k))>0,1,'last');                        % 仰角が正である最後の行番号
+            if first ~= last
+                xlast = (90-ele(last,sat(k))).*sin(azi0(last,sat(k)));              % Xの値・最終プロットの座標 
+                ylast = (90-ele(last,sat(k))).*cos(azi0(last,sat(k)));              % Yの値・最終プロットの座標
+                xlast_1 = (90-ele((last-1),sat(k))).*sin(azi0((last-1),sat(k)));	% Xの値・最終プロットの一つ手前の座標 
+                ylast_1 = (90-ele((last-1),sat(k))).*cos(azi0((last-1),sat(k)));	% Yの値・最終プロットの一つ手前の座標
+                angle = atan2((ylast-ylast_1),(xlast-xlast_1))/pi*180;              % プロット最終部分の衛星の移動方向（角度）を求める
+                text(xlast,ylast,'>','horizontal','center','Color',[1,0.0,0],...
+                    'FontSize',14,'FontWeight','bold','Rotation',angle);            % 衛星の移動方向へ文字'>'を回転させて矢印もどきにする
+            end
+        end
+    end    
+end
+title({TT; ''});                                                           % タイトル描画，title
+
+% new figure
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-
+function newfig(siz)
+screen=get(0,'screensize');                                                % スクリーンサイズ取得
+pos=[(screen(3)-siz(1))/2 (screen(4)-siz(2))/2 siz(1) siz(2)];             % position
+figure('Position',pos);                                                	   % figureを指定位置・サイズで作成
+
+% new axes
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-
+function ax=newaxes(pos,xt,xl,xlm,yt,yl,ylm)
+ax=axes('position',pos);                                                   % New axes
+hold on, grid on, box on                                                   % hold, grid, box
+set(ax,'fontname','Times New Roman','fontsize',14);                        % fontname, fontsize
+set(ax,'xlim',[xlm(1),xlm(end)]);                                          % xlim
+set(ax,'xtick',xt,'xticklabel',xl);                                        % xtick, xticklabel
+set(ax,'ylim',[ylm(1),ylm(end)]);                                          % ylim
+set(ax,'ytick',yt,'yticklabel',yl);                                        % ytick, yticklabel
+
+##### SOURCE END #####
+--></body></html>

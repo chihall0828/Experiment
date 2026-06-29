@@ -1,0 +1,208 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>set_global</title><meta name="generator" content="MATLAB 9.6"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2019-07-15"><meta name="DC.source" content="set_global.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><pre class="codeinput"><span class="comment">%-------------------------------------------------------------------------------%</span>
+<span class="comment">% G-Ritz Ver. 0.1                                                               %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">% set_global_const.m (script)                                                   %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+<span class="comment">%</span>
+<span class="comment">% &#29289;&#29702;&#23450;&#25968;&#12381;&#12398;&#20182;&#12434;&#12464;&#12525;&#12540;&#12496;&#12523;&#22793;&#25968;&#12391;&#23450;&#32681;</span>
+
+<span class="keyword">global</span> CC; CC = 299792458;                                     <span class="comment">% &#20809;&#36895;[m/s]</span>
+<span class="keyword">global</span> PI; PI = 3.1415926535898;                               <span class="comment">% pi</span>
+
+<span class="keyword">global</span> f1G;     f1G    = 1575420000;                           <span class="comment">% GPS L1&#21608;&#27874;&#25968;[Hz]</span>
+<span class="keyword">global</span> lam1G;   lam1G  = 299792458/1575420000;                 <span class="comment">% GPS L1&#27874;&#38263;[m]</span>
+<span class="keyword">global</span> f2G;     f2G    = 1227600000;                           <span class="comment">% GPS L2&#21608;&#27874;&#25968;[Hz]</span>
+<span class="keyword">global</span> lam2G;   lam2G  = 299792458/1227600000;                 <span class="comment">% GPS L2&#27874;&#38263;[m]</span>
+<span class="keyword">global</span> f5G;     f5G    = 1176450000;                           <span class="comment">% GPS L5&#21608;&#27874;&#25968;[Hz]</span>
+<span class="keyword">global</span> lam5G;   lam5G  = 299792458/1176450000;                 <span class="comment">% GPS L5&#27874;&#38263;[m]</span>
+
+<span class="keyword">global</span> f1J;     f1J    = 1575420000;
+<span class="keyword">global</span> lam1J;   lam1J  = 299792458/1575420000;
+<span class="keyword">global</span> f2J;     f2J    = 1227600000;
+<span class="keyword">global</span> lam2J;   lam2J  = 299792458/1227600000;
+<span class="keyword">global</span> f5J;     f5J    = 1176450000;
+<span class="keyword">global</span> lam5J;   lam5J  = 299792458/1176450000;
+<span class="keyword">global</span> f6J;     f6J    = 1278750000;
+<span class="keyword">global</span> lam6J;   lam6J  = 299792458/1278750000;
+
+<span class="keyword">global</span> f1E;     f1E    = 1575420000;
+<span class="keyword">global</span> lam1E;   lam1E  = 299792458/1575420000;
+<span class="keyword">global</span> f5Ea;    f5Ea   = 1176450000;
+<span class="keyword">global</span> lam5Ea;  lam5Ea = 299792458/1176450000;
+<span class="keyword">global</span> f5Eb;    f5Eb   = 1207140000;
+<span class="keyword">global</span> lam5Eb;  lam5Eb = 299792458/1207140000;
+<span class="keyword">global</span> f5E;     f5E    = 1191795000;
+<span class="keyword">global</span> lam5E;   lam5E  = 299792458/1191795000;
+<span class="keyword">global</span> f6E;     f6E    = 1278750000;
+<span class="keyword">global</span> lam6E;   lam6E  = 299792458/1278750000;
+
+
+
+<span class="keyword">global</span> OMGE_G;  OMGE_G = 7.2921151467e-5;                      <span class="comment">% &#22320;&#29699;&#33258;&#36578;&#35282;&#36895;&#24230; [rad/s](WGS-84)</span>
+<span class="keyword">global</span> OMGE_R;  OMGE_R = 7.292115e-5;
+<span class="keyword">global</span> OMGE_E;  OMGE_E = 7.2921151467e-5;
+<span class="keyword">global</span> OMGE_J;  OMGE_J = 7.2921151467e-5;
+<span class="keyword">global</span> OMGE_C;  OMGE_C = 7.292115e-5;
+
+<span class="keyword">global</span> Mu_G;    Mu_G   = 3.986005e14;                          <span class="comment">% &#22320;&#24515;&#37325;&#21147;&#23450;&#25968; [m^3s^{-2}](WGS-84)</span>
+<span class="keyword">global</span> Mu_R;    Mu_R   = 3.9860044e14;
+<span class="keyword">global</span> Mu_E;    Mu_E   = 3.986004418e14;
+<span class="keyword">global</span> Mu_J;    Mu_J   = 3.986005e14;
+<span class="keyword">global</span> Mu_C;    Mu_C   = 3.986004418e14;
+
+<span class="keyword">global</span> FF_G;    FF_G   = -4.442807633e-10;                     <span class="comment">% &#30456;&#23550;&#35542;&#12395;&#38306;&#12377;&#12427;&#35492;&#24046;&#35036;&#27491;&#20418;&#25968;(IS-GPS-200)</span>
+<span class="keyword">global</span> FF_E;    FF_E   = -4.4428073090e-10;
+<span class="keyword">global</span> FF_J;    FF_J   = -4.442807633e-10;
+<span class="keyword">global</span> FF_C;    FF_C   = -4.442807309043978e-10;
+
+<span class="keyword">global</span> DEG2RAD
+       DEG2RAD = pi / 180;
+
+<span class="keyword">global</span> RAD2DEG
+       RAD2DEG = 180 / pi;
+
+
+<span class="keyword">global</span> message
+       message = <span class="string">''</span>;
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2019a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+% G-Ritz Ver. 0.1                                                               %
+%                                                                               %
+% set_global_const.m (script)                                                   %
+%                                                                               %
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+%
+% 物理定数その他をグローバル変数で定義
+
+global CC; CC = 299792458;                                     % 光速[m/s]
+global PI; PI = 3.1415926535898;                               % pi
+
+global f1G;     f1G    = 1575420000;                           % GPS L1周波数[Hz]
+global lam1G;   lam1G  = 299792458/1575420000;                 % GPS L1波長[m]
+global f2G;     f2G    = 1227600000;                           % GPS L2周波数[Hz]
+global lam2G;   lam2G  = 299792458/1227600000;                 % GPS L2波長[m]
+global f5G;     f5G    = 1176450000;                           % GPS L5周波数[Hz]
+global lam5G;   lam5G  = 299792458/1176450000;                 % GPS L5波長[m]
+
+global f1J;     f1J    = 1575420000;
+global lam1J;   lam1J  = 299792458/1575420000;
+global f2J;     f2J    = 1227600000;
+global lam2J;   lam2J  = 299792458/1227600000;
+global f5J;     f5J    = 1176450000;
+global lam5J;   lam5J  = 299792458/1176450000;
+global f6J;     f6J    = 1278750000;
+global lam6J;   lam6J  = 299792458/1278750000;
+
+global f1E;     f1E    = 1575420000;
+global lam1E;   lam1E  = 299792458/1575420000;
+global f5Ea;    f5Ea   = 1176450000;
+global lam5Ea;  lam5Ea = 299792458/1176450000;
+global f5Eb;    f5Eb   = 1207140000;
+global lam5Eb;  lam5Eb = 299792458/1207140000;
+global f5E;     f5E    = 1191795000;
+global lam5E;   lam5E  = 299792458/1191795000;
+global f6E;     f6E    = 1278750000;
+global lam6E;   lam6E  = 299792458/1278750000;
+
+
+
+global OMGE_G;  OMGE_G = 7.2921151467e-5;                      % 地球自転角速度 [rad/s](WGS-84)
+global OMGE_R;  OMGE_R = 7.292115e-5;
+global OMGE_E;  OMGE_E = 7.2921151467e-5;
+global OMGE_J;  OMGE_J = 7.2921151467e-5;
+global OMGE_C;  OMGE_C = 7.292115e-5;
+
+global Mu_G;    Mu_G   = 3.986005e14;                          % 地心重力定数 [m^3s^{-2}](WGS-84)
+global Mu_R;    Mu_R   = 3.9860044e14;
+global Mu_E;    Mu_E   = 3.986004418e14;
+global Mu_J;    Mu_J   = 3.986005e14;
+global Mu_C;    Mu_C   = 3.986004418e14;
+
+global FF_G;    FF_G   = -4.442807633e-10;                     % 相対論に関する誤差補正係数(IS-GPS-200)
+global FF_E;    FF_E   = -4.4428073090e-10;
+global FF_J;    FF_J   = -4.442807633e-10;
+global FF_C;    FF_C   = -4.442807309043978e-10;
+
+global DEG2RAD
+       DEG2RAD = pi / 180;
+       
+global RAD2DEG
+       RAD2DEG = 180 / pi;
+
+
+global message       
+       message = '';
+
+
+##### SOURCE END #####
+--></body></html>

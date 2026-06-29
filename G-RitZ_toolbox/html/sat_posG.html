@@ -1,0 +1,463 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>sat_posG</title><meta name="generator" content="MATLAB 9.6"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2019-07-16"><meta name="DC.source" content="sat_posG.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><pre class="codeinput"><span class="keyword">function</span> [prn, rho, sat_xyz, sat_vel, dtsv] = sat_posG(time, prn, eph, rho, gtgd)
+
+<span class="comment">% [Syntax]</span>
+<span class="comment">% [prn, rho, sat_xyz, sat_vel, dtsv] = sat_posG(time, prn, eph, rho, gtgd)</span>
+<span class="comment">%</span>
+<span class="comment">% [Argin]</span>
+<span class="comment">% time:    &#12456;&#12509;&#12483;&#12463;&#26178;&#21051;&#65288;&#27083;&#36896;&#20307;&#65289;</span>
+<span class="comment">% prn:     PRN&#30058;&#21495;</span>
+<span class="comment">% eph:    &#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#12364;&#26684;&#32013;&#12373;&#12428;&#12383;&#37197;&#21015;</span>
+<span class="comment">% rho:    &#25836;&#20284;&#36317;&#38626;&#35251;&#28204;&#12487;&#12540;&#12479;</span>
+<span class="comment">% gtgd:   &#32676;&#36933;&#24310;&#35036;&#27491;&#37327;TGD&#12398;&#20418;&#25968;</span>
+<span class="comment">%</span>
+<span class="comment">% [Argout]</span>
+<span class="comment">% prn:     PRN&#30058;&#21495;</span>
+<span class="comment">% rho:     &#25836;&#20284;&#36317;&#38626;&#35251;&#28204;&#12487;&#12540;&#12479;</span>
+<span class="comment">% sat_xyz: &#34907;&#26143;&#24231;&#27161;</span>
+<span class="comment">% sat_vel: &#34907;&#26143;&#36895;&#24230;</span>
+<span class="comment">% dtsv:    &#34907;&#26143;&#26178;&#35336;&#35492;&#24046;</span>
+<span class="comment">%</span>
+<span class="comment">% [Description]</span>
+<span class="comment">% &#26178;&#21051;&#65292;PRN&#30058;&#21495;&#65292;&#25918;&#36865;&#26278;&#65292;&#25836;&#20284;&#36317;&#38626;&#12434;&#21463;&#12369;&#21462;&#12426;&#65292;prn&#12391;&#25351;&#23450;&#12373;&#12428;&#12383;&#34907;&#26143;&#12398;&#24231;&#27161;&#65292;&#34907;&#26143;&#26178;&#35336;&#35492;&#24046;&#12434;&#27714;&#12417;&#12390;&#36820;&#12375;&#12414;&#12377;</span>
+
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+<span class="comment">% G-RitZ Ver. 0.1                                                               %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">% sat_posG.m                                                                    %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+
+<span class="comment">% &#23450;&#25968;(&#12464;&#12525;&#12540;&#12496;&#12523;&#22793;&#25968;)</span>
+<span class="comment">%--------------------------------------------</span>
+<span class="keyword">global</span>  CC FF_G OMGE_G Mu_G PI message
+F     = FF_G;
+OMGE  = OMGE_G;
+Mu    = Mu_G;
+
+
+ephi = eph_search(time, prn, eph);                                          <span class="comment">% &#26368;&#36969;&#12394;&#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#12398;&#25506;&#32034;</span>
+noeph = prn(isnan(ephi));
+<span class="keyword">if</span> ~isempty(noeph)
+    tmp = strcat(<span class="string">'-&gt;No eph:'</span>, sprintf(<span class="string">'%d,'</span>, noeph));                       <span class="comment">% &#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#12364;&#28961;&#12356;&#34907;&#26143;PRN&#12434;&#26684;&#32013;&#65288;&#34920;&#31034;&#29992;&#65289;</span>
+    message = strcat(message, tmp);
+<span class="keyword">end</span>
+exclude = find( isnan(ephi) | isnan(rho));                                  <span class="comment">% &#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#12364;&#28961;&#12356;&#65292;&#25836;&#20284;&#36317;&#38626;&#12487;&#12540;&#12479;&#12364;&#28961;&#12356;&#34907;&#26143;&#12434;&#38500;&#22806;&#12377;&#12427;</span>
+<span class="keyword">if</span> ~isempty(exclude)
+    prn(exclude) = [];
+    ephi(exclude) = [];
+    rho(exclude) = [];
+<span class="keyword">end</span>
+
+eph = eph(:, ephi);                                                         <span class="comment">% &#34907;&#26143;&#24231;&#27161;&#35336;&#31639;&#12395;&#20351;&#29992;&#12377;&#12427;&#25918;&#36865;&#26278;&#12434;&#25277;&#20986;</span>
+
+satnum = length(rho);                                                       <span class="comment">% &#34907;&#26143;&#25968; (&#21033;&#29992;&#21487;&#33021;&#34907;&#26143;&#25968; _available)</span>
+tut = time.sow;                                                             <span class="comment">% &#26178;&#21051;&#35373;&#23450; (&#12456;&#12509;&#12483;&#12463;&#26178;&#21051;&#65292;&#21463;&#20449;&#27231;&#26178;&#21051;)</span>
+
+sat_xyz = NaN(3,satnum);                                                    <span class="comment">% &#20986;&#21147;&#22793;&#25968;&#12434;&#21021;&#26399;&#21270;</span>
+sat_vel = NaN(3,satnum);
+dtsv = NaN(satnum,1);
+
+<span class="comment">% &#25918;&#36865;&#26278;&#12363;&#12425;&#34907;&#26143;&#24231;&#27161;&#65292;&#36895;&#24230;&#12434;&#27714;&#12417;&#12427;</span>
+<span class="comment">%--------------------------------------------</span>
+<span class="keyword">for</span> i = 1 : satnum
+<span class="comment">%     eph_prn      = eph(1,i);</span>
+    eph_year     = eph(2,i);
+    eph_month    = eph(3,i);
+    eph_day      = eph(4,i);
+    eph_hour     = eph(5,i);
+    eph_min      = eph(6,i);
+    eph_sec      = eph(7,i);
+    eph_a0       = eph(8,i);
+    eph_a1       = eph(9,i);
+    eph_a2       = eph(10,i);
+    <span class="comment">% iode       = eph(11,i);</span>
+    eph_Crs      = eph(12,i);
+    eph_Deln     = eph(13,i);
+    eph_M0       = eph(14,i);
+    eph_Cuc      = eph(15,i);
+    eph_e        = eph(16,i);
+    eph_Cus      = eph(17,i);
+    eph_sqrta    = eph(18,i);
+    eph_toe      = eph(19,i);
+    eph_Cic      = eph(20,i);
+    eph_Omega0   = eph(21,i);
+    eph_Cis      = eph(22,i);
+    eph_I0       = eph(23,i);
+    eph_Crc      = eph(24,i);
+    eph_omega    = eph(25,i);
+    eph_Omegadot = eph(26,i);
+    eph_Idot     = eph(27,i);
+    <span class="comment">% L2code     = eph(28,i);</span>
+    <span class="comment">% week       = eph(29,i);</span>
+    <span class="comment">% L2data     = eph(30,i);</span>
+    <span class="comment">% accu       = eph(31,i);</span>
+    <span class="comment">% health     = eph(32,i);</span>
+    eph_tgd      = eph(33,i);
+<span class="comment">%     eph_tgd2     = 0;</span>
+    <span class="comment">% iodc       = eph(34,i);</span>
+    <span class="comment">% ttm        = eph(35,i);</span>
+    <span class="comment">% fit        = eph(36,i);</span>
+    <span class="comment">% spare      = eph(37,i);</span>
+    <span class="comment">% spare      = eph(38,i);</span>
+
+
+    Toc = set_time_struct([eph_year, eph_month, eph_day, eph_hour,<span class="keyword">...</span>
+                           eph_min, eph_sec]);                              <span class="comment">% &#26178;&#21051;&#27083;&#36896;&#20307;&#12395;toc&#12434;&#12475;&#12483;&#12488;</span>
+    toc = Toc.sow;
+
+    a = eph_sqrta * eph_sqrta;                                              <span class="comment">%2. &#36556;&#36947;&#38263;&#21322;&#24452;</span>
+    n = sqrt(Mu/a^3) + eph_Deln;                                            <span class="comment">%3. &#24179;&#22343;&#36939;&#21205;</span>
+
+    dtp = 0;                                                                <span class="comment">%4. &#34907;&#26143;&#26178;&#35336;&#35492;&#24046;&#12434;&#27714;&#12417;&#12427;</span>
+    <span class="keyword">for</span> k = 1 : 10
+        dtp_old = dtp;                                                      <span class="comment">%4-(a)</span>
+        tp = tut - (rho(i) / CC) - dtp_old;                                 <span class="comment">%4-(b)</span>
+
+        t_toe = tp - eph_toe;                                               <span class="comment">%tp-(t_oe)&#12434;&#35336;&#31639;</span>
+        <span class="keyword">if</span> ( t_toe &gt; 302400)
+            t_toe = t_toe - 604800;
+        <span class="keyword">elseif</span> (t_toe &lt; -302400)
+            t_toe = t_toe + 604800;
+        <span class="keyword">end</span>
+
+        M = eph_M0 + n*t_toe;                                               <span class="comment">%4-(c) &#24179;&#22343;&#36817;&#28857;&#35282;</span>
+
+        E = M;
+        <span class="keyword">for</span> j = 1 : 10                                                      <span class="comment">%4-(d) &#38626;&#24515;&#36817;&#28857;&#35282;</span>
+            E_old = E;                                                      <span class="comment">%4-(d)-i</span>
+            E = E - (M - E + eph_e*sin(E)) <span class="keyword">...</span><span class="comment">                              %4-(d)-ii</span>
+                / (eph_e*cos(E) - 1);
+            <span class="keyword">if</span> abs(E - E_old) &lt; 1e-14                                       <span class="comment">%4-(d)-iii</span>
+                <span class="keyword">break</span>;
+            <span class="keyword">end</span>
+        <span class="keyword">end</span>
+        dtr = F * eph_e * eph_sqrta * sin(E);                               <span class="comment">%4-(e) &#30456;&#23550;&#35542;&#35036;&#27491;&#20516;</span>
+        t_toc = tp - toc;                                                   <span class="comment">%t-(t_oc)&#12434;&#35336;&#31639;</span>
+        <span class="keyword">if</span> ( t_toc &gt; 302400)
+            t_toc = t_toc - 604800;
+        <span class="keyword">elseif</span> (t_toc &lt; -302400)
+            t_toc = t_toc + 604800;
+        <span class="keyword">end</span>
+        dtp = eph_a0 + eph_a1 * (t_toc) <span class="keyword">...</span><span class="comment">                                 %4-(f) &#34907;&#26143;&#26178;&#35336;&#35492;&#24046;</span>
+              + eph_a2*(t_toc)*(t_toc) + dtr - gtgd*eph_tgd;
+        <span class="keyword">if</span> abs(dtp - dtp_old) &lt; 1e-14                                       <span class="comment">%4-(g)</span>
+            <span class="keyword">break</span>;
+        <span class="keyword">end</span>
+    <span class="keyword">end</span>
+    dtsv(i) = dtp;                                                          <span class="comment">% &#34907;&#26143;&#26178;&#35336;&#35492;&#24046;&#12434;&#26684;&#32013;</span>
+
+    <span class="comment">%5. &#30495;&#36817;&#28857;&#35282;</span>
+    nu = atan2(sqrt(1-eph_e*eph_e)*sin(E), cos(E)-eph_e);
+
+    <span class="comment">%6. &#32239;&#24230;&#24341;&#25968;&#65292;&#36556;&#36947;&#21322;&#24452;&#65292;&#36556;&#36947;&#20670;&#26012;&#35282;</span>
+    Phit = eph_omega + nu;
+    dPhi = eph_Cus*sin(2*Phit) + eph_Cuc*cos(2*Phit);
+    dr   = eph_Crs*sin(2*Phit) + eph_Crc*cos(2*Phit);
+    dI   = eph_Cis*sin(2*Phit) + eph_Cic*cos(2*Phit);
+
+    <span class="comment">%7. &#32239;&#24230;&#24341;&#25968;&#65292;&#36556;&#36947;&#21322;&#24452;&#65292;&#36556;&#36947;&#20670;&#26012;&#35282;</span>
+    Phi = Phit + dPhi;
+    r = a*(1-eph_e*cos(E)) + dr;
+    I = eph_I0 + eph_Idot*t_toe + dI;
+
+    <span class="comment">%8. &#26119;&#20132;&#28857;&#32076;&#24230;</span>
+    Omegal = eph_Omega0 + (eph_Omegadot - OMGE)*t_toe - OMGE*eph_toe;
+    Omegal = rem(Omegal+2*PI,2*PI);                                         <span class="comment">% 2pi&#12398;&#25972;&#25968;&#20493;&#12434;&#38500;&#21435;</span>
+
+    <span class="comment">%9. &#36556;&#38754;&#20869;&#12391;&#12398;&#30452;&#20132;&#24231;&#27161;</span>
+    xI = r*cos(Phi);
+    yI = r*sin(Phi);
+
+    <span class="comment">%10. WGS-84&#31995;&#12391;&#12398;&#24231;&#27161;</span>
+    sat_xyz(1,i) = xI*cos(Omegal) - yI*cos(I)*sin(Omegal);
+    sat_xyz(2,i) = xI*sin(Omegal) + yI*cos(I)*cos(Omegal);
+    sat_xyz(3,i) = yI*sin(I);
+
+    <span class="comment">%&#34907;&#26143;&#36895;&#24230;&#12398;&#35336;&#31639;&#65288;&#12371;&#12371;&#12363;&#12425;&#65289;-------------------------------</span>
+    Mdot = n;
+    Edot = Mdot/(1-eph_e*cos(E));
+    nudot = Edot*sin(E)*(1+eph_e*cos(nu))/((1-eph_e*cos(E))*sin(nu));
+    dPhidot = (2*nudot)*(eph_Cus*cos(2*Phit) - eph_Cuc*sin(2*Phit));
+    drdot = (2*nudot)*(eph_Crs*cos(2*Phit) - eph_Crc*sin(2*Phit));
+    dIdot = (2*nudot)*(eph_Cis*cos(2*Phit) - eph_Cic*sin(2*Phit));
+    Phidot = nudot + dPhidot;
+    rdot = a*Edot*eph_e*sin(E) + drdot;
+    Omegaldot = eph_Omegadot-OMGE;
+    Idot = eph_Idot + dIdot;
+    xIdot = rdot*cos(Phi) - yI*Phidot;
+    yIdot = rdot*sin(Phi) + xI*Phidot;
+    sat_vel(1,i) = ( xIdot-yI*cos(I)*Omegaldot )*cos(Omegal) <span class="keyword">...</span>
+        - ( xI*Omegaldot+yIdot*cos(I)-yI*sin(I)*Idot )*sin(Omegal);
+    sat_vel(2,i) = ( xIdot-yI*cos(I)*Omegaldot )*sin(Omegal) <span class="keyword">...</span>
+        + ( xI*Omegaldot+yIdot*cos(I)-yI*sin(I)*Idot )*cos(Omegal);
+    sat_vel(3,i) = yIdot*sin(I) + yI*cos(I)*Idot;
+    <span class="comment">%&#65288;&#12371;&#12371;&#12414;&#12391;&#65289;---------------------------------------------</span>
+<span class="keyword">end</span>
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2019a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+function [prn, rho, sat_xyz, sat_vel, dtsv] = sat_posG(time, prn, eph, rho, gtgd)
+
+% [Syntax]
+% [prn, rho, sat_xyz, sat_vel, dtsv] = sat_posG(time, prn, eph, rho, gtgd)
+%
+% [Argin]
+% time:    エポック時刻（構造体）
+% prn:     PRN番号
+% eph:    エフェメリスが格納された配列
+% rho:    擬似距離観測データ
+% gtgd:   群遅延補正量TGDの係数
+% 
+% [Argout]
+% prn:     PRN番号
+% rho:     擬似距離観測データ
+% sat_xyz: 衛星座標
+% sat_vel: 衛星速度
+% dtsv:    衛星時計誤差
+%
+% [Description]
+% 時刻，PRN番号，放送暦，擬似距離を受け取り，prnで指定された衛星の座標，衛星時計誤差を求めて返します
+
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+% G-RitZ Ver. 0.1                                                               %
+%                                                                               %
+% sat_posG.m                                                                    %
+%                                                                               %
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+
+% 定数(グローバル変数)
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+global  CC FF_G OMGE_G Mu_G PI message
+F     = FF_G;
+OMGE  = OMGE_G;
+Mu    = Mu_G;
+
+
+ephi = eph_search(time, prn, eph);                                          % 最適なエフェメリスの探索
+noeph = prn(isnan(ephi));
+if ~isempty(noeph)
+    tmp = strcat('->No eph:', sprintf('%d,', noeph));                       % エフェメリスが無い衛星PRNを格納（表示用）
+    message = strcat(message, tmp);
+end
+exclude = find( isnan(ephi) | isnan(rho));                                  % エフェメリスが無い，擬似距離データが無い衛星を除外する
+if ~isempty(exclude)
+    prn(exclude) = [];
+    ephi(exclude) = [];
+    rho(exclude) = [];
+end
+
+eph = eph(:, ephi);                                                         % 衛星座標計算に使用する放送暦を抽出
+
+satnum = length(rho);                                                       % 衛星数 (利用可能衛星数 _available)
+tut = time.sow;                                                             % 時刻設定 (エポック時刻，受信機時刻)
+
+sat_xyz = NaN(3,satnum);                                                    % 出力変数を初期化
+sat_vel = NaN(3,satnum);
+dtsv = NaN(satnum,1);
+
+% 放送暦から衛星座標，速度を求める
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+for i = 1 : satnum
+%     eph_prn      = eph(1,i);
+    eph_year     = eph(2,i);
+    eph_month    = eph(3,i);
+    eph_day      = eph(4,i);
+    eph_hour     = eph(5,i);
+    eph_min      = eph(6,i);
+    eph_sec      = eph(7,i);
+    eph_a0       = eph(8,i);
+    eph_a1       = eph(9,i);
+    eph_a2       = eph(10,i);
+    % iode       = eph(11,i);
+    eph_Crs      = eph(12,i);
+    eph_Deln     = eph(13,i);
+    eph_M0       = eph(14,i);
+    eph_Cuc      = eph(15,i);
+    eph_e        = eph(16,i);
+    eph_Cus      = eph(17,i);
+    eph_sqrta    = eph(18,i);
+    eph_toe      = eph(19,i);
+    eph_Cic      = eph(20,i);
+    eph_Omega0   = eph(21,i);
+    eph_Cis      = eph(22,i);
+    eph_I0       = eph(23,i);
+    eph_Crc      = eph(24,i);
+    eph_omega    = eph(25,i);
+    eph_Omegadot = eph(26,i);
+    eph_Idot     = eph(27,i);
+    % L2code     = eph(28,i);
+    % week       = eph(29,i);
+    % L2data     = eph(30,i);
+    % accu       = eph(31,i);
+    % health     = eph(32,i);
+    eph_tgd      = eph(33,i);
+%     eph_tgd2     = 0;
+    % iodc       = eph(34,i);
+    % ttm        = eph(35,i);
+    % fit        = eph(36,i);
+    % spare      = eph(37,i);
+    % spare      = eph(38,i);
+    
+    
+    Toc = set_time_struct([eph_year, eph_month, eph_day, eph_hour,...
+                           eph_min, eph_sec]);                              % 時刻構造体にtocをセット
+    toc = Toc.sow;
+    
+    a = eph_sqrta * eph_sqrta;                                              %2. 軌道長半径
+    n = sqrt(Mu/a^3) + eph_Deln;                                            %3. 平均運動
+
+    dtp = 0;                                                                %4. 衛星時計誤差を求める
+    for k = 1 : 10
+        dtp_old = dtp;                                                      %4-(a)
+        tp = tut - (rho(i) / CC) - dtp_old;                                 %4-(b) 
+
+        t_toe = tp - eph_toe;                                               %tp-(t_oe)を計算
+        if ( t_toe > 302400)
+            t_toe = t_toe - 604800;
+        elseif (t_toe < -302400)
+            t_toe = t_toe + 604800;
+        end
+        
+        M = eph_M0 + n*t_toe;                                               %4-(c) 平均近点角
+
+        E = M;
+        for j = 1 : 10                                                      %4-(d) 離心近点角
+            E_old = E;                                                      %4-(d)-i
+            E = E - (M - E + eph_e*sin(E)) ...                              %4-(d)-ii
+                / (eph_e*cos(E) - 1);
+            if abs(E - E_old) < 1e-14                                       %4-(d)-iii
+                break;
+            end
+        end
+        dtr = F * eph_e * eph_sqrta * sin(E);                               %4-(e) 相対論補正値
+        t_toc = tp - toc;                                                   %t-(t_oc)を計算
+        if ( t_toc > 302400)
+            t_toc = t_toc - 604800;
+        elseif (t_toc < -302400)
+            t_toc = t_toc + 604800;
+        end
+        dtp = eph_a0 + eph_a1 * (t_toc) ...                                 %4-(f) 衛星時計誤差
+              + eph_a2*(t_toc)*(t_toc) + dtr - gtgd*eph_tgd;
+        if abs(dtp - dtp_old) < 1e-14                                       %4-(g)
+            break;
+        end
+    end
+    dtsv(i) = dtp;                                                          % 衛星時計誤差を格納
+    
+    %5. 真近点角
+    nu = atan2(sqrt(1-eph_e*eph_e)*sin(E), cos(E)-eph_e);
+
+    %6. 緯度引数，軌道半径，軌道傾斜角 
+    Phit = eph_omega + nu;
+    dPhi = eph_Cus*sin(2*Phit) + eph_Cuc*cos(2*Phit);
+    dr   = eph_Crs*sin(2*Phit) + eph_Crc*cos(2*Phit);
+    dI   = eph_Cis*sin(2*Phit) + eph_Cic*cos(2*Phit);
+
+    %7. 緯度引数，軌道半径，軌道傾斜角
+    Phi = Phit + dPhi;
+    r = a*(1-eph_e*cos(E)) + dr;
+    I = eph_I0 + eph_Idot*t_toe + dI;
+
+    %8. 昇交点経度
+    Omegal = eph_Omega0 + (eph_Omegadot - OMGE)*t_toe - OMGE*eph_toe;
+    Omegal = rem(Omegal+2*PI,2*PI);                                         % 2piの整数倍を除去
+
+    %9. 軌面内での直交座標
+    xI = r*cos(Phi);
+    yI = r*sin(Phi);
+
+    %10. WGS-84系での座標
+    sat_xyz(1,i) = xI*cos(Omegal) - yI*cos(I)*sin(Omegal);
+    sat_xyz(2,i) = xI*sin(Omegal) + yI*cos(I)*cos(Omegal);
+    sat_xyz(3,i) = yI*sin(I);
+
+    %衛星速度の計算（ここから）REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-
+    Mdot = n;
+    Edot = Mdot/(1-eph_e*cos(E));
+    nudot = Edot*sin(E)*(1+eph_e*cos(nu))/((1-eph_e*cos(E))*sin(nu));
+    dPhidot = (2*nudot)*(eph_Cus*cos(2*Phit) - eph_Cuc*sin(2*Phit));
+    drdot = (2*nudot)*(eph_Crs*cos(2*Phit) - eph_Crc*sin(2*Phit));
+    dIdot = (2*nudot)*(eph_Cis*cos(2*Phit) - eph_Cic*sin(2*Phit));
+    Phidot = nudot + dPhidot;
+    rdot = a*Edot*eph_e*sin(E) + drdot;
+    Omegaldot = eph_Omegadot-OMGE;
+    Idot = eph_Idot + dIdot;
+    xIdot = rdot*cos(Phi) - yI*Phidot;
+    yIdot = rdot*sin(Phi) + xI*Phidot;
+    sat_vel(1,i) = ( xIdot-yI*cos(I)*Omegaldot )*cos(Omegal) ...
+        - ( xI*Omegaldot+yIdot*cos(I)-yI*sin(I)*Idot )*sin(Omegal);
+    sat_vel(2,i) = ( xIdot-yI*cos(I)*Omegaldot )*sin(Omegal) ...
+        + ( xI*Omegaldot+yIdot*cos(I)-yI*sin(I)*Idot )*cos(Omegal);
+    sat_vel(3,i) = yIdot*sin(I) + yI*cos(I)*Idot;
+    %（ここまで）REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-
+end
+
+##### SOURCE END #####
+--></body></html>

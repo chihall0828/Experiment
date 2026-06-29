@@ -1,0 +1,335 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>eph_search</title><meta name="generator" content="MATLAB 9.4"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2018-11-18"><meta name="DC.source" content="eph_search.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><pre class="codeinput"><span class="keyword">function</span> column = eph_search(time, prn, Eph_mat)
+
+<span class="comment">% [Syntax]</span>
+<span class="comment">% column = eph_search(Eph_mat, prn, time)</span>
+<span class="comment">%</span>
+<span class="comment">% [Argin]</span>
+<span class="comment">% Eph_mat: &#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#12364;&#26684;&#32013;&#12373;&#12428;&#12383;&#37197;&#21015;(read_eph&#12398;&#20986;&#21147;)</span>
+<span class="comment">% prn:     &#23550;&#35937;&#12392;&#12377;&#12427;&#34907;&#26143;&#30058;&#21495;</span>
+<span class="comment">% time:    &#26178;&#21051;&#27083;&#36896;&#20307;</span>
+<span class="comment">%</span>
+<span class="comment">% [Argout]</span>
+<span class="comment">% column: Eph_mat&#12398;&#21015;&#30058;&#21495;</span>
+<span class="comment">%</span>
+<span class="comment">% [Description]</span>
+<span class="comment">% RINEX &#33322;&#27861;&#12487;&#12540;&#12479;&#12501;&#12449;&#12452;&#12523;&#12363;&#12425;read eph &#12391;&#35501;&#12415;&#21462;&#12387;&#12383;&#12487;&#12540;&#12479;&#12364;&#26684;&#32013;&#12373;&#12428;&#12383;&#37197;&#21015;Eph&#65292;</span>
+<span class="comment">% &#34907;&#26143;prn &#30058;&#21495;&#65292;&#26178;&#21051;&#12434;&#21463;&#12369;&#21462;&#12426;&#65292;&#36969;&#20999;&#12394;&#12487;&#12540;&#12479;&#12364;&#26684;&#32013;&#12373;&#12428;&#12383;Eph&#12398;&#21015;&#30058;&#21495;&#12434;&#36820;&#12375;&#12414;&#12377;</span>
+
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+<span class="comment">% G-RitZ Ver. 0.1                                                               %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">% eph_search.m                                                                  %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+
+    satnum = length(prn);
+    column = NaN(satnum, 1);                                                <span class="comment">% &#36820;&#25147;&#20516;&#21021;&#26399;&#20516;</span>
+    <span class="keyword">for</span> i = 1:satnum
+        fit = NaN;
+        sys = prn2sys(prn(i));                                              <span class="comment">% &#12471;&#12473;&#12486;&#12512;&#35672;&#21029; GREJCIS</span>
+        <span class="keyword">switch</span> sys
+            <span class="keyword">case</span> {<span class="string">'G'</span>,<span class="string">'E'</span>,<span class="string">'J'</span>,<span class="string">'C'</span>,<span class="string">'I'</span>}
+                index = find(Eph_mat(1,:) == prn(i));
+                <span class="keyword">if</span> isempty(index)                                           <span class="comment">% &#36969;&#20999;&#12394;&#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#12364;&#28961;&#12356;&#22580;&#21512;&#12399;&#27425;&#12398;&#34907;&#26143;&#12408;</span>
+                    <span class="keyword">continue</span>;
+                <span class="keyword">end</span>
+
+                ttm = Eph_mat(35,index);                                    <span class="comment">% &#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#36865;&#20449;&#26178;&#21051;(sow)</span>
+<span class="comment">%               if find(ttm&lt;=time.sow)                                      % &#36865;&#20449;&#26178;&#21051;&#12364;&#21069;&#12398;&#12487;&#12540;&#12479;&#12398;&#12415;&#21462;&#12426;&#20986;&#12377;</span>
+<span class="comment">%                   index=index(ttm&lt;=time.sow);</span>
+<span class="comment">%               end</span>
+
+                toe = Eph_mat(19,index);                                    <span class="comment">% &#36556;&#36947;&#20803;&#26399;(Beidou&#20197;&#22806;&#12399;&#12371;&#12398;&#12414;&#12414;&#65289;</span>
+                ephweek = Eph_mat(29,index);                                <span class="comment">% toe&#12398;week</span>
+
+                <span class="keyword">if</span> sys == <span class="string">'C'</span>                                               <span class="comment">% Beidou</span>
+                    toe = toe + 14;
+                    ephweek = ephweek + 1356;
+                    ttm = ttm + 14;
+                <span class="keyword">end</span>
+
+                time_to_toe = (ephweek - time.week)*604800 <span class="keyword">...</span>
+                                +(toe - time.sow);                          <span class="comment">% toe&#12395;&#23550;&#12377;&#12427;&#26178;&#21051;&#24046;</span>
+
+                [~,imin] = min(abs(time_to_toe));                           <span class="comment">% &#26368;&#36817;&#28857;&#12398;&#12452;&#12531;&#12487;&#12483;&#12463;&#12473;(index&#12398;&#20013;&#12391;)</span>
+                mm = time_to_toe(imin);
+
+                <span class="keyword">if</span> sys == <span class="string">'G'</span>
+                    fit = Eph_mat(36,index(imin))/2;                        <span class="comment">% &#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#26377;&#21177;&#26399;&#38291;&plusmn;[h]</span>
+                <span class="keyword">end</span>
+                <span class="keyword">if</span> isnan(fit) || fit == 0                                   <span class="comment">% fit&#12364;NaN&#12414;&#12383;&#12399;&#12476;&#12525;&#12398;&#22580;&#21512;</span>
+                    <span class="keyword">if</span>     (sys==<span class="string">'G'</span> || sys==<span class="string">'I'</span>); fit = 2;                 <span class="comment">% (GPS, IRN)&#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#26377;&#21177;&#26399;&#38291;&plusmn;2[h]</span>
+                    <span class="keyword">elseif</span> (sys==<span class="string">'E'</span>);             fit = 0.5;               <span class="comment">% (GAL)&#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#26377;&#21177;&#26399;&#38291;&plusmn;30[m]</span>
+                    <span class="keyword">elseif</span> (sys==<span class="string">'J'</span> || sys==<span class="string">'C'</span>); fit = 1;                 <span class="comment">% (QZS,BDS)&#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#26377;&#21177;&#26399;&#38291;&plusmn;1[h]</span>
+                    <span class="keyword">end</span>
+                <span class="keyword">end</span>
+
+                <span class="keyword">if</span> mm &lt;= fit*3600                                           <span class="comment">% &#26377;&#21177;&#26399;&#38291;&#20197;&#20869;&#12395;&#12354;&#12427;&#12363;&#12393;&#12358;&#12363;&#12398;&#21028;&#23450;</span>
+                    column(i) = index(imin);                                <span class="comment">% &#26368;&#36817;&#28857;&#12398;&#12452;&#12531;&#12487;&#12483;&#12463;&#12473;(&#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#12398;&#20013;&#12391;)</span>
+                <span class="keyword">end</span>
+                <span class="keyword">if</span> prn(i) == 202
+                    column(i) = NaN;
+                <span class="keyword">end</span>
+                <span class="keyword">if</span> ~isnan(column(i))                                        <span class="comment">% GPS,BEIDOU &#12398;&#12504;&#12523;&#12473;&#12481;&#12455;&#12483;&#12463;</span>
+                    <span class="keyword">if</span> sys == <span class="string">'G'</span>
+                        <span class="keyword">if</span> Eph_mat(32,column(i)) ~= 0                       <span class="comment">% &#34907;&#26143;&#12398;&#12504;&#12523;&#12473;&#12434;&#12481;&#12455;&#12483;&#12463;</span>
+                            column(i) = NaN;                                <span class="comment">% &#26368;&#36969;&#12394;&#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#28961;&#12375;&#12392;&#12377;&#12427;</span>
+                        <span class="keyword">end</span>
+                    <span class="keyword">elseif</span> sys == <span class="string">'C'</span>
+                        <span class="keyword">if</span> Eph_mat(32,column(i)) ~= 0  || <span class="keyword">...</span>
+                               Eph_mat(36,column(i)) ~= 0                   <span class="comment">% &#34907;&#26143;&#12398;&#12504;&#12523;&#12473;&#12434;&#12481;&#12455;&#12483;&#12463;</span>
+                            column(i) = NaN;                                <span class="comment">% &#26368;&#36969;&#12394;&#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#28961;&#12375;&#12392;&#12377;&#12427;</span>
+                        <span class="keyword">end</span>
+                    <span class="keyword">end</span>
+                <span class="keyword">end</span>
+            <span class="comment">%%%%%%%%%%%%% end of [case GEJCI]</span>
+
+            <span class="keyword">case</span> {<span class="string">'R'</span>,<span class="string">'S'</span>}
+                index = find(Eph_mat(1,:) == prn(i));
+                <span class="keyword">if</span> isempty(index)                                           <span class="comment">% &#36969;&#20999;&#12394;&#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#12364;&#28961;&#12356;&#22580;&#21512;&#12399;&#27425;&#12398;&#34907;&#26143;&#12408;</span>
+                    <span class="keyword">continue</span>;
+                <span class="keyword">end</span>
+
+                toe = Eph_mat(19,index);
+                ttm = Eph_mat(23,index);                                    <span class="comment">% &#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#36865;&#20449;&#26178;&#21051;(sow)</span>
+        <span class="comment">%     if find(ttm&lt;=time.sow)                                        % &#36865;&#20449;&#26178;&#21051;&#12364;&#21069;&#12398;&#12487;&#12540;&#12479;&#12398;&#12415;&#21462;&#12426;&#20986;&#12377;</span>
+        <span class="comment">%         index=index(find(ttm&lt;=time.sow));</span>
+        <span class="comment">%         end</span>
+
+                ephweek = Eph_mat(24,index);
+                time_to_toe = abs((ephweek - time.week)*604800 <span class="keyword">...</span><span class="comment">          % &#36556;&#36947;&#20803;&#26399;&#12392;&#12398;&#26178;&#38291;&#24046;&#12398;&#32118;&#23550;&#20516;</span>
+                    +(ttm - time.sow));
+                [~,imin] = min(abs(time_to_toe));                           <span class="comment">% &#26368;&#36817;&#28857;&#12398;&#12452;&#12531;&#12487;&#12483;&#12463;&#12473;(index&#12398;&#20013;&#12391;)</span>
+                mm = time_to_toe(imin);
+
+                <span class="keyword">if</span> (sys == <span class="string">'R'</span>);  fit = 0.5;    <span class="keyword">end</span>                         <span class="comment">% GLONASS&#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#26377;&#21177;&#26399;&#38291;&plusmn;30[m]</span>
+                <span class="keyword">if</span> (sys == <span class="string">'S'</span>);  fit = 0.0708; <span class="keyword">end</span>                         <span class="comment">% SBAS&#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#26377;&#21177;&#26399;&#38291;&plusmn;4.25[m]</span>
+
+                <span class="keyword">if</span> mm &lt;= fit*3600                                           <span class="comment">% &#26377;&#21177;&#26399;&#38291;&#20197;&#20869;&#12395;&#12354;&#12427;&#12363;&#12393;&#12358;&#12363;&#12398;&#21028;&#23450;</span>
+                    column(i) = index(imin);                                <span class="comment">% &#26368;&#36817;&#28857;&#12398;&#12452;&#12531;&#12487;&#12483;&#12463;&#12473;(&#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#12398;&#20013;&#12391;)</span>
+                <span class="keyword">end</span>
+                <span class="keyword">if</span> ~isnan(column(i))
+                    <span class="keyword">if</span> Eph_mat(14,column(i)) ~= 0                           <span class="comment">% &#34907;&#26143;&#12398;&#12504;&#12523;&#12473;&#12434;&#12481;&#12455;&#12483;&#12463;</span>
+                        column(i)=NaN;                                      <span class="comment">% &#26368;&#36969;&#12394;&#12456;&#12501;&#12455;&#12513;&#12522;&#12473;&#28961;&#12375;&#12392;&#12377;&#12427;</span>
+                    <span class="keyword">end</span>
+                <span class="keyword">end</span>
+            <span class="comment">%%%%%%%%%%%%% end of [case RS]</span>
+        <span class="keyword">end</span> <span class="comment">% end of [switch sys]</span>
+    <span class="keyword">end</span> <span class="comment">% end of for [i]</span>
+
+<span class="keyword">end</span> <span class="comment">% end of function [eph_search]</span>
+
+<span class="keyword">function</span> sys = prn2sys(prn)
+
+    name = {<span class="string">'G'</span>,<span class="string">'R'</span>, <span class="string">'E'</span>, <span class="string">'J'</span>, <span class="string">'C'</span>, <span class="string">'I'</span>, <span class="string">'S'</span>};
+    num = fix(prn/100) + 1;
+    sys = name{num};
+
+<span class="keyword">end</span> <span class="comment">% end of function [prn2sys]</span>
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2018a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+function column = eph_search(time, prn, Eph_mat)
+
+% [Syntax]
+% column = eph_search(Eph_mat, prn, time)
+%
+% [Argin]
+% Eph_mat: エフェメリスが格納された配列(read_ephの出力)
+% prn:     対象とする衛星番号
+% time:    時刻構造体
+% 
+% [Argout]
+% column: Eph_matの列番号
+%
+% [Description]
+% RINEX 航法データファイルからread eph で読み取ったデータが格納された配列Eph，
+% 衛星prn 番号，時刻を受け取り，適切なデータが格納されたEphの列番号を返します
+
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+% G-RitZ Ver. 0.1                                                               %
+%                                                                               %
+% eph_search.m                                                                  %
+%                                                                               %
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+
+    satnum = length(prn);
+    column = NaN(satnum, 1);                                                % 返戻値初期値
+    for i = 1:satnum                                                        
+        fit = NaN;
+        sys = prn2sys(prn(i));                                              % システム識別 GREJCIS
+        switch sys
+            case {'G','E','J','C','I'}
+                index = find(Eph_mat(1,:) == prn(i));
+                if isempty(index)                                           % 適切なエフェメリスが無い場合は次の衛星へ
+                    continue;
+                end
+
+                ttm = Eph_mat(35,index);                                    % エフェメリス送信時刻(sow)
+%               if find(ttm<=time.sow)                                      % 送信時刻が前のデータのみ取り出す
+%                   index=index(ttm<=time.sow);
+%               end
+
+                toe = Eph_mat(19,index);                                    % 軌道元期(Beidou以外はこのまま）
+                ephweek = Eph_mat(29,index);                                % toeのweek
+
+                if sys == 'C'                                               % Beidou
+                    toe = toe + 14;
+                    ephweek = ephweek + 1356;
+                    ttm = ttm + 14;
+                end
+
+                time_to_toe = (ephweek - time.week)*604800 ...
+                                +(toe - time.sow);                          % toeに対する時刻差
+
+                [~,imin] = min(abs(time_to_toe));                           % 最近点のインデックス(indexの中で)
+                mm = time_to_toe(imin);
+
+                if sys == 'G'
+                    fit = Eph_mat(36,index(imin))/2;                        % エフェメリス有効期間±[h]
+                end
+                if isnan(fit) || fit == 0                                   % fitがNaNまたはゼロの場合
+                    if     (sys=='G' || sys=='I'); fit = 2;                 % (GPS, IRN)エフェメリス有効期間±2[h]
+                    elseif (sys=='E');             fit = 0.5;               % (GAL)エフェメリス有効期間±30[m]
+                    elseif (sys=='J' || sys=='C'); fit = 1;                 % (QZS,BDS)エフェメリス有効期間±1[h]
+                    end
+                end
+
+                if mm <= fit*3600                                           % 有効期間以内にあるかどうかの判定
+                    column(i) = index(imin);                                % 最近点のインデックス(エフェメリスの中で)
+                end
+                if prn(i) == 202
+                    column(i) = NaN;
+                end
+                if ~isnan(column(i))                                        % GPS,BEIDOU のヘルスチェック
+                    if sys == 'G'
+                        if Eph_mat(32,column(i)) ~= 0                       % 衛星のヘルスをチェック
+                            column(i) = NaN;                                % 最適なエフェメリス無しとする
+                        end
+                    elseif sys == 'C'
+                        if Eph_mat(32,column(i)) ~= 0  || ...
+                               Eph_mat(36,column(i)) ~= 0                   % 衛星のヘルスをチェック
+                            column(i) = NaN;                                % 最適なエフェメリス無しとする
+                        end
+                    end
+                end
+            %%%%%%%%%%%%% end of [case GEJCI]
+                
+            case {'R','S'}
+                index = find(Eph_mat(1,:) == prn(i));
+                if isempty(index)                                           % 適切なエフェメリスが無い場合は次の衛星へ
+                    continue;
+                end
+
+                toe = Eph_mat(19,index); 
+                ttm = Eph_mat(23,index);                                    % エフェメリス送信時刻(sow)
+        %     if find(ttm<=time.sow)                                        % 送信時刻が前のデータのみ取り出す
+        %         index=index(find(ttm<=time.sow));
+        %         end
+
+                ephweek = Eph_mat(24,index);
+                time_to_toe = abs((ephweek - time.week)*604800 ...          % 軌道元期との時間差の絶対値
+                    +(ttm - time.sow));
+                [~,imin] = min(abs(time_to_toe));                           % 最近点のインデックス(indexの中で)
+                mm = time_to_toe(imin);
+
+                if (sys == 'R');  fit = 0.5;    end                         % GLONASSエフェメリス有効期間±30[m]
+                if (sys == 'S');  fit = 0.0708; end                         % SBASエフェメリス有効期間±4.25[m]
+
+                if mm <= fit*3600                                           % 有効期間以内にあるかどうかの判定
+                    column(i) = index(imin);                                % 最近点のインデックス(エフェメリスの中で)
+                end
+                if ~isnan(column(i))
+                    if Eph_mat(14,column(i)) ~= 0                           % 衛星のヘルスをチェック
+                        column(i)=NaN;                                      % 最適なエフェメリス無しとする
+                    end
+                end
+            %%%%%%%%%%%%% end of [case RS]
+        end % end of [switch sys]
+    end % end of for [i]
+
+end % end of function [eph_search]
+
+function sys = prn2sys(prn)
+
+    name = {'G','R', 'E', 'J', 'C', 'I', 'S'};
+    num = fix(prn/100) + 1;
+    sys = name{num};
+
+end % end of function [prn2sys]
+
+
+
+
+
+
+
+##### SOURCE END #####
+--></body></html>

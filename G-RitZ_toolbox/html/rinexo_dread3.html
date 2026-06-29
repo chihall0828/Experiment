@@ -1,0 +1,615 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>rinexo_dread3</title><meta name="generator" content="MATLAB 9.6"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2019-07-16"><meta name="DC.source" content="rinexo_dread3.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><pre class="codeinput"><span class="keyword">function</span> Rnx = rinexo_dread3(fid, Head)
+
+<span class="comment">% [Syntax]</span>
+<span class="comment">% Rnx = rinexo_dread3(fid, Head)</span>
+<span class="comment">%</span>
+<span class="comment">% [Argin]</span>
+<span class="comment">% fid:  RINEX&#35251;&#28204;&#12487;&#12540;&#12479;&#12501;&#12449;&#12452;&#12523;&#12398;&#12501;&#12449;&#12452;&#12523;&#35672;&#21029;&#23376;</span>
+<span class="comment">% Head: &#12504;&#12483;&#12480;&#24773;&#22577;&#12364;&#26684;&#32013;&#12373;&#12428;&#12383;&#27083;&#36896;&#20307;</span>
+<span class="comment">%</span>
+<span class="comment">% [Argout]</span>
+<span class="comment">% Rnx: 1&#12456;&#12509;&#12483;&#12463;&#20998;&#12398;&#12487;&#12540;&#12479;&#12364;&#26684;&#32013;&#12373;&#12428;&#12383;&#27083;&#36896;&#20307;</span>
+<span class="comment">%</span>
+<span class="comment">% [Description]</span>
+<span class="comment">% fid&#12391;&#25351;&#23450;&#12373;&#12428;&#12427;RINEX&#35251;&#28204;&#12487;&#12540;&#12479;&#12501;&#12449;&#12452;&#12523;&#12363;&#12425;1&#12456;&#12509;&#12483;&#12463;&#20998;&#12398;&#12487;&#12540;&#12479;&#12434;&#35501;&#12415;&#21462;&#12426;&#65292;</span>
+<span class="comment">% &#27083;&#36896;&#20307;Rnx&#12395;&#26684;&#32013;&#12375;&#12390;&#36820;&#12375;&#12414;&#12377;</span>
+
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+<span class="comment">% G-RitZ Ver. 0.1                                                               %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">% rinexo_hread3.m                                                               %</span>
+<span class="comment">%                                                                               %</span>
+<span class="comment">%-------------------------------------------------------------------------------%</span>
+    Version = fix(Head.Version);                                            <span class="comment">% Version&#12434;&#35501;&#12416;</span>
+    <span class="keyword">switch</span> Version
+        <span class="keyword">case</span> 2
+            Rnx = read_ver2(fid,Head);
+        <span class="keyword">case</span> 3
+            Rnx = read_ver3(fid,Head);
+    <span class="keyword">end</span>
+
+<span class="keyword">end</span> <span class="comment">% end of function [rinexo_dread3]</span>
+
+<span class="comment">%------------- RINEX 2.00 ~ &#29992;&#12398;&#12487;&#12540;&#12479;&#35501;&#12415;&#36796;&#12415;&#38306;&#25968; ------------------------------</span>
+<span class="keyword">function</span> [Rnx] = read_ver2(fid, Head)
+    prn_offset = struct(<span class="string">'G'</span>,0,  <span class="string">'R'</span>,100,<span class="string">'E'</span>,200,<span class="string">'J'</span>,300, <span class="keyword">...</span><span class="comment">                % PRN&#12458;&#12501;&#12475;&#12483;&#12488;&#23450;&#32681;</span>
+                        <span class="string">'C'</span>,400,<span class="string">'I'</span>,500,<span class="string">'S'</span>,600);
+    cnt = struct(<span class="string">'G'</span>,0,<span class="string">'R'</span>,0,<span class="string">'E'</span>,0,<span class="string">'S'</span>,0,<span class="string">'J'</span>,0,<span class="string">'C'</span>,0,<span class="string">'I'</span>,0);                <span class="comment">% cnt.(system&#21517;)&#12391;&#21508;&#34907;&#26143;&#12398;&#25968;&#12434;&#12459;&#12454;&#12531;&#12488;&#12377;&#12427;</span>
+    no_obs = Head.no_obs.G;                                                 <span class="comment">% ver2&#31995;&#65306;Head.no_obs.gps&#12364;&#20195;&#34920;&#20516;(rinexo_hread3&#12398;&#20181;&#27096;)</span>
+    types = Head.types.G;                                                   <span class="comment">% ver2&#31995;&#65306;Head.types.gps&#12364;&#20195;&#34920;&#20516;(rinexo_hread3&#12398;&#20181;&#27096;)</span>
+    Rnx = [];
+
+    syslet = <span class="string">'GREJCIS'</span>;
+    <span class="keyword">for</span> i = 1 : 6                                                           <span class="comment">% &#12487;&#12540;&#12479;&#26684;&#32013;&#29992;&#27083;&#36896;&#20307;&#28310;&#20633;&#65294;&#26082;&#23450;&#20516;&#12399;empty</span>
+        <span class="keyword">for</span> j = 1 : no_obs
+            data.(syslet(i)).(types{j}) = [];
+        <span class="keyword">end</span>
+    <span class="keyword">end</span>
+
+    <span class="keyword">while</span> 1
+        temp  = fgetl(fid);                                                 <span class="comment">% 1&#34892;&#35501;&#12415;&#36796;&#12415;</span>
+        <span class="keyword">if</span> isempty(temp) || feof(fid)
+            <span class="keyword">break</span>;
+        <span class="keyword">end</span>
+
+        <span class="comment">%&#12452;&#12505;&#12531;&#12488;&#12501;&#12521;&#12464;&#12398;&#30906;&#35469;-------------------------------------------------------------</span>
+        <span class="comment">%&#12452;&#12505;&#12531;&#12488;&#12501;&#12521;&#12464;&gt;1&#12398;&#22580;&#21512;&#12399;&#35501;&#12415;&#39131;&#12400;&#12375;&#20966;&#29702;&#12434;&#34892;&#12358;</span>
+        ef = sscanf(temp(29),<span class="string">'%f'</span>);                                         <span class="comment">% &#12452;&#12505;&#12531;&#12488;&#12501;&#12521;&#12464;&#35501;&#12415;&#36796;&#12415;</span>
+        <span class="keyword">if</span> ef &gt; 1
+            c_line = sscanf(temp(32),<span class="string">'%f'</span>);                                 <span class="comment">% &#12467;&#12513;&#12531;&#12488;&#34892;&#12398;&#25968;</span>
+            <span class="keyword">for</span> i = 1 : c_line
+                temp = fgetl(fid);
+                fprintf(<span class="string">'Skipped: %s\n'</span>,temp)                               <span class="comment">% &#35501;&#12415;&#39131;&#12400;&#12375;&#12383;&#12467;&#12513;&#12531;&#12488;&#34892;&#12398;&#34920;&#31034;</span>
+            <span class="keyword">end</span>
+            temp = fgetl(fid);                                              <span class="comment">% &#12467;&#12513;&#12531;&#12488;&#34892;&#12398;&#27425;&#12398;&#34892;&#12398;&#35501;&#12415;&#20986;&#12375;</span>
+        <span class="keyword">end</span>
+        <span class="comment">%&#26178;&#21051;&#24773;&#22577;&#35501;&#12415;&#36796;&#12415;----------------------------------------------------------------</span>
+        dtime = sscanf(temp(2:26), <span class="string">'%f'</span>)';
+        <span class="keyword">if</span> dtime(1) &lt; 80                                                    <span class="comment">% 2079&#24180;&#12414;&#12391;&#23550;&#24540;</span>
+            dtime(1) = dtime(1) + 2000;
+        <span class="keyword">elseif</span> dtime(1) &gt;= 80
+            dtime(1) = dtime(1) + 1900;
+        <span class="keyword">end</span>
+        time = set_time_struct(dtime);                                      <span class="comment">% &#12456;&#12509;&#12483;&#12463;&#12398;&#26178;&#21051;&#24773;&#22577;&#12434;&#26684;&#32013;</span>
+
+        <span class="comment">%&#34907;&#26143;&#30058;&#21495;(PRN)&#12392;&#34907;&#26143;&#12398;&#31278;&#39006;&#65288;&#12456;&#12509;&#12483;&#12463;&#34892;&#65289;&#12434;&#35501;&#12415;&#36796;&#12415;---------------------------------</span>
+        satnum = sscanf(temp(30:32),<span class="string">'%f'</span>);                                  <span class="comment">% &#34907;&#26143;&#25968;</span>
+        <span class="keyword">if</span> satnum == 0                                                      <span class="comment">% &#34907;&#26143;&#12364;&#12394;&#12369;&#12428;&#12400;&#27425;&#12398;&#12456;&#12509;&#12483;&#12463;&#12395;&#36914;&#12416;</span>
+            Rnx.time = time;                                                <span class="comment">% &#34907;&#26143;&#12364;&#12394;&#12369;&#12428;&#12400;&#26178;&#21051;&#12384;&#12369;&#12475;&#12483;&#12488;&#12375;&#12390;&#36820;&#12377;</span>
+            <span class="keyword">return</span>;
+        <span class="keyword">end</span>
+        <span class="keyword">if</span> length(temp) == 80                                               <span class="comment">% &#21463;&#20449;&#27231;&#26178;&#35336;&#35492;&#24046;&#12364;&#35352;&#37682;&#28961;&#12375;&#65292;&#31354;&#30333;&#28961;&#12375;&#12391;&#25913;&#34892;&#12395;&#12394;&#12387;&#12383;&#22580;&#21512;&#12398;&#23550;&#20966;</span>
+            dtrc = sscanf(temp(69:80), <span class="string">'%f'</span>);                               <span class="comment">% &#21463;&#20449;&#27231;&#26178;&#35336;&#35492;&#24046;&#24773;&#22577;</span>
+        <span class="keyword">else</span>
+            dtrc = NaN;
+        <span class="keyword">end</span>
+
+        sys = blanks(satnum);
+        prn = NaN(satnum,1);
+        <span class="keyword">for</span> i = 1 : satnum
+            <span class="keyword">if</span> mod(i,12) == 1
+                j = 33;
+                <span class="keyword">if</span> i&gt;12
+                    temp = fgetl(fid);
+                <span class="keyword">end</span>
+            <span class="keyword">end</span>
+            sys(i) = temp(j);                                               <span class="comment">% &#20363;: sys = 'GGRJERGG'</span>
+            prn(i) = sscanf(temp(j+1:j+2), <span class="string">'%f'</span>);
+            prn(i) = prn(i) + prn_offset.(sys(i));                          <span class="comment">% PRN&#12395;&#12458;&#12501;&#12475;&#12483;&#12488;&#12434;&#12363;&#12369;&#12427;</span>
+            j = j + 3;
+        <span class="keyword">end</span>
+
+        <span class="comment">%-&#12487;&#12540;&#12479;&#34892;&#12398;&#35501;&#12415;&#36796;&#12415;----------------------------------------------------------------</span>
+        rdat = NaN(satnum, no_obs);
+        lldat = NaN(satnum, no_obs);
+        strdat = NaN(satnum, no_obs);
+
+        <span class="keyword">for</span> i = 1 : satnum
+            <span class="keyword">for</span> j = 1 : no_obs
+                <span class="keyword">if</span> mod(j,5)==1
+                    t = fgetl(fid);
+                    temp = [t blanks(80-length(t))];                        <span class="comment">% &#35215;&#23450;&#22806;&#65306;LLI&#65292;Strength&#28961;&#12375;&#12391;&#25913;&#34892;&#12394;&#12393;&#65294;80&#26689;&#12395;&#28288;&#12383;&#12394;&#12356;&#22580;&#21512;&#12398;&#23550;&#20966;</span>
+                    k = 1;                                                  <span class="comment">% 80&#26689;&#12395;&#12394;&#12427;&#12424;&#12358;&#12395;&#31354;&#30333;&#12434;&#21152;&#12360;&#12427;</span>
+                <span class="keyword">end</span>
+                r = sscanf(temp(k:k+13), <span class="string">'%f'</span>);
+                ll = sscanf(temp(k+14),<span class="string">'%f'</span>);
+                str = sscanf(temp(k+15),<span class="string">'%f'</span>);
+                <span class="keyword">if</span> ~isempty(r)
+                    rdat(i,j) = r;
+                    k = k + 16;
+                <span class="keyword">end</span>
+                <span class="keyword">if</span> ~isempty(ll)
+                    lldat(i,j) = ll;
+                <span class="keyword">end</span>
+                <span class="keyword">if</span> ~isempty(str)
+                    strdat(i,j) = str;
+                <span class="keyword">end</span>
+
+            <span class="keyword">end</span>
+            cnt.(sys(i)) = cnt.(sys(i)) + 1;
+            <span class="keyword">for</span> j = 1:no_obs
+                data.(sys(i)).(types{j})(cnt.(sys(i)),1) = rdat(i,j);
+                lli.(sys(i)).(types{j})(cnt.(sys(i)),1) = lldat(i,j);
+                strength.(sys(i)).(types{j})(cnt.(sys(i)),1) = strdat(i,j);
+            <span class="keyword">end</span>
+        <span class="keyword">end</span>
+
+        <span class="comment">%--------------------------------------------</span>
+        Rnx.time = time;                                                    <span class="comment">% &#20986;&#21147;&#29992;&#27083;&#36896;&#20307;&#12395;&#26684;&#32013;</span>
+        Rnx.dtrc = dtrc;
+        Rnx.prn = prn;
+        Rnx.sys = sys;
+        Rnx.data = data;
+        Rnx.lli = lli;
+        Rnx.strength = strength;
+        Rnx.index.G = strfind(Rnx.sys,<span class="string">'G'</span>);
+        Rnx.index.R = strfind(Rnx.sys,<span class="string">'R'</span>);
+        Rnx.index.S = strfind(Rnx.sys,<span class="string">'S'</span>);
+        Rnx.index.E = strfind(Rnx.sys,<span class="string">'E'</span>);
+        Rnx.index.C = strfind(Rnx.sys,<span class="string">'C'</span>);
+        Rnx.index.J = strfind(Rnx.sys,<span class="string">'J'</span>);
+        Rnx.index.I = strfind(Rnx.sys,<span class="string">'I'</span>);
+
+        <span class="keyword">return</span>;
+    <span class="keyword">end</span>
+<span class="keyword">end</span> <span class="comment">% end of function [read_ver3]</span>
+
+<span class="comment">%--------------------- RINEX Ver 3.0 ~&#29992;&#12398;&#35501;&#12415;&#36796;&#12415;&#38306;&#25968; -------------------------------------</span>
+<span class="keyword">function</span> [Rnx] = read_ver3(fid,Head)
+    prn_offset = struct(<span class="string">'G'</span>,0,  <span class="string">'R'</span>,100,<span class="string">'E'</span>,200,<span class="string">'J'</span>,300,<span class="keyword">...</span><span class="comment">                 % PRN&#12458;&#12501;&#12475;&#12483;&#12488;&#23450;&#32681;</span>
+                        <span class="string">'C'</span>,400,<span class="string">'I'</span>,500,<span class="string">'S'</span>,600);
+    cnt=struct(<span class="string">'G'</span>,0,<span class="string">'R'</span>,0,<span class="string">'E'</span>,0,<span class="string">'J'</span>,0,<span class="string">'C'</span>,0,<span class="string">'I'</span>,0,<span class="string">'S'</span>,0);                  <span class="comment">% cnt.(system&#21517;)&#12391;&#21508;&#34907;&#26143;&#12398;&#25968;&#12434;&#12459;&#12454;&#12531;&#12488;&#12377;&#12427;</span>
+    Rnx = [];
+
+    data=struct(<span class="string">'G'</span>,[],<span class="string">'R'</span>,[],<span class="string">'E'</span>,[],<span class="string">'J'</span>,[],<span class="string">'C'</span>,[],<span class="string">'I'</span>,[],<span class="string">'S'</span>,[]);          <span class="comment">% &#12487;&#12540;&#12479;&#26684;&#32013;&#29992;&#27083;&#36896;&#20307;&#21021;&#26399;&#21270;</span>
+    lli=struct(<span class="string">'G'</span>,[],<span class="string">'R'</span>,[],<span class="string">'E'</span>,[],<span class="string">'J'</span>,[],<span class="string">'C'</span>,[],<span class="string">'I'</span>,[],<span class="string">'S'</span>,[]);          <span class="comment">% &#12487;&#12540;&#12479;&#26684;&#32013;&#29992;&#27083;&#36896;&#20307;&#21021;&#26399;&#21270;</span>
+    strength=struct(<span class="string">'G'</span>,[],<span class="string">'R'</span>,[],<span class="string">'E'</span>,[],<span class="string">'J'</span>,[],<span class="string">'C'</span>,[],<span class="string">'I'</span>,[],<span class="string">'S'</span>,[]);          <span class="comment">% &#12487;&#12540;&#12479;&#26684;&#32013;&#29992;&#27083;&#36896;&#20307;&#21021;&#26399;&#21270;</span>
+    syslet = <span class="string">'GREJCIS'</span>;
+    <span class="keyword">for</span> i = 1 : 6                                                           <span class="comment">% &#12487;&#12540;&#12479;&#26684;&#32013;&#29992;&#27083;&#36896;&#20307;&#28310;&#20633;&#65294;&#26082;&#23450;&#20516;&#12399;empty</span>
+        types = Head.types.(syslet(i));
+        no_obs = Head.no_obs.(syslet(i));
+        <span class="keyword">for</span> j = 1 : no_obs
+            data.(syslet(i)).(types{j}) = [];
+            lli.(syslet(i)).(types{j}) = [];
+            strength.(syslet(i)).(types{j}) = [];
+        <span class="keyword">end</span>
+    <span class="keyword">end</span>
+
+    <span class="keyword">while</span> 1
+        temp  = fgetl(fid);                                                 <span class="comment">% 1&#34892;&#35501;&#12415;&#36796;&#12415;</span>
+        <span class="keyword">if</span> isempty(temp) || feof(fid)
+            <span class="keyword">break</span>;
+        <span class="keyword">end</span>
+
+        <span class="comment">%&#12452;&#12505;&#12531;&#12488;&#12501;&#12521;&#12464;&#12398;&#30906;&#35469;-------------------------------------------------------------</span>
+        <span class="comment">%&#12452;&#12505;&#12531;&#12488;&#12501;&#12521;&#12464;&gt;1&#12398;&#22580;&#21512;&#12399;&#35501;&#12415;&#39131;&#12400;&#12375;&#20966;&#29702;&#12434;&#34892;&#12358;</span>
+        ef = sscanf(temp(33),<span class="string">'%f'</span>);                                         <span class="comment">%&#12452;&#12505;&#12531;&#12488;&#12501;&#12521;&#12464;&#35501;&#12415;&#36796;&#12415;</span>
+        <span class="keyword">if</span> ef &gt; 1
+            c_line = sscanf(temp(34),<span class="string">'%f'</span>);                                 <span class="comment">%&#12467;&#12513;&#12531;&#12488;&#34892;&#12398;&#25968;</span>
+            <span class="keyword">for</span> i = 1 : c_line
+                temp = fgetl(fid);
+                fprintf(<span class="string">'Skipped: %s\n'</span>,temp)                               <span class="comment">% &#35501;&#12415;&#39131;&#12400;&#12375;&#12383;&#12467;&#12513;&#12531;&#12488;&#34892;&#12398;&#34920;&#31034;</span>
+            <span class="keyword">end</span>
+            temp = fgetl(fid);                                              <span class="comment">% &#12467;&#12513;&#12531;&#12488;&#34892;&#12398;&#27425;&#12398;&#34892;&#12398;&#35501;&#12415;&#20986;&#12375;</span>
+        <span class="keyword">end</span>
+        <span class="comment">%&#26178;&#21051;&#24773;&#22577;&#35501;&#12415;&#36796;&#12415;----------------------------------------------------------------</span>
+        dtime = sscanf(temp(2:30), <span class="string">'%f'</span>)';
+        time = set_time_struct(dtime);                                      <span class="comment">% &#12456;&#12509;&#12483;&#12463;&#12398;&#26178;&#21051;&#24773;&#22577;&#12434;&#26684;&#32013;</span>
+        <span class="keyword">if</span> length(temp) == 80                                               <span class="comment">% &#21463;&#20449;&#27231;&#26178;&#35336;&#35492;&#24046;&#12364;&#35352;&#37682;&#28961;&#12375;&#65292;&#31354;&#30333;&#28961;&#12375;&#12391;&#25913;&#34892;&#12395;&#12394;&#12387;&#12383;&#22580;&#21512;&#12398;&#23550;&#20966;</span>
+            dtrc = sscanf(temp(69:80), <span class="string">'%f'</span>);                               <span class="comment">% &#21463;&#20449;&#27231;&#26178;&#35336;&#35492;&#24046;&#24773;&#22577;</span>
+        <span class="keyword">else</span>
+            dtrc = NaN;
+        <span class="keyword">end</span>
+        satnum = sscanf(temp(33:35),<span class="string">'%f'</span>);                                  <span class="comment">% &#12456;&#12509;&#12483;&#12463;&#12391;&#12398;&#34907;&#26143;&#12398;&#25968;</span>
+
+        sys = blanks(satnum);
+        prn = NaN(satnum, 1);
+
+        <span class="comment">%-&#12487;&#12540;&#12479;&#34892;&#12398;&#35501;&#12415;&#36796;&#12415;----------------------------------------------------------------</span>
+        rdat = NaN(satnum, 32);
+        lldat = NaN(satnum, 32);
+        strdat = NaN(satnum, 32);
+        <span class="keyword">for</span> i = 1 : satnum
+            temp = fgetl(fid);
+            sys(i) = temp(1);
+            prn(i) = sscanf(temp(2:3),<span class="string">'%f'</span>);
+
+            <span class="comment">%-------------------------------- &#21508;&#31278;&#34907;&#26143;&#12372;&#12392;&#12395;&#21029;&#12398;&#35251;&#28204;&#37327;&#12364;&#20837;&#12387;&#12390;&#12356;&#12427;&#12383;&#12417;&#20998;&#12369;&#12427; -------------------</span>
+
+            no_obs = Head.no_obs.(sys(i));
+            types = Head.types.(sys(i));
+            prn(i) = prn(i) + prn_offset.(sys(i));                          <span class="comment">% PRN&#12395;&#12458;&#12501;&#12475;&#12483;&#12488;&#12434;&#12363;&#12369;&#12427;</span>
+            k = 4;
+            <span class="comment">%------------------------------ &#12487;&#12540;&#12479;&#37096;&#20998;&#12398;&#35501;&#12415;&#36796;&#12415; -----------------------------------------</span>
+            <span class="keyword">for</span> j = 1 : no_obs
+                r = sscanf(temp(k:min(k+13,length(temp))), <span class="string">'%f'</span>);
+                ll = sscanf(temp(min(k+14,length(temp))),<span class="string">'%f'</span>);
+                str = sscanf(temp(min(k+15,length(temp))),<span class="string">'%f'</span>);
+                <span class="keyword">if</span> ~isempty(r)
+                    rdat(i,j) = r;
+                    k = k + 16;
+                <span class="keyword">else</span>
+                    rdat(i,j) = NaN;
+                    k = k + 16;
+                <span class="keyword">end</span>
+                <span class="keyword">if</span> ~isempty(ll)
+                    lldat(i,j) = ll;
+                <span class="keyword">else</span>
+                    lldat(i,j) = NaN;
+                <span class="keyword">end</span>
+                <span class="keyword">if</span> ~isempty(str)
+                    strdat(i,j) = str;
+                <span class="keyword">else</span>
+                    strdat(i,j) = NaN;
+                <span class="keyword">end</span>
+            <span class="keyword">end</span>
+
+            cnt.(sys(i)) = cnt.(sys(i)) + 1;
+            <span class="keyword">for</span> j = 1:no_obs
+                data.(sys(i)).(types{j})(cnt.(sys(i)),1) = rdat(i,j);
+                lli.(sys(i)).(types{j})(cnt.(sys(i)),1) = lldat(i,j);
+                strength.(sys(i)).(types{j})(cnt.(sys(i)),1) = strdat(i,j);
+            <span class="keyword">end</span>
+        <span class="keyword">end</span>
+
+        Rnx.time = time;                                                    <span class="comment">% &#20986;&#21147;&#29992;&#27083;&#36896;&#20307;&#12395;&#26684;&#32013;</span>
+        Rnx.dtrc = dtrc;
+        Rnx.prn = prn;
+        Rnx.sys = sys;
+        Rnx.data = data;
+        Rnx.lli = lli;
+        Rnx.strength = strength;
+        Rnx.index.G = strfind(Rnx.sys,<span class="string">'G'</span>);
+        Rnx.index.R = strfind(Rnx.sys,<span class="string">'R'</span>);
+        Rnx.index.S = strfind(Rnx.sys,<span class="string">'S'</span>);
+        Rnx.index.E = strfind(Rnx.sys,<span class="string">'E'</span>);
+        Rnx.index.C = strfind(Rnx.sys,<span class="string">'C'</span>);
+        Rnx.index.J = strfind(Rnx.sys,<span class="string">'J'</span>);
+        Rnx.index.I = strfind(Rnx.sys,<span class="string">'I'</span>);
+        <span class="keyword">return</span>;
+    <span class="keyword">end</span>
+<span class="keyword">end</span> <span class="comment">% end of function [read_ver3]</span>
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2019a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+function Rnx = rinexo_dread3(fid, Head)
+
+% [Syntax]
+% Rnx = rinexo_dread3(fid, Head)
+%
+% [Argin]
+% fid:  RINEX観測データファイルのファイル識別子
+% Head: ヘッダ情報が格納された構造体
+% 
+% [Argout]
+% Rnx: 1エポック分のデータが格納された構造体
+%
+% [Description]
+% fidで指定されるRINEX観測データファイルから1エポック分のデータを読み取り，
+% 構造体Rnxに格納して返します
+
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+% G-RitZ Ver. 0.1                                                               %
+%                                                                               %
+% rinexo_hread3.m                                                               %
+%                                                                               %
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-%
+    Version = fix(Head.Version);                                            % Versionを読む
+    switch Version
+        case 2
+            Rnx = read_ver2(fid,Head);
+        case 3
+            Rnx = read_ver3(fid,Head);
+    end
+
+end % end of function [rinexo_dread3]
+
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH- RINEX 2.00 ~ 用のデータ読み込み関数 REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+function [Rnx] = read_ver2(fid, Head)
+    prn_offset = struct('G',0,  'R',100,'E',200,'J',300, ...                % PRNオフセット定義
+                        'C',400,'I',500,'S',600);
+    cnt = struct('G',0,'R',0,'E',0,'S',0,'J',0,'C',0,'I',0);                % cnt.(system名)で各衛星の数をカウントする
+    no_obs = Head.no_obs.G;                                                 % ver2系：Head.no_obs.gpsが代表値(rinexo_hread3の仕様)
+    types = Head.types.G;                                                   % ver2系：Head.types.gpsが代表値(rinexo_hread3の仕様)
+    Rnx = [];
+
+    syslet = 'GREJCIS';
+    for i = 1 : 6                                                           % データ格納用構造体準備．既定値はempty
+        for j = 1 : no_obs
+            data.(syslet(i)).(types{j}) = [];
+        end
+    end
+
+    while 1 
+        temp  = fgetl(fid);                                                 % 1行読み込み
+        if isempty(temp) || feof(fid)
+            break;
+        end
+
+        %イベントフラグの確認REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-
+        %イベントフラグ>1の場合は読み飛ばし処理を行う
+        ef = sscanf(temp(29),'%f');                                         % イベントフラグ読み込み
+        if ef > 1
+            c_line = sscanf(temp(32),'%f');                                 % コメント行の数
+            for i = 1 : c_line
+                temp = fgetl(fid);
+                fprintf('Skipped: %s\n',temp)                               % 読み飛ばしたコメント行の表示
+            end
+            temp = fgetl(fid);                                              % コメント行の次の行の読み出し
+        end
+        %時刻情報読み込みREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+        dtime = sscanf(temp(2:26), '%f')';
+        if dtime(1) < 80                                                    % 2079年まで対応
+            dtime(1) = dtime(1) + 2000;
+        elseif dtime(1) >= 80
+            dtime(1) = dtime(1) + 1900;
+        end
+        time = set_time_struct(dtime);                                      % エポックの時刻情報を格納
+
+        %衛星番号(PRN)と衛星の種類（エポック行）を読み込みREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-
+        satnum = sscanf(temp(30:32),'%f');                                  % 衛星数
+        if satnum == 0                                                      % 衛星がなければ次のエポックに進む
+            Rnx.time = time;                                                % 衛星がなければ時刻だけセットして返す
+            return;
+        end
+        if length(temp) == 80                                               % 受信機時計誤差が記録無し，空白無しで改行になった場合の対処
+            dtrc = sscanf(temp(69:80), '%f');                               % 受信機時計誤差情報
+        else
+            dtrc = NaN;
+        end
+
+        sys = blanks(satnum);
+        prn = NaN(satnum,1);
+        for i = 1 : satnum
+            if mod(i,12) == 1
+                j = 33;
+                if i>12
+                    temp = fgetl(fid);
+                end
+            end
+            sys(i) = temp(j);                                               % 例: sys = 'GGRJERGG'   
+            prn(i) = sscanf(temp(j+1:j+2), '%f');
+            prn(i) = prn(i) + prn_offset.(sys(i));                          % PRNにオフセットをかける
+            j = j + 3;
+        end
+
+        %-データ行の読み込みREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+        rdat = NaN(satnum, no_obs);
+        lldat = NaN(satnum, no_obs);
+        strdat = NaN(satnum, no_obs);
+
+        for i = 1 : satnum
+            for j = 1 : no_obs
+                if mod(j,5)==1
+                    t = fgetl(fid);
+                    temp = [t blanks(80-length(t))];                        % 規定外：LLI，Strength無しで改行など．80桁に満たない場合の対処
+                    k = 1;                                                  % 80桁になるように空白を加える
+                end
+                r = sscanf(temp(k:k+13), '%f');
+                ll = sscanf(temp(k+14),'%f');
+                str = sscanf(temp(k+15),'%f');
+                if ~isempty(r)
+                    rdat(i,j) = r;
+                    k = k + 16;
+                end
+                if ~isempty(ll)
+                    lldat(i,j) = ll;
+                end
+                if ~isempty(str)
+                    strdat(i,j) = str;
+                end
+
+            end
+            cnt.(sys(i)) = cnt.(sys(i)) + 1;
+            for j = 1:no_obs
+                data.(sys(i)).(types{j})(cnt.(sys(i)),1) = rdat(i,j);
+                lli.(sys(i)).(types{j})(cnt.(sys(i)),1) = lldat(i,j);
+                strength.(sys(i)).(types{j})(cnt.(sys(i)),1) = strdat(i,j);
+            end
+        end
+
+        %REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+        Rnx.time = time;                                                    % 出力用構造体に格納
+        Rnx.dtrc = dtrc;
+        Rnx.prn = prn;
+        Rnx.sys = sys;
+        Rnx.data = data;
+        Rnx.lli = lli;
+        Rnx.strength = strength;
+        Rnx.index.G = strfind(Rnx.sys,'G');
+        Rnx.index.R = strfind(Rnx.sys,'R');
+        Rnx.index.S = strfind(Rnx.sys,'S');
+        Rnx.index.E = strfind(Rnx.sys,'E');
+        Rnx.index.C = strfind(Rnx.sys,'C');
+        Rnx.index.J = strfind(Rnx.sys,'J');
+        Rnx.index.I = strfind(Rnx.sys,'I');
+
+        return;
+    end
+end % end of function [read_ver3]
+
+%REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH- RINEX Ver 3.0 ~用の読み込み関数 REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-
+function [Rnx] = read_ver3(fid,Head)
+    prn_offset = struct('G',0,  'R',100,'E',200,'J',300,...                 % PRNオフセット定義
+                        'C',400,'I',500,'S',600);
+    cnt=struct('G',0,'R',0,'E',0,'J',0,'C',0,'I',0,'S',0);                  % cnt.(system名)で各衛星の数をカウントする
+    Rnx = [];
+
+    data=struct('G',[],'R',[],'E',[],'J',[],'C',[],'I',[],'S',[]);          % データ格納用構造体初期化
+    lli=struct('G',[],'R',[],'E',[],'J',[],'C',[],'I',[],'S',[]);          % データ格納用構造体初期化
+    strength=struct('G',[],'R',[],'E',[],'J',[],'C',[],'I',[],'S',[]);          % データ格納用構造体初期化
+    syslet = 'GREJCIS';
+    for i = 1 : 6                                                           % データ格納用構造体準備．既定値はempty
+        types = Head.types.(syslet(i));
+        no_obs = Head.no_obs.(syslet(i));
+        for j = 1 : no_obs
+            data.(syslet(i)).(types{j}) = [];
+            lli.(syslet(i)).(types{j}) = [];
+            strength.(syslet(i)).(types{j}) = [];
+        end
+    end
+    
+    while 1
+        temp  = fgetl(fid);                                                 % 1行読み込み
+        if isempty(temp) || feof(fid)
+            break;
+        end
+
+        %イベントフラグの確認REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-
+        %イベントフラグ>1の場合は読み飛ばし処理を行う
+        ef = sscanf(temp(33),'%f');                                         %イベントフラグ読み込み
+        if ef > 1
+            c_line = sscanf(temp(34),'%f');                                 %コメント行の数
+            for i = 1 : c_line
+                temp = fgetl(fid);
+                fprintf('Skipped: %s\n',temp)                               % 読み飛ばしたコメント行の表示
+            end
+            temp = fgetl(fid);                                              % コメント行の次の行の読み出し
+        end
+        %時刻情報読み込みREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+        dtime = sscanf(temp(2:30), '%f')';
+        time = set_time_struct(dtime);                                      % エポックの時刻情報を格納
+        if length(temp) == 80                                               % 受信機時計誤差が記録無し，空白無しで改行になった場合の対処
+            dtrc = sscanf(temp(69:80), '%f');                               % 受信機時計誤差情報
+        else
+            dtrc = NaN;
+        end
+        satnum = sscanf(temp(33:35),'%f');                                  % エポックでの衛星の数
+
+        sys = blanks(satnum);
+        prn = NaN(satnum, 1);
+
+        %-データ行の読み込みREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+        rdat = NaN(satnum, 32);
+        lldat = NaN(satnum, 32);
+        strdat = NaN(satnum, 32);
+        for i = 1 : satnum
+            temp = fgetl(fid);
+            sys(i) = temp(1);
+            prn(i) = sscanf(temp(2:3),'%f');
+
+            %REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH 各種衛星ごとに別の観測量が入っているため分ける REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-
+
+            no_obs = Head.no_obs.(sys(i)); 
+            types = Head.types.(sys(i)); 
+            prn(i) = prn(i) + prn_offset.(sys(i));                          % PRNにオフセットをかける
+            k = 4;
+            %REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH データ部分の読み込み REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-
+            for j = 1 : no_obs
+                r = sscanf(temp(k:min(k+13,length(temp))), '%f');
+                ll = sscanf(temp(min(k+14,length(temp))),'%f');
+                str = sscanf(temp(min(k+15,length(temp))),'%f');
+                if ~isempty(r) 
+                    rdat(i,j) = r;
+                    k = k + 16;
+                else
+                    rdat(i,j) = NaN;
+                    k = k + 16;
+                end
+                if ~isempty(ll)
+                    lldat(i,j) = ll;
+                else
+                    lldat(i,j) = NaN;
+                end
+                if ~isempty(str)
+                    strdat(i,j) = str;
+                else
+                    strdat(i,j) = NaN;
+                end
+            end
+
+            cnt.(sys(i)) = cnt.(sys(i)) + 1;
+            for j = 1:no_obs
+                data.(sys(i)).(types{j})(cnt.(sys(i)),1) = rdat(i,j);
+                lli.(sys(i)).(types{j})(cnt.(sys(i)),1) = lldat(i,j);
+                strength.(sys(i)).(types{j})(cnt.(sys(i)),1) = strdat(i,j);
+            end
+        end
+
+        Rnx.time = time;                                                    % 出力用構造体に格納
+        Rnx.dtrc = dtrc;
+        Rnx.prn = prn;
+        Rnx.sys = sys;
+        Rnx.data = data;
+        Rnx.lli = lli;
+        Rnx.strength = strength;
+        Rnx.index.G = strfind(Rnx.sys,'G');
+        Rnx.index.R = strfind(Rnx.sys,'R');
+        Rnx.index.S = strfind(Rnx.sys,'S');
+        Rnx.index.E = strfind(Rnx.sys,'E');
+        Rnx.index.C = strfind(Rnx.sys,'C');
+        Rnx.index.J = strfind(Rnx.sys,'J');
+        Rnx.index.I = strfind(Rnx.sys,'I');
+        return;
+    end
+end % end of function [read_ver3]
+
+##### SOURCE END #####
+--></body></html>
