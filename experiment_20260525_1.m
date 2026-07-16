@@ -42,9 +42,8 @@ spec.kf_filename_template = [spec.dataset_id '_' r_tag 'KF_result_ENU_%s'];
 
 % 比較CSVの保存名をR設定ごとに分ける
 spec.comparison_timeseries_filename = [spec.dataset_id '_' r_tag 'Comparison_timeseries.csv'];
-
-% 比較CVSの保存名もR設定ごとに分ける
-spec.comparison_timeseries_filename = [spec.dataset_id '_' r_tag 'Comparison_timeseries.csv'];
+spec.comparison_origin_aligned_timeseries_filename = ...
+    [spec.dataset_id '_' r_tag 'Comparison_origin_aligned_timeseries.csv'];
 spec.comparison_summary_filename = [spec.dataset_id '_' r_tag 'Comparison_summary.csv'];
 spec.comparison_origin_aligned_summary_filename = ...
     [spec.dataset_id '_' r_tag 'Comparison_origin_aligned_summary.csv'];
