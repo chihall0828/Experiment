@@ -24,6 +24,9 @@ timeseries_filename = char(configValue(data_compare_config_input, 'timeseries_fi
 origin_aligned_timeseries_filename = char(configValue( ...
     data_compare_config_input, 'origin_aligned_timeseries_filename', ...
     '20260520Comparison_origin_aligned_timeseries.csv'));
+origin_aligned_timeseries_mat_filename = char(configValue( ...
+    data_compare_config_input, 'origin_aligned_timeseries_mat_filename', ...
+    '20260520Comparison_origin_aligned_timeseries.mat'));
 summary_filename = char(configValue(data_compare_config_input, 'summary_filename', '20260520Comparison_summary.csv'));
 summary_origin_aligned_filename = char(configValue(data_compare_config_input, 'summary_origin_aligned_filename', '20260520Comparison_origin_aligned_summary.csv'));
 
@@ -257,7 +260,7 @@ for i = 1:numel(conditions)
 end
 
 timeseries_table = vertcat(timeseries_parts{:});
-timeseries_origin_aligned_table = vertcat(timeseries_origin_aligned_parts{:});
+origin_aligned_timeseries_table = vertcat(timeseries_origin_aligned_parts{:});
 summary_table = vertcat(summary_parts{:});
 
 % normal条件のSingleだけを，①単独測位として採用する
@@ -279,16 +282,33 @@ summary_origin_aligned_table = vertcat(summary_origin_aligned_parts{:});
 
 timeseries_file = fullfile(kf_dir, timeseries_filename);
 origin_aligned_timeseries_file = fullfile(kf_dir, origin_aligned_timeseries_filename);
+origin_aligned_timeseries_mat_file = fullfile(kf_dir, origin_aligned_timeseries_mat_filename);
 summary_file = fullfile(kf_dir, summary_filename);
 summary_origin_aligned_file = fullfile(kf_dir, summary_origin_aligned_filename);
 
+origin_aligned_metadata = struct();
+origin_aligned_metadata.format_version = 1;
+origin_aligned_metadata.coordinate_system = 'ENU';
+origin_aligned_metadata.alignment_method = ...
+    'Each trajectory is shifted by its first valid synchronized epoch';
+origin_aligned_metadata.alignment_equation = 'aligned = enu - enu(1,:)';
+origin_aligned_metadata.conditions = conditions;
+origin_aligned_metadata.relative_file = rel_file;
+origin_aligned_metadata.kf_directory = kf_dir;
+origin_aligned_metadata.kf_file_template = kf_file_template;
+origin_aligned_metadata.csv_filename = origin_aligned_timeseries_filename;
+origin_aligned_metadata.mat_filename = origin_aligned_timeseries_mat_filename;
+
 writetable(timeseries_table, timeseries_file);
-writetable(timeseries_origin_aligned_table, origin_aligned_timeseries_file);
+writetable(origin_aligned_timeseries_table, origin_aligned_timeseries_file);
+save(origin_aligned_timeseries_mat_file, ...
+    'origin_aligned_timeseries_table', 'origin_aligned_metadata', '-v7');
 writetable(summary_table, summary_file);
 writetable(summary_origin_aligned_table, summary_origin_aligned_file);
 
 fprintf('Comparison timeseries saved: %s\n', timeseries_file);
 fprintf('Origin-aligned comparison timeseries saved: %s\n', origin_aligned_timeseries_file);
+fprintf('Origin-aligned comparison MAT saved: %s\n', origin_aligned_timeseries_mat_file);
 fprintf('Comparison summary saved: %s\n', summary_file);
 fprintf('Origin-aligned comparison summary saved: %s\n', summary_origin_aligned_file);
 
