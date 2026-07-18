@@ -1241,7 +1241,80 @@ def audit(
     return output_dir
 
 
-def finalize(output_dir: Path, repo_root: Path) -> None:
+def update_final_documents(output_dir: Path) -> dict[str, int]:
+    """Update narrative outputs with results produced after the Python audit."""
+    matlab_numeric_path = output_dir / "tables" / "matlab_python_comparison_matlab.csv"
+    matlab_validation_path = output_dir / "validation" / "matlab_validation_checks.csv"
+    merged_path = output_dir / "tables" / "matlab_python_comparison.csv"
+    numeric_rows = read_csv(matlab_numeric_path) if matlab_numeric_path.is_file() else []
+    validation_rows = read_csv(matlab_validation_path) if matlab_validation_path.is_file() else []
+    merged_rows = read_csv(merged_path) if merged_path.is_file() else []
+    counts = {
+        "matlab_numeric_pass": sum(row.get("status") == "PASS" for row in numeric_rows),
+        "matlab_numeric_fail": sum(row.get("status") == "FAIL" for row in numeric_rows),
+        "matlab_validation_pass": sum(row.get("status") == "PASS" for row in validation_rows),
+        "matlab_validation_fail": sum(row.get("status") == "FAIL" for row in validation_rows),
+        "merged_pass": sum(row.get("status") == "PASS" for row in merged_rows),
+        "merged_not_run": sum(
+            row.get("status") == "NOT_RUN_INTEGRITY_GATE" for row in merged_rows
+        ),
+    }
+    report_path = output_dir / "docs" / "r42_rebuild_report.md"
+    report = report_path.read_text(encoding="utf-8")
+    old_report = (
+        "Pythonはhistorical CSVの局所summary/bias値を独立再計算した。"
+        "MATLAB validatorは同じ静的検証対象を別実装で再計算可能だが、"
+        "統計ゲート不合格のため両言語のinferential statistics照合は未実施であり、"
+        "Phase 6完了ではない。"
+    )
+    new_report = (
+        "MATLAB R2025a validatorを実行し、historical CSVの局所数値比較は"
+        f"{counts['matlab_numeric_pass']}/{len(numeric_rows)}件PASS、validator整合性checkは"
+        f"{counts['matlab_validation_pass']}/{len(validation_rows)}件PASSだった。"
+        "残る2 FAILはraw Relative hashとcanonical共通ENU原点である。"
+        f"Pythonとの共通局所指標は{counts['merged_pass']}件が許容誤差内で一致した。"
+        "ただし統計ゲート不合格のためinferential statistics 13項目は未実施で、"
+        "Phase 6完了ではない。"
+    )
+    if old_report not in report:
+        raise RuntimeError("Could not locate the Phase 6 report paragraph for finalization")
+    report_path.write_text(report.replace(old_report, new_report), encoding="utf-8")
+
+    notion_path = output_dir / "docs" / "notion_progress_update.md"
+    notion = notion_path.read_text(encoding="utf-8")
+    notion_anchor = "重大な未解決事項は、canonical Relative入力とhash、共通ECEF ENU原点、厳密timestamp同期、historical成果物の単一generation manifestである。summary/biasの局所再計算が一致しても、これらの代替にはならない。"
+    notion_addition = (
+        notion_anchor
+        + "\n\nMATLAB R2025a実行結果: 数値比較 "
+        + f"{counts['matlab_numeric_pass']}/{len(numeric_rows)} PASS、整合性check "
+        + f"{counts['matlab_validation_pass']}/{len(validation_rows)} PASS。"
+        + "inferential statistics照合は未実施。"
+    )
+    if notion_anchor not in notion:
+        raise RuntimeError("Could not locate the Notion update anchor for finalization")
+    notion_path.write_text(notion.replace(notion_anchor, notion_addition), encoding="utf-8")
+
+    state_path = output_dir / "work_state.md"
+    state = state_path.read_text(encoding="utf-8")
+    state_anchor = "- Phase 3, Phase 5, and inferential part of Phase 6 remain incomplete; P0 is incomplete."
+    state_addition = (
+        state_anchor
+        + "\n- MATLAB historical validator: "
+        + f"numeric {counts['matlab_numeric_pass']}/{len(numeric_rows)} PASS; "
+        + f"validation {counts['matlab_validation_pass']}/{len(validation_rows)} PASS."
+    )
+    if state_anchor not in state:
+        raise RuntimeError("Could not locate the work-state anchor for finalization")
+    state_path.write_text(state.replace(state_anchor, state_addition), encoding="utf-8")
+    return counts
+
+
+def finalize(
+    output_dir: Path,
+    repo_root: Path,
+    matlab_command: str = "",
+    finalize_command: Sequence[str] = (),
+) -> None:
     """Merge optional MATLAB validation and refresh manifest output hashes."""
     output_dir = output_dir.resolve()
     marker = output_dir / "manifest" / "manifest.json"
@@ -1286,6 +1359,7 @@ def finalize(output_dir: Path, repo_root: Path) -> None:
                 target["status"] = source.get("status", "NOT_COMPARED")
             target["notes"] = (target.get("notes", "") + " MATLAB validator executed.").strip()
         overwrite_csv(comparison_path, COMPARISON_COLUMNS, rows)
+    final_counts = update_final_documents(output_dir) if matlab_path.is_file() else {}
     with marker.open("r", encoding="utf-8") as handle:
         manifest = json.load(handle)
     with (output_dir / "logs" / "execution.log").open("a", encoding="utf-8") as handle:
@@ -1298,6 +1372,11 @@ def finalize(output_dir: Path, repo_root: Path) -> None:
     manifest["outputs"] = collect_hashes(output_files, output_dir)
     manifest["finalized_datetime_utc"] = datetime.now(timezone.utc).isoformat()
     manifest["matlab_validation_executed"] = matlab_path.is_file()
+    manifest["matlab_validation_counts"] = final_counts
+    manifest["additional_execution_commands"] = [
+        {"stage": "matlab_validate_existing", "command": matlab_command or "not supplied"},
+        {"stage": "python_finalize", "argv": list(finalize_command)},
+    ]
     write_manifest(marker, manifest, exclusive=False)
 
 

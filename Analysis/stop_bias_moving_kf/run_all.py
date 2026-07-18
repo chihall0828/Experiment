@@ -44,13 +44,23 @@ def parser() -> argparse.ArgumentParser:
         metavar="RUN_DIR",
         help="Merge an optional MATLAB validator table and refresh output hashes.",
     )
+    result.add_argument(
+        "--matlab-command",
+        default="",
+        help="Exact MATLAB validation command to record when finalizing a run.",
+    )
     return result
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     if args.finalize:
-        finalize(args.finalize, REPO_ROOT)
+        finalize(
+            args.finalize,
+            REPO_ROOT,
+            args.matlab_command,
+            [sys.executable, str(Path(__file__).resolve()), *(argv if argv is not None else sys.argv[1:])],
+        )
         print(args.finalize.resolve())
         return 0
     output = audit(
