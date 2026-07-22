@@ -1,0 +1,511 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{luatexja}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+\usetheme{Madrid}
+\usecolortheme{dolphin}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+\graphicspath{{plots/}{plots/origin_aligned/}}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ddt}{\Delta\nabla}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\best}[1]{\textcolor{blue}{\textbf{#1}}}
+
+\title[Main\_mix 測位比較]{擬似遮蔽環境における\\バイアス補正付きカルマンフィルタ測位の評価}
+\subtitle{2026/05/20 観測データを用いた Main\_mix 解析}
+\author{}
+\date{2026/05/25}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{研究目的}
+  \begin{block}{背景}
+    受信機1台での運用を想定すると、相対測位原点に依存しない絶対座標系での測位結果が必要になる。
+    一方、建物遮蔽のような衛星配置の偏りにより、観測に系統的なくせが生じる可能性がある。
+  \end{block}
+
+  \begin{block}{目的}
+    \begin{itemize}
+      \item 方位角で衛星を除去し、擬似的な遮蔽環境を作成する。
+      \item 単独測位、KF補正なし、KF補正ありを比較する。
+      \item 静止区間で推定した平均移動量をバイアスとして扱い、KF結果を補正する効果を確認する。
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{プログラム全体の処理フロー}
+  \begin{columns}[T]
+    \begin{column}{0.48\linewidth}
+      \begin{block}{入力}
+        \begin{itemize}
+          \item RINEX観測ファイル
+          \item エフェメリス
+          \item 条件別INI
+          \item 相対測位/RTK比較CSV
+        \end{itemize}
+      \end{block}
+      \begin{block}{Main\_mix}
+        \begin{enumerate}
+          \item 単独測位で初期位置を取得
+          \item C1/C2/L1/L2の時間差二重差を構成
+          \item KFでエポック間移動量を推定
+          \item 静止区間平均からバイアスを推定
+          \item バイアス補正あり/なしの軌跡を出力
+        \end{enumerate}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\linewidth}
+      \begin{block}{DataCompare\_all}
+        \begin{itemize}
+          \item 条件ごとのCSVを読み込み
+          \item 相対測位結果と行方向で同期
+          \item 通常比較と原点合わせ比較を作成
+          \item RMS、最終水平誤差、プロットを保存
+        \end{itemize}
+      \end{block}
+      \begin{block}{出力}
+        \begin{itemize}
+          \item 通常比較 summary CSV
+          \item 原点合わせ比較 summary CSV
+          \item EN平面、時系列、誤差ノルム、衛星数プロット
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{観測モデル: 時間差二重差}
+  \small
+  基準衛星を $p$、対象衛星を $q$、観測種別を $s\in\{C1,C2,L1,L2\}$ とする。
+  プログラムでは、隣接エポック間の二重差観測量を用いる。
+
+  \begin{align}
+    \ddt O^{s,q}_k
+    &=
+    \left(O^{s,p}_{k-1}-O^{s,q}_{k-1}\right)
+    -
+    \left(O^{s,p}_{k}-O^{s,q}_{k}\right), \\
+    \ddt \rho^{s,q}_k(\hat{\bm r}_{k-1})
+    &=
+    \left(\rho^{s,p}_{k-1}-\rho^{s,q}_{k-1}\right)
+    -
+    \left(\rho^{s,p}_{k}-\rho^{s,q}_{k}\right), \\
+    y^{s,q}_k
+    &=
+    \ddt O^{s,q}_k
+    -
+    \ddt \rho^{s,q}_k(\hat{\bm r}_{k-1}).
+  \end{align}
+
+  \begin{block}{ポイント}
+    衛星時計、受信機時計、共通誤差を差分で抑え、残った幾何変化をエポック間移動量として推定する。
+  \end{block}
+\end{frame}
+
+\begin{frame}{観測方程式}
+  \small
+  状態量をECEF座標系のエポック間移動量
+  \[
+    \bm x_k =
+    \begin{bmatrix}
+      \Delta X_k & \Delta Y_k & \Delta Z_k
+    \end{bmatrix}^{\mathsf T}
+  \]
+  とする。
+
+  対象衛星 $q$、基準衛星 $p$ の単位視線ベクトルを
+  \[
+    \bm e^{s,p}_k =
+    \frac{\hat{\bm r}_{k-1}-\bm s^{s,p}_k}
+         {\|\hat{\bm r}_{k-1}-\bm s^{s,p}_k\|},\quad
+    \bm e^{s,q}_k =
+    \frac{\hat{\bm r}_{k-1}-\bm s^{s,q}_k}
+         {\|\hat{\bm r}_{k-1}-\bm s^{s,q}_k\|}
+  \]
+  とおくと、プログラム上の観測行列は
+  \[
+    \bm h^{s,q}_k =
+    -\bm e^{s,p}_k+\bm e^{s,q}_k
+  \]
+  であり、全観測を縦に積んで
+  \[
+    \bm y_k = \bm H_k \bm x_k + \bm v_k,\quad
+    \bm v_k\sim\mathcal{N}(\bm 0,\bm R_k)
+  \]
+  として扱う。
+\end{frame}
+
+\begin{frame}{観測雑音共分散}
+  \small
+  C1、C2、L1、L2の観測残差をまとめるため、
+  \[
+    \bm y_k =
+    \begin{bmatrix}
+      \bm y_{C1,k}\\
+      \bm y_{C2,k}\\
+      \bm y_{L1,k}\\
+      \bm y_{L2,k}
+    \end{bmatrix},\quad
+    \bm H_k =
+    \begin{bmatrix}
+      \bm H_{C1,k}\\
+      \bm H_{C2,k}\\
+      \bm H_{L1,k}\\
+      \bm H_{L2,k}
+    \end{bmatrix}
+  \]
+  とする。
+
+  実装では、観測雑音共分散を
+  \[
+    \bm R_k =
+    \mathrm{blkdiag}
+    \left(
+      R_{C1}\bm I,
+      R_{C2}\bm I,
+      R_L\bm I
+    \right)
+  \]
+  と置く。
+
+  \begin{table}
+    \centering
+    \begin{tabular}{lcc}
+      \toprule
+      パラメータ & 値 & 対応観測 \\
+      \midrule
+      $R_{C1}$ & 3 & C1コード \\
+      $R_{C2}$ & 3 & C2コード \\
+      $R_L$ & 0.001 & L1/L2搬送波 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+\begin{frame}{カルマンフィルタの状態方程式}
+  \small
+  現行実装では、状態はECEFの移動量3成分であり、時間更新はランダムウォークとして扱う。
+
+  \[
+    \bm x^-_k = \bm x^+_{k-1},
+    \qquad
+    \bm P^-_k = \bm P^+_{k-1} + Q\bm I_3
+  \]
+
+  \begin{table}
+    \centering
+    \begin{tabular}{lc}
+      \toprule
+      パラメータ & 値 \\
+      \midrule
+      状態次元 & 3 \\
+      状態量 & ECEF移動量 $\Delta X,\Delta Y,\Delta Z$ \\
+      プロセス雑音 $Q$ & 0.001 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \begin{block}{コードとの対応}
+    \code{xp = xf}、\code{Pp = Pf + Q*eye(3)} が上式に対応する。
+  \end{block}
+\end{frame}
+
+\begin{frame}{カルマンフィルタの観測更新}
+  \small
+  観測方程式
+  \[
+    \bm y_k = \bm H_k \bm x_k + \bm v_k
+  \]
+  に対して、標準的なKF更新を行う。
+
+  \begin{align}
+    \bm K_k
+    &=
+    \bm P^-_k \bm H_k^{\mathsf T}
+    \left(
+      \bm H_k \bm P^-_k \bm H_k^{\mathsf T}+\bm R_k
+    \right)^{-1},\\
+    \bm x^+_k
+    &=
+    \bm x^-_k+
+    \bm K_k
+    \left(
+      \bm y_k-\bm H_k\bm x^-_k
+    \right),\\
+    \bm P^+_k
+    &=
+    \bm P^-_k-\bm K_k\bm H_k\bm P^-_k.
+  \end{align}
+
+  \begin{block}{推定値の意味}
+    \(\bm x^+_k\) は「その1エポックで発生したECEF移動量」として積算される。
+  \end{block}
+\end{frame}
+
+\begin{frame}{バイアス推定}
+  \small
+  静止区間では真の移動量はほぼ0とみなせるため、KFが推定した平均移動量を観測配置・環境に由来するバイアスとみなす。
+
+  条件 $c$ のバイアス推定区間を $\mathcal{B}_c$、先頭除外エポック数を $N_{\mathrm{skip}}$ とすると、
+  \[
+    \hat{\bm b}^{(c)}_{\mathrm{XYZ}}
+    =
+    \frac{1}{|\mathcal{B}'_c|}
+    \sum_{k\in\mathcal{B}'_c}
+    \bm x^+_k,
+    \quad
+    \mathcal{B}'_c
+    =
+    \{k\in\mathcal{B}_c \mid k>N_{\mathrm{skip}}\}.
+  \]
+
+  ENU表示のバイアスは、ENU原点 $\bm o$ に対して
+  \[
+    \hat{\bm b}^{(c)}_{\mathrm{ENU}}
+    =
+    \mathrm{ENU}\left(\bm o+\hat{\bm b}^{(c)}_{\mathrm{XYZ}},\,\bm o\right)
+  \]
+  として確認する。
+
+  \begin{block}{今回の設定}
+    \(\mathcal{B}_c\): 09:16:44--09:19:44、\(N_{\mathrm{skip}}=60\)、平均対象: 61--180エポック。
+  \end{block}
+\end{frame}
+
+\begin{frame}{バイアス補正と出力座標}
+  \small
+  測位区間で、補正なしKF軌跡と補正ありKF軌跡をそれぞれ積算する。
+
+  \begin{align}
+    \bm u^{\mathrm{no\ bias}}_k
+    &=
+    \bm u^{\mathrm{no\ bias}}_{k-1}
+    +
+    \bm x^+_k,\\
+    \bm u^{\mathrm{corr}}_k
+    &=
+    \bm u^{\mathrm{corr}}_{k-1}
+    +
+    \left(
+      \bm x^+_k-\hat{\bm b}^{(c)}_{\mathrm{XYZ}}
+    \right).
+  \end{align}
+
+  出力時には、同じENU原点 \(\bm o\) を用いて
+  \[
+    \bm p^{\mathrm{corr}}_{\mathrm{ENU},k}
+    =
+    \mathrm{ENU}\left(\bm u^{\mathrm{corr}}_k,\bm o\right)
+  \]
+  に変換する。
+
+  \begin{block}{解釈}
+    補正はENU上で後処理するのではなく、ECEFのエポック移動量からバイアスを差し引いた後に積算する。
+  \end{block}
+\end{frame}
+
+\begin{frame}{実験条件}
+  \small
+  \begin{table}
+    \centering
+    \begin{tabular}{lcccc}
+      \toprule
+      条件 & 遮蔽 & 方位角範囲 & 仰角条件 & 平均衛星数 \\
+      \midrule
+      \code{normal} & なし & -- & -- & 7 \\
+      \code{block\_az60\_120} & あり & 60--120 deg & ele $\leq$ 85 deg & 5 \\
+      \code{block\_az120\_240} & あり & 120--240 deg & ele $\leq$ 85 deg & 6 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \begin{table}
+    \centering
+    \begin{tabular}{lll}
+      \toprule
+      区間 & 時刻 & 内容 \\
+      \midrule
+      バイアス推定 & 09:16:44--09:19:44 & 先頭60エポックを除外して平均 \\
+      測位比較 & 09:19:44--09:22:44 & 相対測位結果と比較 \\
+      比較基準 & Relative/RTK CSV & 行方向で長さを揃える \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+\begin{frame}{推定されたバイアス}
+  \scriptsize
+  \begin{table}
+    \centering
+    \begin{tabular}{lrrrrrr}
+      \toprule
+      条件 & $b_X$ & $b_Y$ & $b_Z$ & $b_E$ & $b_N$ & $b_U$ \\
+      \midrule
+      \code{normal} & -0.003321 & -0.000841 & 0.004002 & 0.002913 & 0.002245 & 0.003772 \\
+      \code{block\_az60\_120} & -0.007198 & -0.002394 & 0.001529 & 0.006724 & -0.000759 & 0.003753 \\
+      \code{block\_az120\_240} & -0.004011 & -0.004110 & 0.012653 & 0.005743 & 0.010352 & 0.007275 \\
+      \bottomrule
+    \end{tabular}
+    \caption{単位: m/epoch}
+  \end{table}
+
+  \begin{itemize}
+    \item 方位角遮蔽条件ごとに、推定バイアスの方向・大きさが変化した。
+    \item \code{block\_az120\_240} ではN方向成分が大きく、補正なしKFのN方向ドリフトと対応する。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{実験結果: 通常比較}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.47\linewidth}
+      \includegraphics[width=\linewidth]{summary_RMS_EN.png}
+    \end{column}
+    \begin{column}{0.52\linewidth}
+      \begin{table}
+        \centering
+        \scriptsize
+        \begin{tabular}{lccc}
+          \toprule
+          条件 & KF補正あり & KF補正なし & 単独 \\
+          \midrule
+          normal & 0.933 & 0.865 & \best{0.648} \\
+          az60--120 & 0.901 & \best{0.443} & 0.768 \\
+          az120--240 & 0.925 & 1.537 & \best{0.813} \\
+          \bottomrule
+        \end{tabular}
+        \caption{RMS\_EN [m]}
+      \end{table}
+      \begin{itemize}
+        \item 原点差を含むため、絶対座標としての一致度に近い。
+        \item この評価では単独測位またはKF補正なしが小さい条件がある。
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{実験結果: 原点合わせ比較}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.47\linewidth}
+      \includegraphics[width=\linewidth]{summary_RMS_EN_origin_aligned.png}
+    \end{column}
+    \begin{column}{0.52\linewidth}
+      \begin{table}
+        \centering
+        \scriptsize
+        \begin{tabular}{lccc}
+          \toprule
+          条件 & KF補正あり & KF補正なし & 単独 \\
+          \midrule
+          normal & 0.362 & \best{0.299} & 0.581 \\
+          az60--120 & \best{0.333} & 0.381 & 0.524 \\
+          az120--240 & \best{0.354} & 1.146 & 0.802 \\
+          \bottomrule
+        \end{tabular}
+        \caption{RMS\_EN [m]}
+      \end{table}
+      \begin{itemize}
+        \item 各手法の1エポック目を0に揃え、軌跡形状を比較。
+        \item 遮蔽条件ではKF補正ありが最小となった。
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{軌跡比較: 原点合わせ EN平面}
+  \begin{columns}[T]
+    \begin{column}{0.32\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{normal_origin_aligned_EN_plane.png}
+      \scriptsize normal
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{block_az60_120_ele85_origin_aligned_EN_plane.png}
+      \scriptsize az60--120
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{block_az120_240_ele85_origin_aligned_EN_plane.png}
+      \scriptsize az120--240
+    \end{column}
+  \end{columns}
+
+  \vspace{0.8em}
+  \small
+  原点合わせにより、相対測位側と本プログラム側の初期原点差を除き、遮蔽方向ごとの軌跡の曲がり方とドリフトを比較できる。
+\end{frame}
+
+\begin{frame}{誤差時系列: 原点合わせ EN誤差}
+  \begin{columns}[T]
+    \begin{column}{0.32\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{normal_origin_aligned_EN_error.png}
+      \scriptsize normal
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{block_az60_120_ele85_origin_aligned_EN_error.png}
+      \scriptsize az60--120
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{block_az120_240_ele85_origin_aligned_EN_error.png}
+      \scriptsize az120--240
+    \end{column}
+  \end{columns}
+
+  \vspace{0.8em}
+  \small
+  \code{block\_az120\_240} では、KF補正なしの誤差増加が目立ち、静止区間平均バイアスによる補正で抑制されている。
+\end{frame}
+
+\begin{frame}{考察}
+  \begin{block}{遮蔽条件で補正が効いた理由}
+    \begin{itemize}
+      \item 方位角で衛星を落とすことで幾何配置が偏る。
+      \item 偏った配置で生じる平均的な移動量のくせを、静止区間でバイアスとして推定できた。
+      \item 特に \code{block\_az120\_240} ではN方向バイアスが大きく、補正なしKFのN方向ドリフトを低減した。
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{normalで補正なしが良い理由}
+    \begin{itemize}
+      \item 遮蔽による幾何配置の偏りが小さいため、平均バイアス補正の必要性が低い。
+      \item 静止区間と測位区間で残差特性が完全に同一でない場合、補正が過補正になる可能性がある。
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{まとめ}
+  \begin{itemize}
+    \item \code{Main\_mix.m} では、時間差二重差観測を用いてECEFのエポック間移動量をKF推定している。
+    \item 静止区間の平均KF移動量をバイアスとして推定し、測位区間のKF移動量から差し引く補正を実装した。
+    \item 原点合わせ比較では、2つの遮蔽条件でKF補正ありが最小RMS\_ENとなった。
+    \item 相対測位との原点が異なるため、通常比較と原点合わせ比較は目的を分けて読む必要がある。
+  \end{itemize}
+
+  \begin{block}{今後の確認}
+    \begin{itemize}
+      \item 遮蔽方向・遮蔽幅を増やした条件での再現性確認
+      \item バイアス推定区間長とskip epoch数の感度分析
+      \item 衛星組み合わせ・基準衛星ごとのバイアス管理との比較
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\end{document}
